@@ -15,7 +15,7 @@
 		<control type="image">
 			<left>560</left><width>1360</width><height>765</height>
 			<aspectratio>scale</aspectratio><fadetime>300</fadetime>
-			<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+			<texture background="true">$INFO[ListItem.Art(fanart),,&amp;MaxWidth=1280]</texture>
 			<animation effect="zoom" start="104" end="100" center="auto" time="900" tween="cubic" easing="out">WindowOpen</animation>
 		</control>
 		<control type="image">
@@ -54,7 +54,7 @@
 			<control type="image">
 				<width>700</width><height>200</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
-				<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+				<texture background="true">$INFO[ListItem.Art(clearlogo),,&amp;MaxWidth=700]</texture>
 			</control>
 			<control type="textbox">
 				<width>1100</width><height>200</height><aligny>bottom</aligny>

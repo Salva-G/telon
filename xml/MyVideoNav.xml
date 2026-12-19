@@ -12,8 +12,7 @@
 		<control type="image">
 			<width>1920</width><height>1080</height>
 			<aspectratio>scale</aspectratio><fadetime>400</fadetime>
-			<texture background="true" colordiffuse="30FFFFFF">$INFO[ListItem.Art(fanart)]</texture>
-			<visible>!Container.Scrolling</visible>
+			<texture background="true" colordiffuse="30FFFFFF">$INFO[ListItem.Art(fanart),,&amp;MaxWidth=960]</texture>
 		</control>
 		<control type="image">
 			<width>1920</width><height>260</height>

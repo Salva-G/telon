@@ -6,6 +6,7 @@
 <window>
 	<defaultcontrol always="false">2100</defaultcontrol>
 	<include>FadeWindow</include>
+	<onload condition="!Skin.HasSetting(telon.jcsetup) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
 	<controls>
 		<control type="image">
 			<width>1920</width><height>1080</height>
@@ -92,19 +93,19 @@
 			<top>596</top><width>1920</width><height>484</height>
 			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
 			<visible>[$EXP[TabHome]]</visible>
-			<include content="Row"><param name="id" value="2101"/><param name="index" value="1"/><param name="label" value="Seguir viendo"/>
+			<include content="Row"><param name="id" value="2101"/><param name="index" value="1"/><param name="tab" value="21"/><param name="need" value="0"/><param name="label" value="Seguir viendo"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=nextup_episodes&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2102"/><param name="index" value="2"/><param name="label" value="Películas a medias"/>
+			<include content="Row"><param name="id" value="2102"/><param name="index" value="2"/><param name="tab" value="21"/><param name="need" value="0"/><param name="label" value="Películas a medias"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=inprogress_movies&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2103"/><param name="index" value="3"/><param name="label" value="Novedades"/>
+			<include content="Row"><param name="id" value="2103"/><param name="index" value="3"/><param name="tab" value="21"/><param name="need" value="0"/><param name="label" value="Novedades"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=recent_all&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2104"/><param name="index" value="4"/><param name="label" value="Recomendado para ti"/>
+			<include content="Row"><param name="id" value="2104"/><param name="index" value="4"/><param name="tab" value="21"/><param name="need" value="1"/><param name="label" value="Recomendado para ti"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=movie_recommendations&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2105"/><param name="index" value="5"/><param name="label" value="Mi lista"/>
+			<include content="Row"><param name="id" value="2105"/><param name="index" value="5"/><param name="tab" value="21"/><param name="need" value="2"/><param name="label" value="Mi lista"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=favorites_all&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2106"/><param name="index" value="6"/><param name="label" value="Series para descubrir"/>
+			<include content="Row"><param name="id" value="2106"/><param name="index" value="6"/><param name="tab" value="21"/><param name="need" value="3"/><param name="label" value="Series para descubrir"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=random_tvshows&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-random-tvshows-changed)]"/></include>
-			<include content="Row"><param name="id" value="2107"/><param name="index" value="7"/><param name="label" value="Películas para esta noche"/>
+			<include content="Row"><param name="id" value="2107"/><param name="index" value="7"/><param name="tab" value="21"/><param name="need" value="4"/><param name="label" value="Películas para esta noche"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=random_movies&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-random-movies-changed)]"/></include>
 		</control>
 
@@ -113,13 +114,13 @@
 			<top>596</top><width>1920</width><height>484</height>
 			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
 			<visible>[$EXP[TabSeries]]</visible>
-			<include content="Row"><param name="id" value="2201"/><param name="index" value="1"/><param name="label" value="Seguir viendo"/>
+			<include content="Row"><param name="id" value="2201"/><param name="index" value="1"/><param name="tab" value="22"/><param name="need" value="0"/><param name="label" value="Seguir viendo"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=nextup_episodes&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2202"/><param name="index" value="2"/><param name="label" value="Series con episodios nuevos"/>
+			<include content="Row"><param name="id" value="2202"/><param name="index" value="2"/><param name="tab" value="22"/><param name="need" value="0"/><param name="label" value="Series con episodios nuevos"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=recent_tvshows&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2203"/><param name="index" value="3"/><param name="label" value="Las más valoradas"/>
+			<include content="Row"><param name="id" value="2203"/><param name="index" value="3"/><param name="tab" value="22"/><param name="need" value="0"/><param name="label" value="Las más valoradas"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?url=%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26IsMissing%3Dfalse%26ImageTypeLimit%3D1%26Fields%3D%7Bfield_filters%7D%26Limit%3D20%26IncludeItemTypes%3DSeries%26SortBy%3DCommunityRating%26SortOrder%3DDescending&amp;mode=GET_CONTENT&amp;media_type=tvshows"/></include>
-			<include content="Row"><param name="id" value="2204"/><param name="index" value="4"/><param name="label" value="Para descubrir"/>
+			<include content="Row"><param name="id" value="2204"/><param name="index" value="4"/><param name="tab" value="22"/><param name="need" value="1"/><param name="label" value="Para descubrir"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=random_tvshows&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-random-tvshows-changed)]"/></include>
 			<include content="CatalogButton"><param name="id" value="2290"/><param name="label" value="Ver todas las series"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=SHOW_CONTENT&amp;item_type=Series&amp;media_type=tvshows"/></include>
@@ -130,23 +131,23 @@
 			<top>596</top><width>1920</width><height>484</height>
 			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
 			<visible>[$EXP[TabMovies]]</visible>
-			<include content="Row"><param name="id" value="2301"/><param name="index" value="1"/><param name="label" value="Recién añadidas"/>
+			<include content="Row"><param name="id" value="2301"/><param name="index" value="1"/><param name="tab" value="23"/><param name="need" value="0"/><param name="label" value="Recién añadidas"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=recent_movies&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2302"/><param name="index" value="2"/><param name="label" value="Películas a medias"/>
+			<include content="Row"><param name="id" value="2302"/><param name="index" value="2"/><param name="tab" value="23"/><param name="need" value="0"/><param name="label" value="Películas a medias"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=inprogress_movies&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2303"/><param name="index" value="3"/><param name="label" value="Recomendadas"/>
+			<include content="Row"><param name="id" value="2303"/><param name="index" value="3"/><param name="tab" value="23"/><param name="need" value="0"/><param name="label" value="Recomendadas"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=movie_recommendations&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/></include>
-			<include content="Row"><param name="id" value="2304"/><param name="index" value="4"/><param name="label" value="Las más valoradas"/>
+			<include content="Row"><param name="id" value="2304"/><param name="index" value="4"/><param name="tab" value="23"/><param name="need" value="1"/><param name="label" value="Las más valoradas"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?url=%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26IsMissing%3Dfalse%26ImageTypeLimit%3D1%26Fields%3D%7Bfield_filters%7D%26Limit%3D20%26IncludeItemTypes%3DMovie%26SortBy%3DCommunityRating%26SortOrder%3DDescending&amp;mode=GET_CONTENT&amp;media_type=movies"/></include>
-			<include content="Row"><param name="id" value="2305"/><param name="index" value="5"/><param name="label" value="Acción"/><param name="cond" value="!Skin.HasSetting(telon.nogenres)"/>
+			<include content="Row"><param name="id" value="2305"/><param name="index" value="5"/><param name="tab" value="23"/><param name="need" value="2"/><param name="label" value="Acción"/><param name="cond" value="!Skin.HasSetting(telon.nogenres)"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?url=%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26IsMissing%3Dfalse%26ImageTypeLimit%3D1%26Fields%3D%7Bfield_filters%7D%26Limit%3D20%26IncludeItemTypes%3DMovie%26SortBy%3DRandom%26Genres%3DAcci%C3%B3n&amp;mode=GET_CONTENT&amp;media_type=movies"/></include>
-			<include content="Row"><param name="id" value="2306"/><param name="index" value="6"/><param name="label" value="Comedia"/><param name="cond" value="!Skin.HasSetting(telon.nogenres)"/>
+			<include content="Row"><param name="id" value="2306"/><param name="index" value="6"/><param name="tab" value="23"/><param name="need" value="3"/><param name="label" value="Comedia"/><param name="cond" value="!Skin.HasSetting(telon.nogenres)"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?url=%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26IsMissing%3Dfalse%26ImageTypeLimit%3D1%26Fields%3D%7Bfield_filters%7D%26Limit%3D20%26IncludeItemTypes%3DMovie%26SortBy%3DRandom%26Genres%3DComedia&amp;mode=GET_CONTENT&amp;media_type=movies"/></include>
-			<include content="Row"><param name="id" value="2307"/><param name="index" value="7"/><param name="label" value="Ciencia ficción"/><param name="cond" value="!Skin.HasSetting(telon.nogenres)"/>
+			<include content="Row"><param name="id" value="2307"/><param name="index" value="7"/><param name="tab" value="23"/><param name="need" value="4"/><param name="label" value="Ciencia ficción"/><param name="cond" value="!Skin.HasSetting(telon.nogenres)"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?url=%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26IsMissing%3Dfalse%26ImageTypeLimit%3D1%26Fields%3D%7Bfield_filters%7D%26Limit%3D20%26IncludeItemTypes%3DMovie%26SortBy%3DRandom%26Genres%3DCiencia%20ficci%C3%B3n&amp;mode=GET_CONTENT&amp;media_type=movies"/></include>
-			<include content="Row"><param name="id" value="2308"/><param name="index" value="8"/><param name="label" value="Animación"/><param name="cond" value="!Skin.HasSetting(telon.nogenres)"/>
+			<include content="Row"><param name="id" value="2308"/><param name="index" value="8"/><param name="tab" value="23"/><param name="need" value="5"/><param name="label" value="Animación"/><param name="cond" value="!Skin.HasSetting(telon.nogenres)"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?url=%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26IsMissing%3Dfalse%26ImageTypeLimit%3D1%26Fields%3D%7Bfield_filters%7D%26Limit%3D20%26IncludeItemTypes%3DMovie%26SortBy%3DRandom%26Genres%3DAnimaci%C3%B3n&amp;mode=GET_CONTENT&amp;media_type=movies"/></include>
-			<include content="Row"><param name="id" value="2309"/><param name="index" value="9"/><param name="label" value="Al azar"/>
+			<include content="Row"><param name="id" value="2309"/><param name="index" value="9"/><param name="tab" value="23"/><param name="need" value="6"/><param name="label" value="Al azar"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=random_movies&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-random-movies-changed)]"/></include>
 			<include content="CatalogButton"><param name="id" value="2390"/><param name="label" value="Ver todas las películas"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=SHOW_CONTENT&amp;item_type=Movie&amp;media_type=movies"/></include>
@@ -188,11 +189,11 @@
 				<onback>SetFocus(9000)</onback>
 				<onclick>Skin.SetString(telon.search)</onclick>
 			</control>
-			<include content="Row"><param name="id" value="2501"/><param name="index" value="1"/><param name="label" value="Películas"/><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))"/>
+			<include content="Row"><param name="id" value="2501"/><param name="index" value="1"/><param name="tab" value="25"/><param name="need" value="0"/><param name="label" value="Películas"/><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=NEW_SEARCH&amp;item_type=Movie&amp;query=$INFO[Skin.String(telon.search)]"/></include>
-			<include content="Row"><param name="id" value="2502"/><param name="index" value="2"/><param name="label" value="Series"/><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))"/>
+			<include content="Row"><param name="id" value="2502"/><param name="index" value="2"/><param name="tab" value="25"/><param name="need" value="0"/><param name="label" value="Series"/><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=NEW_SEARCH&amp;item_type=Series&amp;query=$INFO[Skin.String(telon.search)]"/></include>
-			<include content="Row"><param name="id" value="2503"/><param name="index" value="3"/><param name="label" value="Episodios"/><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))"/>
+			<include content="Row"><param name="id" value="2503"/><param name="index" value="3"/><param name="tab" value="25"/><param name="need" value="0"/><param name="label" value="Episodios"/><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))"/>
 				<param name="path" value="plugin://plugin.video.jellycon/?mode=NEW_SEARCH&amp;item_type=Episode&amp;query=$INFO[Skin.String(telon.search)]"/></include>
 		</control>
 	</controls>

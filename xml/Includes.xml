@@ -12,10 +12,10 @@
 
 	<!-- ===== Arte de las tarjetas ===== -->
 	<variable name="CardArt">
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
-		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
-		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
-		<value>$INFO[ListItem.Art(thumb)]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb),,&amp;MaxWidth=480]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape),,&amp;MaxWidth=480]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart),,&amp;MaxWidth=480]</value>
+		<value>$INFO[ListItem.Art(thumb),,&amp;MaxWidth=480]</value>
 	</variable>
 	<expression name="CardNeedsTitle">!String.IsEqual(ListItem.DBType,episode) + String.IsEmpty(ListItem.Art(landscape))</expression>
 
@@ -41,10 +41,10 @@
 			<control type="group">
 				<top>18</top>
 				<animation type="Focus" condition="$PARAM[focused]">
-					<effect type="zoom" start="100" end="107" center="0,107" time="200" tween="cubic" easing="out"/>
+					<effect type="zoom" start="100" end="107" center="auto" time="200" tween="cubic" easing="out"/>
 				</animation>
 				<animation type="Unfocus" condition="$PARAM[focused]">
-					<effect type="zoom" start="107" end="100" center="0,107" time="150"/>
+					<effect type="zoom" start="107" end="100" center="auto" time="150"/>
 				</animation>
 				<control type="image">
 					<width>380</width><height>214</height>
@@ -71,7 +71,7 @@
 				<control type="image">
 					<left>16</left><top>110</top><width>200</width><height>80</height>
 					<aspectratio aligny="bottom" align="left">keep</aspectratio>
-					<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+					<texture background="true">$INFO[ListItem.Art(clearlogo),,&amp;MaxWidth=400]</texture>
 					<visible>[$EXP[CardNeedsTitle]] + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
 				</control>
 				<control type="label">
@@ -115,7 +115,7 @@
 			<control type="group">
 				<top>6</top>
 				<animation type="Focus" condition="$PARAM[focused]">
-					<effect type="zoom" start="100" end="105" center="0,107" time="200" tween="cubic" easing="out"/>
+					<effect type="zoom" start="100" end="105" center="auto" time="200" tween="cubic" easing="out"/>
 				</animation>
 				<control type="image">
 					<width>380</width><height>214</height>
@@ -124,7 +124,7 @@
 				<control type="image">
 					<width>380</width><height>214</height>
 					<aspectratio>scale</aspectratio><fadetime>150</fadetime>
-					<texture background="true" diffuse="mask_card.png">$INFO[ListItem.Art(thumb)]</texture>
+					<texture background="true" diffuse="mask_card.png">$INFO[ListItem.Art(thumb),,&amp;MaxWidth=480]</texture>
 				</control>
 				<control type="progress">
 					<left>18</left><top>198</top><width>344</width><height>5</height>
@@ -181,7 +181,7 @@
 				<control type="image">
 					<width>260</width><height>390</height>
 					<aspectratio>scale</aspectratio><fadetime>150</fadetime>
-					<texture background="true" diffuse="mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+					<texture background="true" diffuse="mask_poster.png">$INFO[ListItem.Art(poster),,&amp;MaxWidth=320]</texture>
 				</control>
 				<control type="progress">
 					<left>14</left><top>372</top><width>232</width><height>5</height>
@@ -270,12 +270,14 @@
 	<!-- ===== Fila horizontal del inicio ===== -->
 	<include name="Row">
 		<param name="cond">true</param>
+		<param name="tab">x</param>
+		<param name="need">0</param>
 		<definition>
 			<control type="label" id="$PARAM[id]9">
 				<left>80</left><width>1600</width><height>52</height>
 				<aligny>bottom</aligny><font>font13_b</font><textcolor>text</textcolor>
 				<label>$PARAM[label]</label>
-				<visible>$PARAM[cond] + !Integer.IsGreater(Window(Home).Property(row),$PARAM[index]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+				<visible>$PARAM[cond] + Integer.IsGreaterOrEqual(Window(Home).Property(depth$PARAM[tab]),$PARAM[need]) + !Integer.IsGreater(Window(Home).Property(row),$PARAM[index]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
 			</control>
 			<control type="fixedlist" id="$PARAM[id]">
 				<left>80</left><width>1840</width><height>254</height>
@@ -283,11 +285,15 @@
 				<focusposition>0</focusposition>
 				<movement>0</movement>
 				<scrolltime tween="cubic" easing="out">240</scrolltime>
+				<!-- Carga perezosa: solo existen las filas hasta tres por debajo de la más profunda visitada.
+				     Deshabilitada y oculta, una lista no pide nada a JellyCon. -->
+				<enable>Integer.IsGreaterOrEqual(Window(Home).Property(depth$PARAM[tab]),$PARAM[need])</enable>
 				<onfocus>SetProperty(row,$PARAM[index],home)</onfocus>
+				<onfocus condition="!Integer.IsGreaterOrEqual(Window(Home).Property(depth$PARAM[tab]),$PARAM[index])">SetProperty(depth$PARAM[tab],$PARAM[index],home)</onfocus>
 				<onback>SetFocus(9000)</onback>
 				<onclick condition="!String.IsEqual(ListItem.DBType,episode)">Action(Info)</onclick>
 				<onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
-				<visible allowhiddenfocus="true">$PARAM[cond] + !Integer.IsGreater(Window(Home).Property(row),$PARAM[index]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+				<visible allowhiddenfocus="true">$PARAM[cond] + Integer.IsGreaterOrEqual(Window(Home).Property(depth$PARAM[tab]),$PARAM[need]) + !Integer.IsGreater(Window(Home).Property(row),$PARAM[index]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
 				<itemlayout width="400" height="254"><include>Card</include></itemlayout>
 				<focusedlayout width="400" height="254">
 					<include content="Card"><param name="focused">true</param></include>
@@ -321,8 +327,7 @@
 				<left>520</left><width>1400</width><height>788</height>
 				<aspectratio>scale</aspectratio>
 				<fadetime>300</fadetime>
-				<texture background="true">$INFO[$PARAM[c]ListItem.Art(fanart)]</texture>
-				<visible>!Container.Scrolling</visible>
+				<texture background="true">$INFO[$PARAM[c]ListItem.Art(fanart),,&amp;MaxWidth=1280]</texture>
 			</control>
 			<control type="image">
 				<left>520</left><width>900</width><height>788</height>
@@ -338,7 +343,7 @@
 					<width>640</width><height>190</height>
 					<aspectratio align="left" aligny="bottom">keep</aspectratio>
 					<fadetime>200</fadetime>
-					<texture background="true">$INFO[$PARAM[c]ListItem.Art(clearlogo)]</texture>
+					<texture background="true">$INFO[$PARAM[c]ListItem.Art(clearlogo),,&amp;MaxWidth=640]</texture>
 				</control>
 				<control type="textbox">
 					<top>10</top><width>1000</width><height>190</height>

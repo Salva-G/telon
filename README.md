@@ -9,7 +9,7 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 - **Al pulsar una película o una serie se abre su ficha**, y un episodio se reproduce directamente.
 - **Ficha**: Reproducir o Reanudar, Tráiler y Más opciones (el menú de JellyCon: favoritos, visto o no visto…). En las series también salen las temporadas y los episodios.
 - **Reproductor**: barra roja de progreso, botones de -10 s y +10 s, audio y subtítulos, y una ficha superpuesta al estar 5 s en pausa. Las ventanas de «siguiente episodio», reanudar y saltar intro son las de JellyCon.
-- **Ligero**: un solo tipo de letra, ningún script propio y texturas pequeñas que se tiñen por GPU. Solo se cargan las filas de la pestaña visible.
+- **Ligero**: un solo tipo de letra y texturas pequeñas que se tiñen por GPU. Solo se cargan las filas de la pestaña visible y, dentro de ella, las tres primeras; el resto se pide a medida que bajas. Las imágenes se piden a Jellyfin ya reducidas (tarjetas a 480 px de ancho, fondos a 1280 px) en lugar del original.
 
 ## Instalación
 
@@ -18,15 +18,18 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 3. Ve a *Complementos › Instalar desde un archivo zip* y elige el fichero.
 4. Kodi te ofrecerá cambiar al skin. Si no, ve a *Ajustes › Interfaz › Skin*.
 
-## Ajustes recomendados de JellyCon
+## Ajustes de JellyCon
 
-En *Ajustes (engranaje) › JellyCon*:
+La primera vez que se abre el inicio, Telón ajusta JellyCon solo (`scripts/jellycon_setup.py`, se ejecuta una vez y no vuelve a lanzarse):
 
 | Ajuste | Valor | Motivo |
 |---|---|---|
 | Usar datos en caché para widgets | Sí | El inicio carga al instante después de la primera vez |
 | Aplanar temporada única (*flatten single season*) | No | La ficha de la serie necesita la lista de temporadas |
-| Número de elementos filtrados | 20–25 | Filas más cortas, menos peticiones |
+
+Si cambias esos ajustes a mano después, Telón no los vuelve a tocar. Para que los aplique de nuevo, reinstala el skin o borra sus ajustes.
+
+Opcional: *Número de elementos filtrados* entre 20 y 25 (filas más cortas, menos peticiones).
 
 ## Ajustes del skin
 
@@ -36,6 +39,11 @@ En *Ajustes (engranaje) › JellyCon*:
 - **Borrar la última búsqueda**.
 
 Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los nombres en español que guarda Jellyfin. Si tu biblioteca usa otros nombres, esas filas quedan vacías y se ocultan solas.
+
+## Cambios
+
+- **0.1.1**: JellyCon se configura solo; carga perezosa de filas; imágenes reducidas en el servidor; sin parpadeo del fondo al moverse; zoom de las tarjetas centrado.
+- **0.1.0**: primera versión.
 
 ## Desarrollo
 
