@@ -457,6 +457,7 @@
 				<onclick>$PARAM[after]</onclick>
 				<onback>SetFocus(9000)</onback>
 				<visible>$PARAM[visible]</visible>
+				<nested />
 			</control>
 		</definition>
 	</include>

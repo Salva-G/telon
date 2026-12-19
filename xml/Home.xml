@@ -98,7 +98,7 @@
 		</control>
 
 		<!-- ===== Destacado: listas ocultas que van rotando (mismo origen que antes) y sus botones ===== -->
-		<include content="HeroSource"><param name="id" value="2180" /><param name="row" value="2103" /><param name="visible" value="[$EXP[TabHome]]" /></include>
+		<include content="HeroSource"><param name="id" value="2180" /><param name="row" value="2180" /><param name="visible" value="[$EXP[TabHome]]" /></include>
 		<include content="HeroSource"><param name="id" value="2280" /><param name="row" value="2202" /><param name="visible" value="[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))" /></include>
 		<include content="HeroSource"><param name="id" value="2380" /><param name="row" value="2301" /><param name="visible" value="[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))" /></include>
 		<control type="grouplist" id="2010">
@@ -108,7 +108,9 @@
 			<ondown condition="[$EXP[TabHome]]">2100</ondown>
 			<ondown condition="[$EXP[TabSeries]]">2200</ondown>
 			<ondown condition="[$EXP[TabMovies]]">2300</ondown>
-			<!-- izquierda en el primer botón y derecha en el último: destacado anterior / siguiente -->
+			<!-- izquierda en el primer botón y derecha en el último: destacado anterior / siguiente.
+			     Si el anterior es una serie, «Reproducir» desaparece: antes se pasa el foco a «Más información». -->
+			<onleft condition="Control.HasFocus(2011) + [[$EXP[TabHome]] + String.IsEqual(Container(2180).ListItem(-1).DBType,tvshow) | [$EXP[TabMovies]] + String.IsEqual(Container(2380).ListItem(-1).DBType,tvshow)]">SetFocus(2012)</onleft>
 			<onleft condition="[$EXP[TabHome]]">Control.Move(2180,-1)</onleft>
 			<onleft condition="[$EXP[TabSeries]]">Control.Move(2280,-1)</onleft>
 			<onleft condition="[$EXP[TabMovies]]">Control.Move(2380,-1)</onleft>
@@ -125,11 +127,40 @@
 			</include>
 			<include content="HeroButton">
 				<param name="id" value="2012" /><param name="label" value="$LOCALIZE[31042]" />
-				
 				<!-- la ficha es modal: la acción siguiente (devolver el foco) llega al cerrarla -->
 				<param name="home" value="SetFocus(2180)" /><param name="series" value="SetFocus(2280)" /><param name="movies" value="SetFocus(2380)" />
 				<param name="then" value="Action(Info)" /><param name="after" value="SetFocus(2012)" />
 			</include>
+		</control>
+		<!-- Pista: flechas ‹ › a los lados de los botones, solo con el foco en ellos. Fuera del grupo,
+		     para que izquierda/derecha sigan llegando a sus bordes; la › va tras una copia invisible
+		     de los botones (mismos anchos) para quedar justo detrás del último. -->
+		<control type="group">
+			<top>502</top>
+			<visible>ControlGroup(2010).HasFocus()</visible>
+			<control type="label">
+				<left>48</left><width>24</width><height>52</height><font>font13_b</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny>
+				<label>‹</label>
+			</control>
+			<control type="grouplist">
+				<left>80</left><width>1200</width><height>52</height>
+				<orientation>horizontal</orientation><itemgap>12</itemgap><usecontrolcoords>true</usecontrolcoords>
+				<control type="button">
+					<width>auto</width><height>52</height><font>font12_b</font><textoffsetx>26</textoffsetx>
+					<textcolor>00000000</textcolor><disabledcolor>00000000</disabledcolor><texturefocus /><texturenofocus />
+					<label>$LOCALIZE[208]</label><enable>false</enable>
+					<visible>[[$EXP[TabHome]] + !String.IsEmpty(Container(2180).ListItem.Label) + !String.IsEqual(Container(2180).ListItem.DBType,tvshow)] | [[$EXP[TabMovies]] + !String.IsEmpty(Container(2380).ListItem.Label) + !String.IsEqual(Container(2380).ListItem.DBType,tvshow)]</visible>
+				</control>
+				<control type="button">
+					<width>auto</width><height>52</height><font>font12_b</font><textoffsetx>26</textoffsetx>
+					<textcolor>00000000</textcolor><disabledcolor>00000000</disabledcolor><texturefocus /><texturenofocus />
+					<label>$LOCALIZE[31042]</label><enable>false</enable>
+				</control>
+				<control type="label">
+					<left>-4</left><width>24</width><height>52</height><font>font13_b</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny>
+					<label>›</label>
+				</control>
+			</control>
 		</control>
 
 		<!-- ===== Inicio ===== -->
