@@ -15,12 +15,14 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 - **Ligero**: un solo tipo de letra y texturas pequeñas que se tiñen por GPU. Solo se piden las filas de la pestaña abierta (o ya visitada) y, dentro de ella, las tres primeras; el resto se pide a medida que bajas. Kodi pide el contenido de todas las listas al abrir una ventana, estén visibles o no, así que cada ruta está en `xml/Includes_Rows.xml` y queda vacía hasta que toca cargarla. Las imágenes se piden a Jellyfin ya reducidas (tarjetas a 480 px de ancho, fondos a 1280 px) en lugar del original.
 - **Rápido al cambiar de pestaña**: a los 4 y 7 s de abrir el inicio se precargan en segundo plano las primeras filas de Series y Películas, así al entrar ya están (0,2 s en lugar de 7-15 s). Las filas no se recargan mientras navegas: solo al volver al inicio desde otra ventana (por ejemplo, al acabar un vídeo), y solo si JellyCon ha visto contenido nuevo.
 
+Código: https://github.com/Salva-G/telon · Repositorio de Kodi: https://salva-g.github.io/telon/
+
 ## Instalación
 
 Telon necesita JellyCon, que está en el repositorio oficial de Jellyfin. El repositorio de Telon incluye el de Jellyfin, así que al instalar el skin Kodi instala JellyCon solo.
 
 1. En Kodi, activa *Ajustes › Sistema › Complementos › Orígenes desconocidos*.
-2. *Ajustes › Explorador de archivos › Añadir fuente*: la dirección pública del repositorio (pendiente de publicar).
+2. *Ajustes › Explorador de archivos › Añadir fuente*: `https://salva-g.github.io/telon/`.
 3. *Complementos › Instalar desde un archivo zip*: esa fuente › `repository.telon-<versión>.zip`.
 4. *Complementos › Instalar desde repositorio › Telon Repository › Aspecto › Telon*. Kodi instala también JellyCon y ofrece cambiar al skin. Las versiones nuevas llegan solas.
 5. Abre JellyCon una vez para conectar con tu servidor Jellyfin (Quick Connect o usuario y contraseña).
