@@ -16,6 +16,8 @@
 	<onload>AlarmClock(telon_pre_movies,&quot;SetProperty(seen_movies,1,home)&quot;,00:07,silent)</onload>
 	<!-- El destacado avanza un título cada 10 s -->
 	<onload condition="String.IsEmpty(Window(Home).Property(telon_hero_running))">RunScript(special://skin/scripts/hero.py)</onload>
+	<!-- La intro solo se ve la primera vez que se abre Inicio tras arrancar Kodi -->
+	<onunload>SetProperty(telon_intro_seen,1,home)</onunload>
 	<controls>
 		<control type="image">
 			<width>1920</width><height>1080</height>
@@ -109,14 +111,9 @@
 			<ondown condition="[$EXP[TabSeries]]">2200</ondown>
 			<ondown condition="[$EXP[TabMovies]]">2300</ondown>
 			<!-- izquierda en el primer botón y derecha en el último: destacado anterior / siguiente.
-			     Si el anterior es una serie, «Reproducir» desaparece: antes se pasa el foco a «Más información». -->
-			<onleft condition="Control.HasFocus(2011) + [[$EXP[TabHome]] + String.IsEqual(Container(2180).ListItem(-1).DBType,tvshow) | [$EXP[TabMovies]] + String.IsEqual(Container(2380).ListItem(-1).DBType,tvshow)]">SetFocus(2012)</onleft>
-			<onleft condition="[$EXP[TabHome]]">Control.Move(2180,-1)</onleft>
-			<onleft condition="[$EXP[TabSeries]]">Control.Move(2280,-1)</onleft>
-			<onleft condition="[$EXP[TabMovies]]">Control.Move(2380,-1)</onleft>
-			<onright condition="[$EXP[TabHome]]">Control.Move(2180,1)</onright>
-			<onright condition="[$EXP[TabSeries]]">Control.Move(2280,1)</onright>
-			<onright condition="[$EXP[TabMovies]]">Control.Move(2380,1)</onright>
+			     Lo hace scripts/hero.py (en Inicio alterna película y serie, y cuida el foco si «Reproducir» desaparece). -->
+			<onleft>SetProperty(telon_hero_step,-1,home)</onleft>
+			<onright>SetProperty(telon_hero_step,1,home)</onright>
 			<visible allowhiddenfocus="true">![$EXP[HeroFocused]] + [[$EXP[TabHome]] | [$EXP[TabSeries]] | [$EXP[TabMovies]]]</visible>
 			<include content="HeroButton">
 				<param name="id" value="2011" /><param name="label" value="$LOCALIZE[208]" />
@@ -253,6 +250,52 @@
 			<include content="Row"><param name="id" value="2501" /><param name="index" value="1" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20342]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
 			<include content="Row"><param name="id" value="2502" /><param name="index" value="2" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[36903]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
 			<include content="Row"><param name="id" value="2503" /><param name="index" value="3" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20360]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
+		</control>
+
+		<!-- ===== Intro (≈2 s): el logo sobre un telón que se abre. Va encima de Inicio, así que
+		     las filas se cargan detrás mientras dura. Solo animaciones: no retrasa nada. ===== -->
+		<control type="group">
+			<visible>String.IsEmpty(Window(Home).Property(telon_intro_seen))</visible>
+			<animation effect="fade" start="100" end="0" delay="1900" time="450" condition="true">Conditional</animation>
+			<control type="image">
+				<width>1920</width><height>1080</height>
+				<texture colordiffuse="FF000000">white.png</texture>
+			</control>
+			<control type="image">
+				<width>962</width><height>1080</height>
+				<texture colordiffuse="FF5E0A10">white.png</texture>
+				<animation effect="slide" end="-962,0" delay="750" time="900" tween="cubic" easing="inout" condition="true">Conditional</animation>
+			</control>
+			<control type="image">
+				<width>962</width><height>1080</height>
+				<texture flipx="true" colordiffuse="CC000000">grad_left.png</texture>
+				<animation effect="slide" end="-962,0" delay="750" time="900" tween="cubic" easing="inout" condition="true">Conditional</animation>
+			</control>
+			<control type="image">
+				<left>958</left><width>962</width><height>1080</height>
+				<texture colordiffuse="FF5E0A10">white.png</texture>
+				<animation effect="slide" end="962,0" delay="750" time="900" tween="cubic" easing="inout" condition="true">Conditional</animation>
+			</control>
+			<control type="image">
+				<left>958</left><width>962</width><height>1080</height>
+				<texture colordiffuse="CC000000">grad_left.png</texture>
+				<animation effect="slide" end="962,0" delay="750" time="900" tween="cubic" easing="inout" condition="true">Conditional</animation>
+			</control>
+			<control type="group">
+				<animation effect="fade" start="0" end="100" time="500" condition="true">Conditional</animation>
+				<animation effect="zoom" start="92" end="100" center="960,540" time="900" tween="cubic" easing="out" condition="true">Conditional</animation>
+				<animation effect="zoom" start="100" end="135" center="960,540" delay="1700" time="650" tween="cubic" easing="in" condition="true">Conditional</animation>
+				<control type="label">
+					<top>440</top><width>1920</width><height>200</height>
+					<font>font_intro</font><textcolor>accent</textcolor><align>center</align><aligny>center</aligny>
+					<label>TELÓN</label>
+				</control>
+				<control type="label">
+					<top>640</top><width>1920</width><height>50</height>
+					<font>font12</font><textcolor>grey</textcolor><align>center</align><aligny>center</aligny>
+					<label>$INFO[System.AddonVersion(skin.telon),Telón ]</label>
+				</control>
+			</control>
 		</control>
 	</controls>
 </window>
