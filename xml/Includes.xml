@@ -4,7 +4,7 @@
 	<include file="Includes_Rows.xml" />
 
 	<!-- ===== Pestañas del inicio ===== -->
-	<expression name="HeroFocused">!String.IsEmpty(ListItem.Label) + !ControlGroup(9000).HasFocus() + !ControlGroup(9100).HasFocus()</expression>
+	<expression name="HeroFocused">!String.IsEmpty(ListItem.Label) + !ControlGroup(9000).HasFocus() + !ControlGroup(9100).HasFocus() + !ControlGroup(2010).HasFocus()</expression>
 	<expression name="TabHome">String.IsEmpty(Window(Home).Property(tab)) | String.IsEqual(Window(Home).Property(tab),home)</expression>
 	<expression name="TabSeries">String.IsEqual(Window(Home).Property(tab),series)</expression>
 	<expression name="TabMovies">String.IsEqual(Window(Home).Property(tab),movies)</expression>
@@ -356,7 +356,7 @@
 				<texture colordiffuse="bg">grad_bottom.png</texture>
 			</control>
 			<control type="group">
-				<left>80</left><top>150</top>
+				<left>80</left><top>$PARAM[top]</top>
 				<control type="image">
 					<width>640</width><height>190</height>
 					<aspectratio align="left" aligny="bottom">keep</aspectratio>
@@ -412,12 +412,53 @@
 					</control>
 				</control>
 				<control type="textbox">
-					<top>278</top><width>880</width><height>126</height>
+					<top>278</top><width>880</width><height>$PARAM[plot]</height>
 					<font>font13</font><textcolor>text</textcolor>
 					<label>$INFO[$PARAM[c]ListItem.Plot]</label>
 				</control>
 			</control>
 		</control>
+	</include>
+
+	<!-- ===== Destacado de Inicio, Series y Películas ===== -->
+	<!-- Lista oculta (transparente, pero «visible» para que se cargue) con el origen del destacado.
+	     Control.Move la hace avanzar; al ser wraplist, al llegar al final vuelve al principio. -->
+	<include name="HeroSource">
+		<control type="wraplist" id="$PARAM[id]">
+			<left>0</left><top>0</top><width>20</width><height>20</height>
+			<orientation>horizontal</orientation><focusposition>0</focusposition>
+			<scrolltime>0</scrolltime>
+			<onup>2012</onup><ondown>2012</ondown><onback>SetFocus(2012)</onback>
+			<onclick>Action(Info)</onclick>
+			<itemlayout width="20" height="20"></itemlayout>
+			<focusedlayout width="20" height="20"></focusedlayout>
+			<content target="videos">$VAR[RowPath$PARAM[row]]</content>
+			<visible>$PARAM[visible]</visible>
+			<animation effect="fade" start="0" end="0" time="0" condition="true">Conditional</animation>
+		</control>
+	</include>
+	<!-- Botón del destacado: la acción depende de la pestaña; «then» y «after» se ejecutan después -->
+	<include name="HeroButton">
+		<param name="visible">true</param>
+		<param name="then">noop</param>
+		<param name="after">noop</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width><height>64</height>
+				<font>font13_b</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
+				<textoffsetx>36</textoffsetx><aligny>center</aligny>
+				<texturefocus border="31">pill.png</texturefocus>
+				<texturenofocus border="31" colordiffuse="33FFFFFF">pill.png</texturenofocus>
+				<label>$PARAM[label]</label>
+				<onclick condition="[$EXP[TabHome]]">$PARAM[home]</onclick>
+				<onclick condition="[$EXP[TabSeries]]">$PARAM[series]</onclick>
+				<onclick condition="[$EXP[TabMovies]]">$PARAM[movies]</onclick>
+				<onclick>$PARAM[then]</onclick>
+				<onclick>$PARAM[after]</onclick>
+				<onback>SetFocus(9000)</onback>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
 	</include>
 
 	<!-- ===== Menú superior: la pestaña cambia al recibir el foco ===== -->

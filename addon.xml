@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.telon" version="0.1.10" name="Telón" provider-name="Telón">
+<addon id="skin.telon" version="0.1.11" name="Telón" provider-name="Telón">
 	<requires>
 		<!-- 5.17.0 = Kodi 21 Omega. Kodi 22 Piers mantiene compatibilidad ABI con 5.17.0 -->
 		<import addon="xbmc.gui" version="5.17.0"/>

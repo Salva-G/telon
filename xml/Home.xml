@@ -14,6 +14,8 @@
 	<!-- Precarga: las primeras filas de Series y Películas se piden en segundo plano poco después del inicio -->
 	<onload>AlarmClock(telon_pre_series,&quot;SetProperty(seen_series,1,home)&quot;,00:04,silent)</onload>
 	<onload>AlarmClock(telon_pre_movies,&quot;SetProperty(seen_movies,1,home)&quot;,00:07,silent)</onload>
+	<!-- El destacado avanza un título cada 10 s -->
+	<onload condition="String.IsEmpty(Window(Home).Property(telon_hero_running))">RunScript(special://skin/scripts/hero.py)</onload>
 	<controls>
 		<control type="image">
 			<width>1920</width><height>1080</height>
@@ -22,23 +24,23 @@
 
 		<!-- ===== Bloque principal ===== -->
 		<include content="HeroBlock">
-			<param name="c" value="" />
+			<param name="c" value="" /><param name="plot" value="126" /><param name="top" value="150" />
 			<param name="visible" value="[$EXP[HeroFocused]]" />
 		</include>
 		<include content="HeroBlock">
-			<param name="c" value="Container(2103)." />
+			<param name="c" value="Container(2180)." /><param name="plot" value="84" /><param name="top" value="120" />
 			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabHome]]" />
 		</include>
 		<include content="HeroBlock">
-			<param name="c" value="Container(2202)." />
+			<param name="c" value="Container(2280)." /><param name="plot" value="84" /><param name="top" value="120" />
 			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabSeries]]" />
 		</include>
 		<include content="HeroBlock">
-			<param name="c" value="Container(2301)." />
+			<param name="c" value="Container(2380)." /><param name="plot" value="84" /><param name="top" value="120" />
 			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabMovies]]" />
 		</include>
 		<include content="HeroBlock">
-			<param name="c" value="Container(2401)." />
+			<param name="c" value="Container(2401)." /><param name="plot" value="126" /><param name="top" value="150" />
 			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabMyList]]" />
 		</include>
 		<control type="group">
@@ -68,9 +70,9 @@
 			<left>330</left><top>33</top><width>1300</width><height>64</height>
 			<orientation>horizontal</orientation><itemgap>6</itemgap>
 			<onright>9100</onright>
-			<include content="NavButton"><param name="id" value="9001" /><param name="label" value="$LOCALIZE[10000]" /><param name="tab" value="home" /><param name="down" value="2100" /><param name="click" value="SetFocus(2100)" /><param name="sel" value="[$EXP[TabHome]]" /></include>
-			<include content="NavButton"><param name="id" value="9002" /><param name="label" value="$LOCALIZE[36903]" /><param name="tab" value="series" /><param name="down" value="2200" /><param name="click" value="RunScript(special://skin/scripts/catalog.py,open,tvshows)" /><param name="sel" value="[$EXP[TabSeries]]" /></include>
-			<include content="NavButton"><param name="id" value="9003" /><param name="label" value="$LOCALIZE[20342]" /><param name="tab" value="movies" /><param name="down" value="2300" /><param name="click" value="RunScript(special://skin/scripts/catalog.py,open,movies)" /><param name="sel" value="[$EXP[TabMovies]]" /></include>
+			<include content="NavButton"><param name="id" value="9001" /><param name="label" value="$LOCALIZE[10000]" /><param name="tab" value="home" /><param name="down" value="2010" /><param name="click" value="SetFocus(2100)" /><param name="sel" value="[$EXP[TabHome]]" /></include>
+			<include content="NavButton"><param name="id" value="9002" /><param name="label" value="$LOCALIZE[36903]" /><param name="tab" value="series" /><param name="down" value="2010" /><param name="click" value="RunScript(special://skin/scripts/catalog.py,open,tvshows)" /><param name="sel" value="[$EXP[TabSeries]]" /></include>
+			<include content="NavButton"><param name="id" value="9003" /><param name="label" value="$LOCALIZE[20342]" /><param name="tab" value="movies" /><param name="down" value="2010" /><param name="click" value="RunScript(special://skin/scripts/catalog.py,open,movies)" /><param name="sel" value="[$EXP[TabMovies]]" /></include>
 			<include content="NavButton"><param name="id" value="9004" /><param name="label" value="$LOCALIZE[31000]" /><param name="tab" value="mylist" /><param name="down" value="2401" /><param name="click" value="SetFocus(2401)" /><param name="sel" value="[$EXP[TabMyList]]" /></include>
 			<include content="NavButton"><param name="id" value="9005" /><param name="label" value="$LOCALIZE[137]" /><param name="tab" value="search" /><param name="down" value="2500" /><param name="click" value="SetFocus(2500)" /><param name="sel" value="[$EXP[TabSearch]]" /></include>
 		</control>
@@ -78,9 +80,9 @@
 			<right>80</right><top>37</top><width>130</width><height>56</height>
 			<orientation>horizontal</orientation><itemgap>14</itemgap><align>right</align>
 			<onleft>9000</onleft>
-			<ondown condition="[$EXP[TabHome]]">2100</ondown>
-			<ondown condition="[$EXP[TabSeries]]">2200</ondown>
-			<ondown condition="[$EXP[TabMovies]]">2300</ondown>
+			<ondown condition="[$EXP[TabHome]]">2010</ondown>
+			<ondown condition="[$EXP[TabSeries]]">2010</ondown>
+			<ondown condition="[$EXP[TabMovies]]">2010</ondown>
 			<ondown condition="[$EXP[TabMyList]]">2401</ondown>
 			<ondown condition="[$EXP[TabSearch]]">2500</ondown>
 			<include content="IconButton">
@@ -95,11 +97,46 @@
 			</include>
 		</control>
 
+		<!-- ===== Destacado: listas ocultas que van rotando (mismo origen que antes) y sus botones ===== -->
+		<include content="HeroSource"><param name="id" value="2180" /><param name="row" value="2103" /><param name="visible" value="[$EXP[TabHome]]" /></include>
+		<include content="HeroSource"><param name="id" value="2280" /><param name="row" value="2202" /><param name="visible" value="[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))" /></include>
+		<include content="HeroSource"><param name="id" value="2380" /><param name="row" value="2301" /><param name="visible" value="[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))" /></include>
+		<control type="grouplist" id="2010">
+			<left>80</left><top>494</top><width>1200</width><height>64</height>
+			<orientation>horizontal</orientation><itemgap>16</itemgap>
+			<onup>9000</onup>
+			<ondown condition="[$EXP[TabHome]]">2100</ondown>
+			<ondown condition="[$EXP[TabSeries]]">2200</ondown>
+			<ondown condition="[$EXP[TabMovies]]">2300</ondown>
+			<!-- izquierda en el primer botón y derecha en el último: destacado anterior / siguiente -->
+			<onleft condition="[$EXP[TabHome]]">Control.Move(2180,-1)</onleft>
+			<onleft condition="[$EXP[TabSeries]]">Control.Move(2280,-1)</onleft>
+			<onleft condition="[$EXP[TabMovies]]">Control.Move(2380,-1)</onleft>
+			<onright condition="[$EXP[TabHome]]">Control.Move(2180,1)</onright>
+			<onright condition="[$EXP[TabSeries]]">Control.Move(2280,1)</onright>
+			<onright condition="[$EXP[TabMovies]]">Control.Move(2380,1)</onright>
+			<visible allowhiddenfocus="true">![$EXP[HeroFocused]] + [[$EXP[TabHome]] | [$EXP[TabSeries]] | [$EXP[TabMovies]]]</visible>
+			<include content="HeroButton">
+				<param name="id" value="2011" /><param name="label" value="$LOCALIZE[208]" />
+				<param name="visible" value="[[$EXP[TabHome]] + !String.IsEmpty(Container(2180).ListItem.Label) + !String.IsEqual(Container(2180).ListItem.DBType,tvshow)] | [[$EXP[TabMovies]] + !String.IsEmpty(Container(2380).ListItem.Label) + !String.IsEqual(Container(2380).ListItem.DBType,tvshow)]" />
+				<param name="home" value="RunPlugin($INFO[Container(2180).ListItem.FileNameAndPath])" />
+				<param name="series" value="RunPlugin($INFO[Container(2280).ListItem.FileNameAndPath])" />
+				<param name="movies" value="RunPlugin($INFO[Container(2380).ListItem.FileNameAndPath])" />
+			</include>
+			<include content="HeroButton">
+				<param name="id" value="2012" /><param name="label" value="$LOCALIZE[31042]" />
+				
+				<!-- la ficha es modal: la acción siguiente (devolver el foco) llega al cerrarla -->
+				<param name="home" value="SetFocus(2180)" /><param name="series" value="SetFocus(2280)" /><param name="movies" value="SetFocus(2380)" />
+				<param name="then" value="Action(Info)" /><param name="after" value="SetFocus(2012)" />
+			</include>
+		</control>
+
 		<!-- ===== Inicio ===== -->
 		<control type="grouplist" id="2100">
 			<usecontrolcoords>true</usecontrolcoords>
 			<top>596</top><width>1920</width><height>3000</height>
-			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
+			<onup>2010</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
 			<visible>[$EXP[TabHome]]</visible>
 			<include content="Row"><param name="id" value="2101" /><param name="index" value="1" /><param name="tab" value="21" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[13362]" /></include>
 			<include content="Row"><param name="id" value="2102" /><param name="index" value="2" /><param name="tab" value="21" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31003]" /></include>
@@ -114,7 +151,7 @@
 		<control type="grouplist" id="2200">
 			<usecontrolcoords>true</usecontrolcoords>
 			<top>596</top><width>1920</width><height>3000</height>
-			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
+			<onup>2010</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
 			<!-- Precargada: «visible» (para que Kodi pida sus filas) pero transparente si no es la pestaña activa -->
 			<visible>[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))</visible>
 			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[TabSeries]]">Conditional</animation>
@@ -129,7 +166,7 @@
 		<control type="grouplist" id="2300">
 			<usecontrolcoords>true</usecontrolcoords>
 			<top>596</top><width>1920</width><height>3000</height>
-			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
+			<onup>2010</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
 			<!-- Precargada: «visible» (para que Kodi pida sus filas) pero transparente si no es la pestaña activa -->
 			<visible>[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))</visible>
 			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[TabMovies]]">Conditional</animation>

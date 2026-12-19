@@ -171,3 +171,7 @@ msgstr ""
 msgctxt "#31041"
 msgid "Nothing matches the chosen filters"
 msgstr ""
+
+msgctxt "#31042"
+msgid "More info"
+msgstr ""

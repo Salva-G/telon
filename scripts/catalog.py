@@ -1,5 +1,5 @@
-# Catálogo completo al estilo Netflix: se elige género, edad y orden, y se abre la cuadrícula.
-#   catalog.py open,movies|tvshows  -> pide el género y abre la cuadrícula (desde las pestañas)
+# Catálogo completo al estilo Netflix: se abre todo de la A a la Z y se filtra con los botones.
+#   catalog.py open,movies|tvshows  -> abre todo, de la A a la Z, sin filtros (desde las pestañas)
 #   catalog.py genre                -> cambia el género de la cuadrícula abierta
 #   catalog.py sort                 -> cambia el campo de orden (se recuerda)
 #   catalog.py dir                  -> alterna ascendente / descendente (se recuerda)
@@ -238,9 +238,10 @@ def back_to_grid(kind, genre):
 args = (sys.argv[1] if len(sys.argv) > 1 else '').split(',') + sys.argv[2:]
 action = args[0]
 if action == 'open' and len(args) > 1 and args[1] in KINDS:
-    g = pick_genre(args[1])
-    if g:
-        show(args[1], g, replace=False)
+    # Al entrar, todo el catálogo de la A a la Z; los filtros se eligen después con los botones
+    for name, value in (('sort', 0), ('dir', 'Ascending'), ('age', 0), ('decade', 0), ('unwatched', 0)):
+        save(name, value)
+    show(args[1], (L(593), ''), replace=False)
 elif action == 'genre' and prop('kind') in KINDS:
     g = pick_genre(prop('kind'))
     if g:
