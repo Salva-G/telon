@@ -17,6 +17,7 @@
 	<!-- El destacado avanza un título cada 10 s -->
 	<onload condition="String.IsEmpty(Window(Home).Property(telon_hero_running))">RunScript(special://skin/scripts/hero.py)</onload>
 	<!-- La intro solo se ve la primera vez que se abre Inicio tras arrancar Kodi -->
+	<onload>AlarmClock(telon_intro,&quot;SetProperty(telon_intro_go,1,home)&quot;,00:01,silent)</onload>
 	<onunload>SetProperty(telon_intro_seen,1,home)</onunload>
 	<controls>
 		<control type="image">
@@ -252,11 +253,14 @@
 			<include content="Row"><param name="id" value="2503" /><param name="index" value="3" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20360]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
 		</control>
 
-		<!-- ===== Intro (≈2 s): el logo sobre un telón que se abre. Va encima de Inicio, así que
-		     las filas se cargan detrás mientras dura. Solo animaciones: no retrasa nada. ===== -->
+		<!-- ===== Intro (≈2,8 s): el logo sobre un telón que se abre. Va encima de Inicio, así que
+		     las filas se cargan detrás mientras dura. Solo animaciones: no retrasa nada.
+		     El movimiento arranca con telon_intro_go (1 s tras abrir Inicio) y no con la ventana:
+		     al arrancar Kodi el reloj de la ventana corre antes del primer fotograma y la intro
+		     se daba por terminada sin llegar a verse. ===== -->
 		<control type="group">
 			<visible>String.IsEmpty(Window(Home).Property(telon_intro_seen)) + !Skin.HasSetting(telon.nointro)</visible>
-			<animation effect="fade" start="100" end="0" delay="1900" time="450" condition="true">Conditional</animation>
+			<animation effect="fade" start="100" end="0" delay="1300" time="450" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
 			<control type="image">
 				<width>1920</width><height>1080</height>
 				<texture colordiffuse="FF000000">white.png</texture>
@@ -264,27 +268,25 @@
 			<control type="image">
 				<width>962</width><height>1080</height>
 				<texture colordiffuse="FF5E0A10">white.png</texture>
-				<animation effect="slide" end="-962,0" delay="750" time="900" tween="cubic" easing="inout" condition="true">Conditional</animation>
+				<animation effect="slide" end="-962,0" delay="300" time="900" tween="cubic" easing="inout" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
 			</control>
 			<control type="image">
 				<width>962</width><height>1080</height>
 				<texture flipx="true" colordiffuse="CC000000">grad_left.png</texture>
-				<animation effect="slide" end="-962,0" delay="750" time="900" tween="cubic" easing="inout" condition="true">Conditional</animation>
+				<animation effect="slide" end="-962,0" delay="300" time="900" tween="cubic" easing="inout" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
 			</control>
 			<control type="image">
 				<left>958</left><width>962</width><height>1080</height>
 				<texture colordiffuse="FF5E0A10">white.png</texture>
-				<animation effect="slide" end="962,0" delay="750" time="900" tween="cubic" easing="inout" condition="true">Conditional</animation>
+				<animation effect="slide" end="962,0" delay="300" time="900" tween="cubic" easing="inout" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
 			</control>
 			<control type="image">
 				<left>958</left><width>962</width><height>1080</height>
 				<texture colordiffuse="CC000000">grad_left.png</texture>
-				<animation effect="slide" end="962,0" delay="750" time="900" tween="cubic" easing="inout" condition="true">Conditional</animation>
+				<animation effect="slide" end="962,0" delay="300" time="900" tween="cubic" easing="inout" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
 			</control>
 			<control type="group">
-				<animation effect="fade" start="0" end="100" time="500" condition="true">Conditional</animation>
-				<animation effect="zoom" start="92" end="100" center="960,540" time="900" tween="cubic" easing="out" condition="true">Conditional</animation>
-				<animation effect="zoom" start="100" end="135" center="960,540" delay="1700" time="650" tween="cubic" easing="in" condition="true">Conditional</animation>
+				<animation effect="zoom" start="100" end="135" center="960,540" delay="1100" time="650" tween="cubic" easing="in" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
 				<control type="image">
 					<left>570</left><top>412</top><width>780</width><height>256</height>
 					<texture>logo.png</texture>
