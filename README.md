@@ -11,9 +11,9 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 - **Catálogo completo, como en Netflix**: al pulsar OK sobre «Series» o «Películas» (o en «Ver todas» al final de sus filas) se abre la cuadrícula con todo, de la A a la Z y sin filtros. Bajo el título, una fila de botones: género; edad (todas, todos los públicos, hasta 7, 12 o 16 años, con la clasificación de Jellyfin; con una edad elegida no salen los títulos sin clasificar); década (de los años 2020 a los 1980, o antes de 1980); «Solo no vistas»; campo de orden (título, añadidos recientemente, año o valoración) y ascendente o descendente. Arriba a la derecha, «Sorpréndeme» elige un título al azar entre los que cumplen los filtros y abre su ficha; al cerrarla (o al terminar lo que se reprodujo desde ella) vuelve la cuadrícula completa. Los filtros se mantienen mientras se está en el catálogo y se quitan al volver a entrar desde Inicio. Atrás vuelve al inicio. La lista de géneros se pide una vez por sesión. Como Jellyfin guarda los géneros tal cual llegan de la fuente de metadatos (a veces en inglés, o repetidos como «Comedia» y «Comedy»), el selector los traduce al idioma de Kodi y junta los repetidos en una sola entrada; de momento hay tabla para el español (`GENRE_NAMES` en `scripts/catalog.py`).
 - **Al pulsar una película o una serie se abre su ficha**, y un episodio se reproduce directamente.
 - **Ficha**: Reproducir o Reanudar, Tráiler y Más opciones (el menú de JellyCon: favoritos, visto o no visto…). En las series también salen las temporadas y los episodios.
-- **Reproductor**: barra roja de progreso, botones de -10 s y +10 s, audio y subtítulos, y una ficha superpuesta al estar 5 s en pausa. Las ventanas de «siguiente episodio», reanudar y saltar intro son las de JellyCon.
+- **Reproductor**: barra roja de progreso, botones de -10 s y +10 s, reproducir/pausa (el icono cambia según el estado), audio y subtítulos, y una ficha superpuesta al estar 5 s en pausa. Izquierda y derecha sobre el vídeo suman 10 s por pulsación (10, 20, 30…) y la barra muestra el salto acumulado antes de aplicarlo. Las ventanas de «siguiente episodio», reanudar y saltar intro son las de JellyCon.
 - **Ligero**: un solo tipo de letra y texturas pequeñas que se tiñen por GPU. Solo se piden las filas de la pestaña abierta (o ya visitada) y, dentro de ella, las tres primeras; el resto se pide a medida que bajas. Kodi pide el contenido de todas las listas al abrir una ventana, estén visibles o no, así que cada ruta está en `xml/Includes_Rows.xml` y queda vacía hasta que toca cargarla. Las imágenes se piden a Jellyfin ya reducidas (tarjetas a 480 px de ancho, fondos a 1280 px) en lugar del original.
-- **Rápido al cambiar de pestaña**: a los 4 y 7 s de abrir el inicio se precargan en segundo plano las primeras filas de Series y Películas, así al entrar ya están (0,2 s en lugar de 7-15 s). Las filas no se recargan mientras navegas: solo al volver al inicio desde otra ventana (por ejemplo, al acabar un vídeo), y solo si JellyCon ha visto contenido nuevo.
+- **Rápido al cambiar de pestaña**: en cuanto acaban de cargar las filas de Inicio se precargan en segundo plano las primeras de Series y, cuando acaban esas, las de Películas; así al entrar ya están (0,2 s en lugar de 7-15 s). Se hace por turnos porque cada fila es una llamada a JellyCon que arranca Python, y en una tele lenta muchas a la vez retrasan las de Inicio. Las filas no se recargan mientras navegas: solo al volver al inicio desde otra ventana (por ejemplo, al acabar un vídeo), y solo si JellyCon ha visto contenido nuevo.
 
 Código: https://github.com/Salva-G/telon · Repositorio de Kodi: https://salva-g.github.io/telon/
 
@@ -40,6 +40,7 @@ La primera vez que se abre el inicio, Telon ajusta Kodi y JellyCon solo (`script
 | Formato del nombre del episodio | `{ItemName}` | La tarjeta ya muestra el nombre de la serie |
 | Sonidos de navegación (Kodi, *Ajustes › Interfaz › Skin*) | Desactivados | Como en las plataformas de streaming |
 | Mostrar el elemento «..» en los listados (Kodi, *Ajustes › Medios*) | No | En la TV se vuelve con Atrás |
+| Pasos de salto (Kodi, *Ajustes › Reproductor › Vídeos*) | Solo -10 s y +10 s | Kodi pasa al siguiente valor de la lista en cada pulsación (10, 30, 60, 180 s…) y, pasado el último, lo va sumando; con un solo valor cada pulsación suma 10 s |
 | Comprobación simple de contenido nuevo | No | Con «Sí», JellyCon manda recargar todas las filas cada vez que refresca una; con «No», solo si hay algo añadido o visto de verdad |
 
 Si cambias esos ajustes a mano después, Telon no los vuelve a tocar. Para que los aplique de nuevo, reinstala el skin o borra sus ajustes.
@@ -57,6 +58,8 @@ Opcional: *Número de elementos filtrados* entre 20 y 25 (filas más cortas, men
 Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los nombres en español que guarda Jellyfin. Si tu biblioteca usa otros nombres, esas filas quedan vacías y se ocultan solas.
 
 ## Cambios
+
+- **0.1.21**: en el reproductor desaparece el círculo rojo gigante (el control deslizante de la barra se dibujaba enorme) y se ve el icono de reproducir/pausa; izquierda y derecha suman 10 s por pulsación (el ajuste se aplica una vez más al arrancar, también a quien ya lo tenía); Series y Películas se precargan cuando acaba Inicio, no a los 4 y 7 s (en el PC, el destacado sale ~1,5 s antes y «Novedades» ~5 s antes).
 
 - **0.1.20**: repositorio de Kodi propio (`repository.telon`, generado con `tools/repo.ps1`) que incluye el de Jellyfin; JellyCon pasa a ser obligatorio y se instala solo.
 - **0.1.19**: el destacado rota 7 títulos y solo con imagen de fondo; Series y Películas tienen su propia lista y no repiten los de Inicio.

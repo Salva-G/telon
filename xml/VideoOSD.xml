@@ -29,11 +29,20 @@
 				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_rew.png" /><param name="visible" value="Player.SeekEnabled" />
 				<param name="onclick" value="Seek(-10)" />
 			</include>
-			<include content="IconButton">
-				<param name="id" value="601" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
-				<param name="bg" value="33FFFFFF" /><param name="icon" value="$VAR[PlayPauseIcon]" /><param name="visible" value="Player.PauseEnabled" />
-				<param name="onclick" value="PlayerControl(Play)" />
-			</include>
+			<!-- Reproducir/pausa: las texturas del radiobutton no admiten $VAR, así que el icono sale de <selected> (en pausa = play) -->
+			<control type="radiobutton" id="601">
+				<width>80</width><height>80</height>
+				<texturefocus>circle.png</texturefocus>
+				<texturenofocus colordiffuse="33FFFFFF">circle.png</texturenofocus>
+				<textureradioonfocus colordiffuse="FF000000">icon_play.png</textureradioonfocus>
+				<textureradioonnofocus>icon_play.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="FF000000">icon_pause.png</textureradioofffocus>
+				<textureradiooffnofocus>icon_pause.png</textureradiooffnofocus>
+				<radioposx>20</radioposx><radioposy>20</radioposy><radiowidth>40</radiowidth><radioheight>40</radioheight>
+				<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+				<onclick>PlayerControl(Play)</onclick>
+				<visible>Player.PauseEnabled</visible>
+			</control>
 			<include content="IconButton">
 				<param name="id" value="602" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
 				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_ffwd.png" /><param name="visible" value="Player.SeekEnabled" />

@@ -8,15 +8,14 @@
 	     así se ven las sugerencias y no la ficha del primer «Continuar viendo» -->
 	<defaultcontrol always="false">2010</defaultcontrol>
 	<include>FadeWindow</include>
-	<onload condition="!Skin.HasSetting(telon.jcsetup4) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
+	<onload condition="!Skin.HasSetting(telon.jcsetup5) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
 	<!-- Instantánea de las marcas de recarga de JellyCon (ver Includes_Rows.xml) -->
 	<onload>SetProperty(telon_reload,$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)],home)</onload>
 	<onload>SetProperty(telon_rnd_movies,$INFO[Window(Home).Property(plugin.video.jellycon-random-movies-changed)],home)</onload>
 	<onload>SetProperty(telon_rnd_tvshows,$INFO[Window(Home).Property(plugin.video.jellycon-random-tvshows-changed)],home)</onload>
-	<!-- Precarga: las primeras filas de Series y Películas se piden en segundo plano poco después del inicio -->
-	<onload>AlarmClock(telon_pre_series,&quot;SetProperty(seen_series,1,home)&quot;,00:04,silent)</onload>
-	<onload>AlarmClock(telon_pre_movies,&quot;SetProperty(seen_movies,1,home)&quot;,00:07,silent)</onload>
-	<!-- El destacado avanza un título cada 10 s -->
+	<!-- El destacado avanza un título cada 10 s. hero.py también precarga Series y Películas en
+	     segundo plano, cada una cuando acaba la anterior, para no frenar las filas de Inicio -->
+
 	<onload condition="String.IsEmpty(Window(Home).Property(telon_hero_running))">RunScript(special://skin/scripts/hero.py)</onload>
 	<!-- La intro solo se ve la primera vez que se abre Inicio tras arrancar Kodi -->
 	<onload>AlarmClock(telon_intro,&quot;SetProperty(telon_intro_go,1,home)&quot;,00:01,silent)</onload>

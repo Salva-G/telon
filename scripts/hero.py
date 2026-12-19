@@ -14,6 +14,12 @@ SECONDS = 10
 SHOWN = 7  # títulos que rotan en el destacado
 TICK = 0.2
 
+# Precarga de Series y Películas: cada una espera a que acabe de cargar la anterior (Inicio,
+# luego Series). Así las llamadas a JellyCon no compiten con las filas que se están viendo,
+# que en una tele lenta tardaban mucho más. Si algo no carga, se precarga igual al minuto.
+PRELOAD = (('seen_series', (2180, 2101, 2102, 2103)), ('seen_movies', (2280, 2201, 2202, 2203)))
+PRELOAD_MAX = 60
+
 home = xbmcgui.Window(10000)
 cache = {}
 home_titles = set()  # los que rotan en Inicio, para no repetirlos en Series y Películas
@@ -66,12 +72,28 @@ def move(lid, step):
         xbmc.executebuiltin('Control.Move(%d,%d)' % (lid, target - current))
 
 
+def preload(elapsed):
+    """Marca la siguiente pestaña para precargar cuando la anterior ya tiene su destacado
+    y ninguna de sus filas se está actualizando."""
+    for prop, rows in PRELOAD:
+        if home.getProperty(prop):
+            continue
+        ready = int(label(rows[0], 'NumItems') or 0) and not any(
+            xbmc.getCondVisibility('Container(%d).IsUpdating' % r) for r in rows)
+        if ready or elapsed > PRELOAD_MAX:
+            home.setProperty(prop, '1')
+        return
+
+
 if not home.getProperty('telon_hero_running'):
     home.setProperty('telon_hero_running', '1')
     monitor = xbmc.Monitor()
     waited = 0.0
+    elapsed = 0.0
     try:
         while not monitor.waitForAbort(TICK):
+            elapsed += TICK
+            preload(elapsed)
             lid = LISTS.get(home.getProperty('tab'))
             if lid:
                 # que se vea desde el primer momento uno de los elegidos (y que Inicio
