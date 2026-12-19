@@ -92,6 +92,7 @@ Los textos que vienen de JellyCon (como «Todo» en la lista de temporadas) los 
 - `tools/logo.ps1` regenera el logo (`media/logo.png`) y el icono (`resources/icon.png`).
 - `tools/build.ps1` genera `dist/skin.telon-<versión>.zip`.
 - `tools/repo.ps1 -BaseUrl <dirección>` genera en `dist/repo` el repositorio de Kodi (zips, `addons.xml` y su md5, iconos e `index.html`), listo para subir a la web. `repository.telon/` es el complemento del repositorio; su `@BASE@` se cambia por la dirección.
+- `tools/publish.ps1` publica en GitHub (`Salva-G/telon`): el código en `main` y el repositorio de Kodi en `gh-pages`, que sirve GitHub Pages en https://salva-g.github.io/telon/. Antes, sube la versión en `addon.xml`. Usa el token de `~/.ssh/github_token`.
 
 El catálogo (género y orden) está en `scripts/catalog.py`: construye rutas `GET_CONTENT` de JellyCon con `sort=none`, para que Kodi no reordene lo que devuelve Jellyfin, y `telon_cat=1`, que la ventana `MyVideoNav.xml` usa para mostrar los botones.
 
