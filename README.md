@@ -51,6 +51,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.18**: Inicio se abre con el foco en el destacado (Reproducir / Más información), no en «Continuar viendo».
 - **0.1.17**: la intro se ve de verdad al arrancar Kodi (antes se daba por terminada antes del primer fotograma) y dura menos de 3 s.
 - **0.1.16**: ajuste «Mostrar la intro al arrancar» (activado por defecto).
 - **0.1.15**: el nombre pasa a «Telon», sin tilde; logo nuevo (escenario con el telón abierto + «TELON») en la cabecera y en la intro, y el mismo símbolo como icono del complemento.

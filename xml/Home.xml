@@ -4,7 +4,9 @@
 	GET_CONTENT propias. Solo se cargan las filas de la pestaña visible.
 -->
 <window>
-	<defaultcontrol always="false">2100</defaultcontrol>
+	<!-- Al abrir Inicio el foco va a los botones del destacado (Reproducir / Más información),
+	     así se ven las sugerencias y no la ficha del primer «Continuar viendo» -->
+	<defaultcontrol always="false">2010</defaultcontrol>
 	<include>FadeWindow</include>
 	<onload condition="!Skin.HasSetting(telon.jcsetup4) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
 	<!-- Instantánea de las marcas de recarga de JellyCon (ver Includes_Rows.xml) -->
