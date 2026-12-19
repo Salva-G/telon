@@ -1,7 +1,9 @@
-# Catálogo completo al estilo Netflix: se elige género y orden, y se abre la cuadrícula.
+# Catálogo completo al estilo Netflix: se elige género, edad y orden, y se abre la cuadrícula.
 #   catalog.py open,movies|tvshows  -> pide el género y abre la cuadrícula (desde las pestañas)
 #   catalog.py genre                -> cambia el género de la cuadrícula abierta
-#   catalog.py sort                 -> cambia el orden de la cuadrícula abierta (se recuerda)
+#   catalog.py sort                 -> cambia el campo de orden (se recuerda)
+#   catalog.py dir                  -> alterna ascendente / descendente (se recuerda)
+#   catalog.py age                  -> filtro por edad (se recuerda)
 # Las rutas son GET_CONTENT de JellyCon, igual que las filas del inicio (xml/Includes_Rows.xml).
 # sort=none: JellyCon deja a Kodi el orden que da Jellyfin (si no, Kodi reordena por título).
 import json
@@ -95,27 +97,61 @@ def pick_genre(kind):
     return options[i] if i >= 0 else None
 
 
-def sort_index():
+# Edad: (clasificación máxima en Jellyfin, años). Jellyfin entiende las clasificaciones españolas
+# (ES-APTA, ES-7…) y las compara también con las de otros países. Con una edad elegida se dejan
+# fuera los títulos sin clasificar, para que no se cuelen en un filtro infantil.
+AGES = [('', None), ('ES-APTA', 0), ('ES-7', 7), ('ES-12', 12), ('ES-16', 16)]
+
+
+def age_label(i):
+    years = AGES[i][1]
+    if years is None:
+        return L(31031)                      # Todas las edades
+    if years == 0:
+        return L(31032)                      # Todos los públicos
+    return L(31033).replace('{0}', str(years))  # Hasta N años
+
+
+def setting(name, count):
+    """Índice guardado (sort, age): primero el de esta sesión, si no el del skin. Fuera de rango -> 0."""
+    raw = prop(name) or xbmc.getInfoLabel('Skin.String(telon.%s)' % name)
     try:
-        return min(max(int(xbmc.getInfoLabel('Skin.String(telon.sort)') or 0), 0), len(SORTS) - 1)
+        return min(max(int(raw or 0), 0), count - 1)
     except ValueError:
         return 0
 
 
-def show(kind, genre, replace, s=None):
-    """Abre (o sustituye) la cuadrícula con el género y el orden (s; por defecto, el guardado)."""
-    s = sort_index() if s is None else s
-    _, by, order = SORTS[s]
+def save(name, value):
+    """Para esta sesión (inmediato) y para la siguiente (Skin.SetString no es inmediato)."""
+    prop(name, str(value))
+    xbmc.executebuiltin('Skin.SetString(telon.%s,%s)' % (name, value))
+
+
+def direction(s):
+    """Orden efectivo: el elegido con el botón, o el natural del campo (A-Z, lo más nuevo primero…)."""
+    d = prop('dir') or xbmc.getInfoLabel('Skin.String(telon.dir)')
+    return d if d in ('Ascending', 'Descending') else SORTS[s][2]
+
+
+def show(kind, genre, replace):
+    """Abre (o sustituye) la cuadrícula con el género, la edad y el orden actuales."""
+    s = setting('sort', len(SORTS))
+    a = setting('age', len(AGES))
+    order = direction(s)
     q = ('/Users/{userid}/Items?Recursive=true&IsMissing=false&ImageTypeLimit=1&Fields={field_filters}'
-         '&IncludeItemTypes=%s&SortBy=%s&SortOrder=%s' % (KINDS[kind][0], by, order))
+         '&IncludeItemTypes=%s&SortBy=%s&SortOrder=%s' % (KINDS[kind][0], SORTS[s][1], order))
     if genre[1]:
         q += '&GenreIds=' + genre[1]
+    if AGES[a][0]:
+        q += '&MaxOfficialRating=%s&HasParentalRating=true' % AGES[a][0]
     url = 'plugin://plugin.video.jellycon/?url=%s&mode=GET_CONTENT&media_type=%s&sort=none&telon_cat=1' % (quote(q, safe=''), kind)
     prop('kind', kind)
     prop('genre_id', genre[1])
     prop('title', L(KINDS[kind][2]) + ('  ·  ' + genre[0] if genre[1] else ''))
     prop('genre', genre[0])
     prop('sort', L(550).replace('{0:s}', L(SORTS[s][0])))
+    prop('age_label', age_label(a))
+    prop('dir_label', L(584 if order == 'Ascending' else 585))
     if replace:
         xbmc.executebuiltin('Container.Update("%s",replace)' % url)
     else:
@@ -133,7 +169,19 @@ elif action == 'genre' and prop('kind') in KINDS:
     if g:
         show(prop('kind'), g, replace=True)
 elif action == 'sort' and prop('kind') in KINDS:
-    i = xbmcgui.Dialog().select(L(550).replace('{0:s}', '').strip(' :'), [L(s[0]) for s in SORTS], preselect=sort_index())
+    i = xbmcgui.Dialog().select(L(550).replace('{0:s}', '').strip(' :'), [L(s[0]) for s in SORTS],
+                                preselect=setting('sort', len(SORTS)))
     if i >= 0:
-        xbmc.executebuiltin('Skin.SetString(telon.sort,%d)' % i)
-        show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True, s=i)
+        save('sort', i)
+        save('dir', 'auto')  # al cambiar de campo, su orden natural (A-Z, lo más nuevo primero…)
+        show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+elif action == 'dir' and prop('kind') in KINDS:
+    current = direction(setting('sort', len(SORTS)))
+    save('dir', 'Descending' if current == 'Ascending' else 'Ascending')
+    show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+elif action == 'age' and prop('kind') in KINDS:
+    i = xbmcgui.Dialog().select(L(31030), [age_label(n) for n in range(len(AGES))],
+                                preselect=setting('age', len(AGES)))
+    if i >= 0:
+        save('age', i)
+        show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)

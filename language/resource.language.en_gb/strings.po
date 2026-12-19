@@ -124,3 +124,18 @@ msgctxt "#31029"
 msgid "Clear last search"
 msgstr ""
 
+msgctxt "#31030"
+msgid "Age"
+msgstr ""
+
+msgctxt "#31031"
+msgid "All ages"
+msgstr ""
+
+msgctxt "#31032"
+msgid "All audiences"
+msgstr ""
+
+msgctxt "#31033"
+msgid "Up to {0} years"
+msgstr ""
