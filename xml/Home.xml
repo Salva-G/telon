@@ -69,8 +69,8 @@
 			<orientation>horizontal</orientation><itemgap>6</itemgap>
 			<onright>9100</onright>
 			<include content="NavButton"><param name="id" value="9001" /><param name="label" value="$LOCALIZE[10000]" /><param name="tab" value="home" /><param name="down" value="2100" /><param name="click" value="SetFocus(2100)" /><param name="sel" value="[$EXP[TabHome]]" /></include>
-			<include content="NavButton"><param name="id" value="9002" /><param name="label" value="$LOCALIZE[36903]" /><param name="tab" value="series" /><param name="down" value="2200" /><param name="click" value="ActivateWindow(Videos,&quot;plugin://plugin.video.jellycon/?mode=SHOW_CONTENT&amp;item_type=Series&amp;media_type=tvshows&quot;,return)" /><param name="sel" value="[$EXP[TabSeries]]" /></include>
-			<include content="NavButton"><param name="id" value="9003" /><param name="label" value="$LOCALIZE[20342]" /><param name="tab" value="movies" /><param name="down" value="2300" /><param name="click" value="ActivateWindow(Videos,&quot;plugin://plugin.video.jellycon/?mode=SHOW_CONTENT&amp;item_type=Movie&amp;media_type=movies&quot;,return)" /><param name="sel" value="[$EXP[TabMovies]]" /></include>
+			<include content="NavButton"><param name="id" value="9002" /><param name="label" value="$LOCALIZE[36903]" /><param name="tab" value="series" /><param name="down" value="2200" /><param name="click" value="RunScript(special://skin/scripts/catalog.py,open,tvshows)" /><param name="sel" value="[$EXP[TabSeries]]" /></include>
+			<include content="NavButton"><param name="id" value="9003" /><param name="label" value="$LOCALIZE[20342]" /><param name="tab" value="movies" /><param name="down" value="2300" /><param name="click" value="RunScript(special://skin/scripts/catalog.py,open,movies)" /><param name="sel" value="[$EXP[TabMovies]]" /></include>
 			<include content="NavButton"><param name="id" value="9004" /><param name="label" value="$LOCALIZE[31000]" /><param name="tab" value="mylist" /><param name="down" value="2401" /><param name="click" value="SetFocus(2401)" /><param name="sel" value="[$EXP[TabMyList]]" /></include>
 			<include content="NavButton"><param name="id" value="9005" /><param name="label" value="$LOCALIZE[137]" /><param name="tab" value="search" /><param name="down" value="2500" /><param name="click" value="SetFocus(2500)" /><param name="sel" value="[$EXP[TabSearch]]" /></include>
 		</control>
@@ -122,8 +122,7 @@
 			<include content="Row"><param name="id" value="2202" /><param name="index" value="2" /><param name="tab" value="22" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31010]" /></include>
 			<include content="Row"><param name="id" value="2203" /><param name="index" value="3" /><param name="tab" value="22" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31006]" /></include>
 			<include content="Row"><param name="id" value="2204" /><param name="index" value="4" /><param name="tab" value="22" /><param name="need" value="1" /><param name="label" value="$LOCALIZE[31009]" /></include>
-			<include content="CatalogButton"><param name="id" value="2290" /><param name="label" value="$LOCALIZE[31016]" />
-				<param name="path" value="plugin://plugin.video.jellycon/?mode=SHOW_CONTENT&amp;item_type=Series&amp;media_type=tvshows" /></include>
+			<include content="CatalogButton"><param name="id" value="2290" /><param name="label" value="$LOCALIZE[31016]" /><param name="kind" value="tvshows" /></include>
 		</control>
 
 		<!-- ===== Películas ===== -->
@@ -143,8 +142,7 @@
 			<include content="Row"><param name="id" value="2307" /><param name="index" value="7" /><param name="tab" value="23" /><param name="need" value="4" /><param name="label" value="$LOCALIZE[31013]" /><param name="cond" value="!Skin.HasSetting(telon.nogenres)" /></include>
 			<include content="Row"><param name="id" value="2308" /><param name="index" value="8" /><param name="tab" value="23" /><param name="need" value="5" /><param name="label" value="$LOCALIZE[31014]" /><param name="cond" value="!Skin.HasSetting(telon.nogenres)" /></include>
 			<include content="Row"><param name="id" value="2309" /><param name="index" value="9" /><param name="tab" value="23" /><param name="need" value="6" /><param name="label" value="$LOCALIZE[590]" /></include>
-			<include content="CatalogButton"><param name="id" value="2390" /><param name="label" value="$LOCALIZE[31015]" />
-				<param name="path" value="plugin://plugin.video.jellycon/?mode=SHOW_CONTENT&amp;item_type=Movie&amp;media_type=movies" /></include>
+			<include content="CatalogButton"><param name="id" value="2390" /><param name="label" value="$LOCALIZE[31015]" /><param name="kind" value="movies" /></include>
 		</control>
 
 		<!-- ===== Mi lista (cuadrícula) ===== -->

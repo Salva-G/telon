@@ -1,0 +1,106 @@
+# Catálogo completo al estilo Netflix: se elige género y orden, y se abre la cuadrícula.
+#   catalog.py open,movies|tvshows  -> pide el género y abre la cuadrícula (desde las pestañas)
+#   catalog.py genre                -> cambia el género de la cuadrícula abierta
+#   catalog.py sort                 -> cambia el orden de la cuadrícula abierta (se recuerda)
+# Las rutas son GET_CONTENT de JellyCon, igual que las filas del inicio (xml/Includes_Rows.xml).
+# sort=none: JellyCon deja a Kodi el orden que da Jellyfin (si no, Kodi reordena por título).
+import json
+import re
+import sys
+from urllib.parse import quote, unquote
+
+import xbmc
+import xbmcgui
+
+HOME = xbmcgui.Window(10000)
+L = xbmc.getLocalizedString
+
+# media_type de Kodi -> (tipo en Jellyfin, tipo para el listado de géneros de JellyCon, título)
+KINDS = {'movies': ('Movie', 'movie', 20342), 'tvshows': ('Series', 'tvshow', 36903)}
+# (texto, SortBy, SortOrder); el primero es el orden por defecto
+SORTS = [(556, 'SortName', 'Ascending'),
+         (20382, 'DateCreated', 'Descending'),
+         (562, 'ProductionYear,SortName', 'Descending'),
+         (563, 'CommunityRating', 'Descending')]
+
+
+def prop(name, value=None):
+    if value is None:
+        return HOME.getProperty('telon_cat_' + name)
+    HOME.setProperty('telon_cat_' + name, value)
+
+
+def genres(kind):
+    """Géneros de la biblioteca: [(nombre, id)]. Se guardan durante la sesión (pedirlos cuesta 1-2 s)."""
+    cached = prop('genres_' + kind)
+    if cached:
+        return json.loads(cached)
+    path = 'plugin://plugin.video.jellycon/?mode=GENRES&item_type=' + KINDS[kind][1]
+    xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+    try:
+        res = json.loads(xbmc.executeJSONRPC(json.dumps({
+            'jsonrpc': '2.0', 'id': 1, 'method': 'Files.GetDirectory',
+            'params': {'directory': path, 'media': 'files'}})))
+    finally:
+        xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+    found = []
+    for item in res.get('result', {}).get('files') or []:
+        m = re.search(r'GenreIds=([0-9a-fA-F]+)', unquote(unquote(item.get('file', ''))))
+        if m:
+            found.append((item.get('label', ''), m.group(1)))
+    if found:
+        prop('genres_' + kind, json.dumps(found))
+    return found
+
+
+def pick_genre(kind):
+    """Devuelve (nombre, id) o None si se cancela. «Todos» tiene id vacío."""
+    options = [(L(593), '')] + genres(kind)
+    current = prop('genre_id') if prop('kind') == kind else ''
+    pre = next((i for i, o in enumerate(options) if o[1] == current), 0)
+    i = xbmcgui.Dialog().select(L(KINDS[kind][2]), [o[0] for o in options], preselect=pre)
+    return options[i] if i >= 0 else None
+
+
+def sort_index():
+    try:
+        return min(max(int(xbmc.getInfoLabel('Skin.String(telon.sort)') or 0), 0), len(SORTS) - 1)
+    except ValueError:
+        return 0
+
+
+def show(kind, genre, replace, s=None):
+    """Abre (o sustituye) la cuadrícula con el género y el orden (s; por defecto, el guardado)."""
+    s = sort_index() if s is None else s
+    _, by, order = SORTS[s]
+    q = ('/Users/{userid}/Items?Recursive=true&IsMissing=false&ImageTypeLimit=1&Fields={field_filters}'
+         '&IncludeItemTypes=%s&SortBy=%s&SortOrder=%s' % (KINDS[kind][0], by, order))
+    if genre[1]:
+        q += '&GenreIds=' + genre[1]
+    url = 'plugin://plugin.video.jellycon/?url=%s&mode=GET_CONTENT&media_type=%s&sort=none&telon_cat=1' % (quote(q, safe=''), kind)
+    prop('kind', kind)
+    prop('genre_id', genre[1])
+    prop('title', L(KINDS[kind][2]) + ('  ·  ' + genre[0] if genre[1] else ''))
+    prop('genre', genre[0])
+    prop('sort', L(550).replace('{0:s}', L(SORTS[s][0])))
+    if replace:
+        xbmc.executebuiltin('Container.Update("%s",replace)' % url)
+    else:
+        xbmc.executebuiltin('ActivateWindow(Videos,"%s",return)' % url)
+
+
+args = (sys.argv[1] if len(sys.argv) > 1 else '').split(',') + sys.argv[2:]
+action = args[0]
+if action == 'open' and len(args) > 1 and args[1] in KINDS:
+    g = pick_genre(args[1])
+    if g:
+        show(args[1], g, replace=False)
+elif action == 'genre' and prop('kind') in KINDS:
+    g = pick_genre(prop('kind'))
+    if g:
+        show(prop('kind'), g, replace=True)
+elif action == 'sort' and prop('kind') in KINDS:
+    i = xbmcgui.Dialog().select(L(550).replace('{0:s}', '').strip(' :'), [L(s[0]) for s in SORTS], preselect=sort_index())
+    if i >= 0:
+        xbmc.executebuiltin('Skin.SetString(telon.sort,%d)' % i)
+        show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True, s=i)

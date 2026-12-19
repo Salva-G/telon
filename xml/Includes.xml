@@ -307,7 +307,7 @@
 		</definition>
 	</include>
 
-	<!-- Botón al final de una pestaña para abrir el catálogo completo (vista de cuadrícula propia) -->
+	<!-- Botón al final de una pestaña para abrir el catálogo completo (mismo selector que OK en la pestaña) -->
 	<include name="CatalogButton">
 		<control type="button" id="$PARAM[id]">
 			<left>80</left><width>560</width><height>76</height>
@@ -318,7 +318,21 @@
 			<label>$PARAM[label]</label>
 			<onfocus>SetProperty(row,99,home)</onfocus>
 			<onback>SetFocus(9000)</onback>
-			<onclick>ActivateWindow(Videos,"$PARAM[path]",return)</onclick>
+			<onclick>RunScript(special://skin/scripts/catalog.py,open,$PARAM[kind])</onclick>
+		</control>
+	</include>
+
+	<!-- Botón de la cabecera del catálogo (Género / Orden): abre el selector de scripts/catalog.py -->
+	<include name="CatalogPill">
+		<control type="button" id="$PARAM[id]">
+			<width>auto</width><height>64</height>
+			<font>font12_b</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
+			<textoffsetx>30</textoffsetx><aligny>center</aligny>
+			<texturefocus border="31">pill.png</texturefocus>
+			<texturenofocus border="31" colordiffuse="33FFFFFF">pill.png</texturenofocus>
+			<label>$PARAM[label]</label>
+			<onclick>RunScript(special://skin/scripts/catalog.py,$PARAM[action])</onclick>
+			<onback>ActivateWindow(Home)</onback>
 		</control>
 	</include>
 
@@ -470,6 +484,7 @@
 	</include>
 	<!-- Título del listado: el catálogo completo de JellyCon no trae nombre («JellyCon»), se pone el de la pestaña -->
 	<variable name="CatalogTitle">
+		<value condition="String.Contains(Container.FolderPath,telon_cat)">$INFO[Window(Home).Property(telon_cat_title)]</value>
 		<value condition="String.Contains(Container.FolderPath,item_type=Movie)">$LOCALIZE[20342]</value>
 		<value condition="String.Contains(Container.FolderPath,item_type=Series)">$LOCALIZE[36903]</value>
 		<value>$INFO[Container.FolderName]</value>

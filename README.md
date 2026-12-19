@@ -6,6 +6,7 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 
 - **Inicio** con menú superior (Inicio, Series, Películas, Mi lista y Buscar) y filas horizontales. Cada fila es un widget de JellyCon o una consulta propia a Jellyfin.
 - **Bloque principal**: fondo, logo o título, año, clasificación, duración, nota y sinopsis del elemento seleccionado.
+- **Catálogo completo, como en Netflix**: al pulsar OK sobre «Series» o «Películas» (o en «Ver todas» al final de sus filas) se elige un género («Todos» el primero) y se abre la cuadrícula. Arriba, dos botones cambian el género y el orden: título, añadidos recientemente, año o valoración. El orden elegido se recuerda; Atrás vuelve al inicio. La lista de géneros se pide una vez por sesión.
 - **Al pulsar una película o una serie se abre su ficha**, y un episodio se reproduce directamente.
 - **Ficha**: Reproducir o Reanudar, Tráiler y Más opciones (el menú de JellyCon: favoritos, visto o no visto…). En las series también salen las temporadas y los episodios.
 - **Reproductor**: barra roja de progreso, botones de -10 s y +10 s, audio y subtítulos, y una ficha superpuesta al estar 5 s en pausa. Las ventanas de «siguiente episodio», reanudar y saltar intro son las de JellyCon.
@@ -47,6 +48,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.6**: OK sobre «Series» o «Películas» pide el género y abre la cuadrícula, con botones de género y orden (`scripts/catalog.py`); en las ventanas de selección ya se ve la opción marcada (antes quedaba en blanco).
 - **0.1.5**: pulsar OK sobre «Series» o «Películas» abre el catálogo completo (todas, por orden alfabético, en cuadrícula); al pasar por encima se siguen viendo las filas. El listado se titula con el nombre de la pestaña y ya no empieza por «..». Kodi queda sin sonidos de navegación.
 - **0.1.4**: Series y Películas abren al instante (precarga en segundo plano); se acaba la recarga en bucle de todas las filas (la provocaban «Recomendadas» y las filas por género, que devuelven algo distinto en cada llamada); «Recomendadas» se pide al bajar, porque es la llamada más lenta de JellyCon (≈2,5 s); las filas por género muestran lo más reciente del género en lugar de un orden aleatorio.
 - **0.1.3**: textos en el idioma de Kodi (cadenas propias de Kodi siempre que existen; las de Telón en `language/`, en inglés y español); ficha con fondo a pantalla completa, sin «Reproducir» en series y con los títulos de episodio enteros.
@@ -64,6 +66,8 @@ Los textos que vienen de JellyCon (como «Todo» en la lista de temporadas) los 
 
 - `tools/make_media.ps1` regenera las texturas de `media/`.
 - `tools/build.ps1` genera `dist/skin.telon-<versión>.zip`.
+
+El catálogo (género y orden) está en `scripts/catalog.py`: construye rutas `GET_CONTENT` de JellyCon con `sort=none`, para que Kodi no reordene lo que devuelve Jellyfin, y `telon_cat=1`, que la ventana `MyVideoNav.xml` usa para mostrar los botones.
 
 Para cambiar las filas, edita `xml/Home.xml` (cada fila es un `<include content="Row">`) y su ruta en `xml/Includes_Rows.xml` (variable `RowPath<id>`). Los tipos de widget disponibles son `nextup_episodes`, `inprogress_movies`, `inprogress_episodes`, `recent_movies`, `recent_tvshows`, `recent_episodes`, `recent_all`, `movie_recommendations`, `random_movies`, `random_tvshows`, `random_all` y `favorites_all`.
 
