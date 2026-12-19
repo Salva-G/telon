@@ -10,6 +10,7 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 - **Ficha**: Reproducir o Reanudar, Tráiler y Más opciones (el menú de JellyCon: favoritos, visto o no visto…). En las series también salen las temporadas y los episodios.
 - **Reproductor**: barra roja de progreso, botones de -10 s y +10 s, audio y subtítulos, y una ficha superpuesta al estar 5 s en pausa. Las ventanas de «siguiente episodio», reanudar y saltar intro son las de JellyCon.
 - **Ligero**: un solo tipo de letra y texturas pequeñas que se tiñen por GPU. Solo se piden las filas de la pestaña abierta (o ya visitada) y, dentro de ella, las tres primeras; el resto se pide a medida que bajas. Kodi pide el contenido de todas las listas al abrir una ventana, estén visibles o no, así que cada ruta está en `xml/Includes_Rows.xml` y queda vacía hasta que toca cargarla. Las imágenes se piden a Jellyfin ya reducidas (tarjetas a 480 px de ancho, fondos a 1280 px) en lugar del original.
+- **Rápido al cambiar de pestaña**: a los 4 y 7 s de abrir el inicio se precargan en segundo plano las primeras filas de Series y Películas, así al entrar ya están (0,2 s en lugar de 7-15 s). Las filas no se recargan mientras navegas: solo al volver al inicio desde otra ventana (por ejemplo, al acabar un vídeo), y solo si JellyCon ha visto contenido nuevo.
 
 ## Instalación
 
@@ -27,6 +28,7 @@ La primera vez que se abre el inicio, Telón ajusta JellyCon solo (`scripts/jell
 | Usar datos en caché para widgets | Sí | El inicio carga al instante después de la primera vez |
 | Aplanar temporada única (*flatten single season*) | No | La ficha de la serie necesita la lista de temporadas |
 | Formato del nombre del episodio | `{ItemName}` | La tarjeta ya muestra el nombre de la serie |
+| Comprobación simple de contenido nuevo | No | Con «Sí», JellyCon manda recargar todas las filas cada vez que refresca una; con «No», solo si hay algo añadido o visto de verdad |
 
 Si cambias esos ajustes a mano después, Telón no los vuelve a tocar. Para que los aplique de nuevo, reinstala el skin o borra sus ajustes.
 
@@ -43,6 +45,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.4**: Series y Películas abren al instante (precarga en segundo plano); se acaba la recarga en bucle de todas las filas (la provocaban «Recomendadas» y las filas por género, que devuelven algo distinto en cada llamada); «Recomendadas» se pide al bajar, porque es la llamada más lenta de JellyCon (≈2,5 s); las filas por género muestran lo más reciente del género en lugar de un orden aleatorio.
 - **0.1.3**: textos en el idioma de Kodi (cadenas propias de Kodi siempre que existen; las de Telón en `language/`, en inglés y español); ficha con fondo a pantalla completa, sin «Reproducir» en series y con los títulos de episodio enteros.
 - **0.1.2** (probada en Kodi 21.3 para Windows con Jellyfin real): textos que no se veían (títulos de tarjetas, cabecera, ficha y diálogos), filas alineadas a 80 px, la fila elegida sube entera bajo la cabecera, marco completo y solo en la fila con foco, degradados sin corte, carga real solo de la pestaña abierta (antes se pedían todas las filas al abrir el inicio y las búsquedas vacías abrían el teclado), episodios sin repetir el nombre de la serie.
 - **0.1.1**: JellyCon se configura solo; carga perezosa de filas; imágenes reducidas en el servidor; sin parpadeo del fondo al moverse; zoom de las tarjetas centrado.

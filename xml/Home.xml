@@ -6,7 +6,14 @@
 <window>
 	<defaultcontrol always="false">2100</defaultcontrol>
 	<include>FadeWindow</include>
-	<onload condition="!Skin.HasSetting(telon.jcsetup2) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
+	<onload condition="!Skin.HasSetting(telon.jcsetup3) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
+	<!-- Instantánea de las marcas de recarga de JellyCon (ver Includes_Rows.xml) -->
+	<onload>SetProperty(telon_reload,$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)],home)</onload>
+	<onload>SetProperty(telon_rnd_movies,$INFO[Window(Home).Property(plugin.video.jellycon-random-movies-changed)],home)</onload>
+	<onload>SetProperty(telon_rnd_tvshows,$INFO[Window(Home).Property(plugin.video.jellycon-random-tvshows-changed)],home)</onload>
+	<!-- Precarga: las primeras filas de Series y Películas se piden en segundo plano poco después del inicio -->
+	<onload>AlarmClock(telon_pre_series,&quot;SetProperty(seen_series,1,home)&quot;,00:04,silent)</onload>
+	<onload>AlarmClock(telon_pre_movies,&quot;SetProperty(seen_movies,1,home)&quot;,00:07,silent)</onload>
 	<controls>
 		<control type="image">
 			<width>1920</width><height>1080</height>
@@ -108,7 +115,9 @@
 			<usecontrolcoords>true</usecontrolcoords>
 			<top>596</top><width>1920</width><height>3000</height>
 			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
-			<visible>[$EXP[TabSeries]]</visible>
+			<!-- Precargada: «visible» (para que Kodi pida sus filas) pero transparente si no es la pestaña activa -->
+			<visible>[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[TabSeries]]">Conditional</animation>
 			<include content="Row"><param name="id" value="2201" /><param name="index" value="1" /><param name="tab" value="22" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[13362]" /></include>
 			<include content="Row"><param name="id" value="2202" /><param name="index" value="2" /><param name="tab" value="22" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31010]" /></include>
 			<include content="Row"><param name="id" value="2203" /><param name="index" value="3" /><param name="tab" value="22" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31006]" /></include>
@@ -122,10 +131,12 @@
 			<usecontrolcoords>true</usecontrolcoords>
 			<top>596</top><width>1920</width><height>3000</height>
 			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
-			<visible>[$EXP[TabMovies]]</visible>
+			<!-- Precargada: «visible» (para que Kodi pida sus filas) pero transparente si no es la pestaña activa -->
+			<visible>[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[TabMovies]]">Conditional</animation>
 			<include content="Row"><param name="id" value="2301" /><param name="index" value="1" /><param name="tab" value="23" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20386]" /></include>
 			<include content="Row"><param name="id" value="2302" /><param name="index" value="2" /><param name="tab" value="23" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31003]" /></include>
-			<include content="Row"><param name="id" value="2303" /><param name="index" value="3" /><param name="tab" value="23" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31005]" /></include>
+			<include content="Row"><param name="id" value="2303" /><param name="index" value="3" /><param name="tab" value="23" /><param name="need" value="1" /><param name="label" value="$LOCALIZE[31005]" /></include>
 			<include content="Row"><param name="id" value="2304" /><param name="index" value="4" /><param name="tab" value="23" /><param name="need" value="1" /><param name="label" value="$LOCALIZE[31006]" /></include>
 			<include content="Row"><param name="id" value="2305" /><param name="index" value="5" /><param name="tab" value="23" /><param name="need" value="2" /><param name="label" value="$LOCALIZE[31011]" /><param name="cond" value="!Skin.HasSetting(telon.nogenres)" /></include>
 			<include content="Row"><param name="id" value="2306" /><param name="index" value="6" /><param name="tab" value="23" /><param name="need" value="3" /><param name="label" value="$LOCALIZE[31012]" /><param name="cond" value="!Skin.HasSetting(telon.nogenres)" /></include>
