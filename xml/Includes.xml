@@ -327,7 +327,7 @@
 		<control type="button" id="$PARAM[id]">
 			<width>auto</width><height>64</height>
 			<font>font12_b</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
-			<textoffsetx>30</textoffsetx><aligny>center</aligny>
+			<textoffsetx>24</textoffsetx><aligny>center</aligny>
 			<texturefocus border="31">pill.png</texturefocus>
 			<texturenofocus border="31" colordiffuse="33FFFFFF">pill.png</texturenofocus>
 			<label>$PARAM[label]</label>

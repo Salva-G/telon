@@ -139,3 +139,35 @@ msgstr ""
 msgctxt "#31033"
 msgid "Up to {0} years"
 msgstr ""
+
+msgctxt "#31034"
+msgid "Decade"
+msgstr ""
+
+msgctxt "#31035"
+msgid "{0}s"
+msgstr ""
+
+msgctxt "#31036"
+msgid "Before {0}"
+msgstr ""
+
+msgctxt "#31037"
+msgid "Watched: all"
+msgstr ""
+
+msgctxt "#31038"
+msgid "Unwatched only"
+msgstr ""
+
+msgctxt "#31039"
+msgid "Surprise me"
+msgstr ""
+
+msgctxt "#31040"
+msgid "All"
+msgstr ""
+
+msgctxt "#31041"
+msgid "Nothing matches the chosen filters"
+msgstr ""

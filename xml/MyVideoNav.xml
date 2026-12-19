@@ -39,11 +39,23 @@
 			<left>80</left><top>128</top><width>1760</width><height>64</height>
 			<orientation>horizontal</orientation><itemgap>16</itemgap>
 			<ondown>50</ondown>
+			<onup>67</onup>
 			<visible>String.Contains(Container.FolderPath,telon_cat)</visible>
 			<include content="CatalogPill"><param name="id" value="61" /><param name="label" value="$LOCALIZE[515]: $INFO[Window(Home).Property(telon_cat_genre)]" /><param name="action" value="genre" /></include>
 			<include content="CatalogPill"><param name="id" value="63" /><param name="label" value="$LOCALIZE[31030]: $INFO[Window(Home).Property(telon_cat_age_label)]" /><param name="action" value="age" /></include>
+			<include content="CatalogPill"><param name="id" value="65" /><param name="label" value="$LOCALIZE[31034]: $INFO[Window(Home).Property(telon_cat_decade_label)]" /><param name="action" value="decade" /></include>
+			<include content="CatalogPill"><param name="id" value="66" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_unwatched_label)]" /><param name="action" value="unwatched" /></include>
 			<include content="CatalogPill"><param name="id" value="62" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_sort)]" /><param name="action" value="sort" /></include>
 			<include content="CatalogPill"><param name="id" value="64" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_dir_label)]" /><param name="action" value="dir" /></include>
+		</control>
+
+		<!-- «Sorpréndeme»: arriba a la derecha, siempre visible aunque la fila de filtros no quepa -->
+		<control type="grouplist">
+			<right>80</right><top>48</top><width>600</width><height>64</height>
+			<orientation>horizontal</orientation><align>right</align>
+			<ondown>60</ondown>
+			<visible>String.Contains(Container.FolderPath,telon_cat)</visible>
+			<include content="CatalogPill"><param name="id" value="67" /><param name="label" value="$LOCALIZE[31039]" /><param name="action" value="surprise" /></include>
 		</control>
 
 		<!-- 50: cuadrícula de carátulas -->

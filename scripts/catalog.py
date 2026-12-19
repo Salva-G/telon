@@ -4,11 +4,15 @@
 #   catalog.py sort                 -> cambia el campo de orden (se recuerda)
 #   catalog.py dir                  -> alterna ascendente / descendente (se recuerda)
 #   catalog.py age                  -> filtro por edad (se recuerda)
+#   catalog.py decade               -> filtro por década (se recuerda)
+#   catalog.py unwatched            -> alterna «solo no vistas» (se recuerda)
+#   catalog.py surprise             -> un título al azar con los filtros elegidos y su ficha
 # Las rutas son GET_CONTENT de JellyCon, igual que las filas del inicio (xml/Includes_Rows.xml).
 # sort=none: JellyCon deja a Kodi el orden que da Jellyfin (si no, Kodi reordena por título).
 import json
 import re
 import sys
+import time
 import unicodedata
 from urllib.parse import quote, unquote
 
@@ -127,35 +131,80 @@ def save(name, value):
     xbmc.executebuiltin('Skin.SetString(telon.%s,%s)' % (name, value))
 
 
+# Década: año de inicio; 0 = anteriores a 1980; None = todas. Se filtra con Years= de Jellyfin.
+DECADES = [None, 2020, 2010, 2000, 1990, 1980, 0]
+
+
+def decade_label(i):
+    d = DECADES[i]
+    if d is None:
+        return L(31040)                           # Todas
+    if d == 0:
+        return L(31036).replace('{0}', '1980')    # Antes de 1980
+    return L(31035).replace('{0}', str(d))        # Años 2020
+
+
+def decade_years(i):
+    d = DECADES[i]
+    years = range(1900, 1980) if d == 0 else range(d, d + 10)
+    return ','.join(str(y) for y in years)
+
+
 def direction(s):
     """Orden efectivo: el elegido con el botón, o el natural del campo (A-Z, lo más nuevo primero…)."""
     d = prop('dir') or xbmc.getInfoLabel('Skin.String(telon.dir)')
     return d if d in ('Ascending', 'Descending') else SORTS[s][2]
 
 
-def show(kind, genre, replace):
-    """Abre (o sustituye) la cuadrícula con el género, la edad y el orden actuales."""
+def show(kind, genre, replace, surprise=False):
+    """Abre (o sustituye) la cuadrícula con los filtros y el orden actuales.
+    surprise: un solo título al azar entre los que cumplen los filtros, y se abre su ficha."""
     s = setting('sort', len(SORTS))
     a = setting('age', len(AGES))
+    dec = setting('decade', len(DECADES))
+    unwatched = setting('unwatched', 2)
     order = direction(s)
+    by = 'Random' if surprise else SORTS[s][1]
     q = ('/Users/{userid}/Items?Recursive=true&IsMissing=false&ImageTypeLimit=1&Fields={field_filters}'
-         '&IncludeItemTypes=%s&SortBy=%s&SortOrder=%s' % (KINDS[kind][0], SORTS[s][1], order))
+         '&IncludeItemTypes=%s&SortBy=%s&SortOrder=%s' % (KINDS[kind][0], by, order))
     if genre[1]:
         q += '&GenreIds=' + genre[1]
     if AGES[a][0]:
         q += '&MaxOfficialRating=%s&HasParentalRating=true' % AGES[a][0]
+    if DECADES[dec] is not None:
+        q += '&Years=' + decade_years(dec)
+    if unwatched:
+        q += '&IsPlayed=false'
+    if surprise:
+        q += '&Limit=1'
     url = 'plugin://plugin.video.jellycon/?url=%s&mode=GET_CONTENT&media_type=%s&sort=none&telon_cat=1' % (quote(q, safe=''), kind)
+    if surprise:
+        url += '&n=%d' % int(time.time() * 1000)  # ruta distinta cada vez: Kodi no reutiliza la anterior
     prop('kind', kind)
     prop('genre_id', genre[1])
-    prop('title', L(KINDS[kind][2]) + ('  ·  ' + genre[0] if genre[1] else ''))
+    title = L(KINDS[kind][2]) + ('  ·  ' + genre[0] if genre[1] else '')
+    prop('title', title + ('  ·  ' + L(31039) if surprise else ''))
+    prop('decade_label', decade_label(dec))
+    prop('unwatched_label', L(31038 if unwatched else 31037))
     prop('genre', genre[0])
-    prop('sort', L(550).replace('{0:s}', L(SORTS[s][0])))
+    prop('sort', L(SORTS[s][0]))  # solo el campo: «Ordenar por: …» no cabía en la fila
     prop('age_label', age_label(a))
     prop('dir_label', L(584 if order == 'Ascending' else 585))
     if replace:
         xbmc.executebuiltin('Container.Update("%s",replace)' % url)
     else:
         xbmc.executebuiltin('ActivateWindow(Videos,"%s",return)' % url)
+    if surprise:
+        # cuando llegue el título, foco en la cuadrícula y abrir su ficha
+        for _ in range(75):
+            xbmc.sleep(200)
+            if '&n=' in xbmc.getInfoLabel('Container.FolderPath') and xbmc.getCondVisibility('Integer.IsGreater(Container.NumItems,0)'):
+                xbmc.executebuiltin('SetFocus(50,0)')
+                xbmc.sleep(100)
+                xbmc.executebuiltin('Action(Info)')
+                break
+        else:
+            xbmcgui.Dialog().notification(L(31039), L(31041), xbmcgui.NOTIFICATION_INFO, 3000)
 
 
 args = (sys.argv[1] if len(sys.argv) > 1 else '').split(',') + sys.argv[2:]
@@ -179,6 +228,17 @@ elif action == 'dir' and prop('kind') in KINDS:
     current = direction(setting('sort', len(SORTS)))
     save('dir', 'Descending' if current == 'Ascending' else 'Ascending')
     show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+elif action == 'decade' and prop('kind') in KINDS:
+    i = xbmcgui.Dialog().select(L(31034), [decade_label(n) for n in range(len(DECADES))],
+                                preselect=setting('decade', len(DECADES)))
+    if i >= 0:
+        save('decade', i)
+        show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+elif action == 'unwatched' and prop('kind') in KINDS:
+    save('unwatched', 0 if setting('unwatched', 2) else 1)
+    show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+elif action == 'surprise' and prop('kind') in KINDS:
+    show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True, surprise=True)
 elif action == 'age' and prop('kind') in KINDS:
     i = xbmcgui.Dialog().select(L(31030), [age_label(n) for n in range(len(AGES))],
                                 preselect=setting('age', len(AGES)))
