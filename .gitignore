@@ -1,0 +1,5 @@
+# Paquete generado por tools/build.ps1
+dist/
+# Sistema
+Thumbs.db
+desktop.ini

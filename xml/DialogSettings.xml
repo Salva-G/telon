@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Diálogos de ajustes genéricos: audio y subtítulos del OSD, vídeo, etc. -->
+<window>
+	<defaultcontrol always="true">5</defaultcontrol>
+	<include>PopDialog</include>
+	<depth>DepthOSD</depth>
+	<controls>
+		<include>DialogDim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1100</width><height>880</height>
+			<include content="DialogFrame">
+				<param name="w" value="1100"/><param name="h" value="880"/>
+				<param name="heading_id" value="2"/><param name="heading" value=""/>
+			</include>
+			<control type="grouplist" id="5">
+				<left>30</left><top>100</top><width>1040</width><height>660</height>
+				<itemgap>2</itemgap><ondown>9000</ondown><pagecontrol>60</pagecontrol>
+			</control>
+			<control type="scrollbar" id="60">
+				<left>1078</left><top>100</top><width>6</width><height>660</height>
+				<texturesliderbackground colordiffuse="14FFFFFF">white.png</texturesliderbackground>
+				<texturesliderbar colordiffuse="66FFFFFF">white.png</texturesliderbar>
+				<texturesliderbarfocus colordiffuse="accent">white.png</texturesliderbarfocus>
+				<orientation>vertical</orientation><showonepage>false</showonepage>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>30</left><top>784</top><width>1040</width><height>70</height>
+				<orientation>horizontal</orientation><itemgap>16</itemgap><align>right</align>
+				<onup>5</onup>
+				<include content="DialogButton"><param name="id" value="30"/></include>
+				<include content="DialogButton"><param name="id" value="29"/></include>
+				<include content="DialogButton"><param name="id" value="28"/></include>
+			</control>
+			<include content="SettingTemplates"><param name="w" value="1040"/><param name="radiox" value="976"/></include>
+		</control>
+	</controls>
+</window>

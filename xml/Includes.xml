@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include file="Includes_Dialogs.xml"/>
+
+	<!-- ===== Pestañas del inicio ===== -->
+	<expression name="HeroFocused">!String.IsEmpty(ListItem.Label) + !ControlGroup(9000).HasFocus() + !ControlGroup(9100).HasFocus()</expression>
+	<expression name="TabHome">String.IsEmpty(Window(Home).Property(tab)) | String.IsEqual(Window(Home).Property(tab),home)</expression>
+	<expression name="TabSeries">String.IsEqual(Window(Home).Property(tab),series)</expression>
+	<expression name="TabMovies">String.IsEqual(Window(Home).Property(tab),movies)</expression>
+	<expression name="TabMyList">String.IsEqual(Window(Home).Property(tab),mylist)</expression>
+	<expression name="TabSearch">String.IsEqual(Window(Home).Property(tab),search)</expression>
+
+	<!-- ===== Arte de las tarjetas ===== -->
+	<variable name="CardArt">
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<expression name="CardNeedsTitle">!String.IsEqual(ListItem.DBType,episode) + String.IsEmpty(ListItem.Art(landscape))</expression>
+
+	<!-- ===== Animaciones ===== -->
+	<include name="FadeWindow">
+		<animation effect="fade" start="0" end="100" time="220">WindowOpen</animation>
+		<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+	</include>
+	<include name="PopDialog">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="200"/>
+			<effect type="zoom" start="94" end="100" center="auto" time="220" tween="cubic" easing="out"/>
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="150"/>
+		</animation>
+	</include>
+
+	<!-- ===== Tarjeta 16:9 (filas, paneles) ===== -->
+	<include name="Card">
+		<param name="focused">false</param>
+		<definition>
+			<control type="group">
+				<top>18</top>
+				<animation type="Focus" condition="$PARAM[focused]">
+					<effect type="zoom" start="100" end="107" center="0,107" time="200" tween="cubic" easing="out"/>
+				</animation>
+				<animation type="Unfocus" condition="$PARAM[focused]">
+					<effect type="zoom" start="107" end="100" center="0,107" time="150"/>
+				</animation>
+				<control type="image">
+					<width>380</width><height>214</height>
+					<texture border="16" colordiffuse="card">rounded.png</texture>
+				</control>
+				<control type="label">
+					<left>20</left><width>340</width><height>214</height>
+					<align>center</align><aligny>center</aligny>
+					<font>font12_b</font><textcolor>grey</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="image">
+					<width>380</width><height>214</height>
+					<aspectratio>scale</aspectratio>
+					<fadetime>150</fadetime>
+					<texture background="true" diffuse="mask_card.png">$VAR[CardArt]</texture>
+				</control>
+				<!-- Sombra inferior + título o logo cuando el arte no lo trae -->
+				<control type="image">
+					<top>90</top><width>380</width><height>124</height>
+					<texture diffuse="mask_card.png">grad_bottom.png</texture>
+					<visible>[$EXP[CardNeedsTitle]] | String.IsEqual(ListItem.DBType,episode) | Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="image">
+					<left>16</left><top>110</top><width>200</width><height>80</height>
+					<aspectratio aligny="bottom" align="left">keep</aspectratio>
+					<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+					<visible>[$EXP[CardNeedsTitle]] + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
+				</control>
+				<control type="label">
+					<left>18</left><top>140</top><width>344</width><height>50</height>
+					<aligny>bottom</aligny><font>font12_b</font><shadowcolor>FF000000</shadowcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>[$EXP[CardNeedsTitle]] + String.IsEmpty(ListItem.Art(clearlogo)) + !String.IsEmpty(ListItem.Art(fanart))</visible>
+				</control>
+				<control type="label">
+					<left>18</left><top>124</top><width>344</width><height>34</height>
+					<font>font12_b</font><shadowcolor>FF000000</shadowcolor>
+					<label>$INFO[ListItem.TVShowTitle]</label>
+					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+				</control>
+				<control type="label">
+					<left>18</left><top>156</top><width>344</width><height>30</height>
+					<font>font10</font><textcolor>text</textcolor><shadowcolor>FF000000</shadowcolor>
+					<label>$INFO[ListItem.Season,T]$INFO[ListItem.Episode,:E]$INFO[ListItem.Title,  ]</label>
+					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+				</control>
+				<control type="progress">
+					<left>18</left><top>198</top><width>344</width><height>5</height>
+					<texturebg colordiffuse="55FFFFFF">white.png</texturebg>
+					<midtexture colordiffuse="accent">white.png</midtexture>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="image">
+					<left>-5</left><top>-5</top><width>390</width><height>224</height>
+					<texture border="18">ring.png</texture>
+					<visible>$PARAM[focused]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ===== Tarjeta de episodio (ficha de serie) ===== -->
+	<include name="EpisodeCard">
+		<param name="focused">false</param>
+		<definition>
+			<control type="group">
+				<top>6</top>
+				<animation type="Focus" condition="$PARAM[focused]">
+					<effect type="zoom" start="100" end="105" center="0,107" time="200" tween="cubic" easing="out"/>
+				</animation>
+				<control type="image">
+					<width>380</width><height>214</height>
+					<texture border="16" colordiffuse="card">rounded.png</texture>
+				</control>
+				<control type="image">
+					<width>380</width><height>214</height>
+					<aspectratio>scale</aspectratio><fadetime>150</fadetime>
+					<texture background="true" diffuse="mask_card.png">$INFO[ListItem.Art(thumb)]</texture>
+				</control>
+				<control type="progress">
+					<left>18</left><top>198</top><width>344</width><height>5</height>
+					<texturebg colordiffuse="55FFFFFF">white.png</texturebg>
+					<midtexture colordiffuse="accent">white.png</midtexture>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="image">
+					<left>330</left><top>12</top><width>38</width><height>38</height>
+					<texture colordiffuse="green">icon_check.png</texture>
+					<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+				</control>
+				<control type="label">
+					<top>220</top><width>380</width><height>30</height>
+					<font>font12</font><textcolor>text</textcolor>
+					<label>$INFO[ListItem.Episode,,. ]$INFO[ListItem.Title]</label>
+				</control>
+				<control type="image">
+					<left>-5</left><top>-5</top><width>390</width><height>224</height>
+					<texture border="18">ring.png</texture>
+					<visible>$PARAM[focused]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<variable name="PlayLabel">
+		<value condition="Integer.IsGreater(ListItem.PercentPlayed,0)">Reanudar</value>
+		<value>Reproducir</value>
+	</variable>
+	<variable name="InfoTitle">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+		<value>$INFO[ListItem.Title]</value>
+	</variable>
+
+	<!-- ===== Carátula vertical (catálogo) ===== -->
+	<include name="PosterCard">
+		<param name="focused">false</param>
+		<definition>
+			<control type="group">
+				<left>10</left><top>14</top>
+				<animation type="Focus" condition="$PARAM[focused]">
+					<effect type="zoom" start="100" end="106" center="auto" time="200" tween="cubic" easing="out"/>
+				</animation>
+				<control type="image">
+					<width>260</width><height>390</height>
+					<texture border="16" colordiffuse="card">rounded.png</texture>
+				</control>
+				<control type="textbox">
+					<left>16</left><width>228</width><height>390</height>
+					<align>center</align><aligny>center</aligny><font>font12_b</font><textcolor>grey</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="image">
+					<width>260</width><height>390</height>
+					<aspectratio>scale</aspectratio><fadetime>150</fadetime>
+					<texture background="true" diffuse="mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+				</control>
+				<control type="progress">
+					<left>14</left><top>372</top><width>232</width><height>5</height>
+					<texturebg colordiffuse="55FFFFFF">white.png</texturebg>
+					<midtexture colordiffuse="accent">white.png</midtexture>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="image">
+					<left>212</left><top>10</top><width>38</width><height>38</height>
+					<texture colordiffuse="green">icon_check.png</texture>
+					<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+				</control>
+				<control type="image">
+					<left>-5</left><top>-5</top><width>270</width><height>400</height>
+					<texture border="18">ring.png</texture>
+					<visible>$PARAM[focused]</visible>
+				</control>
+				<control type="label">
+					<top>398</top><width>260</width><height>34</height>
+					<align>center</align><font>font10</font><textcolor>text</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>$PARAM[focused]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ===== Fila ancha (listas) ===== -->
+	<include name="WideRow">
+		<control type="image">
+			<left>14</left><top>10</top><width>186</width><height>104</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$VAR[CardArt]</texture>
+		</control>
+		<control type="image">
+			<left>14</left><top>10</top><width>186</width><height>104</height>
+			<aspectratio>keep</aspectratio>
+			<texture>$INFO[ListItem.Icon]</texture>
+			<visible>String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart))</visible>
+		</control>
+		<control type="label">
+			<left>224</left><top>14</top><width>1380</width><height>46</height>
+			<font>font13_b</font>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>224</left><top>62</top><width>1380</width><height>50</height>
+			<font>font12</font><textcolor>grey</textcolor>
+			<label>$INFO[ListItem.Duration(mins),, min  ]$INFO[ListItem.Plot]</label>
+		</control>
+		<control type="image">
+			<left>1680</left><top>42</top><width>40</width><height>40</height>
+			<texture colordiffuse="green">icon_check.png</texture>
+			<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+		</control>
+	</include>
+
+	<!-- ===== Reproductor ===== -->
+	<variable name="NowPlayingTitle">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  ·  T]$INFO[VideoPlayer.Episode,:E]$INFO[VideoPlayer.Title,  «,»]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<variable name="NowPlayingShow">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<variable name="SeekRemaining">
+		<value condition="Player.Seeking | Player.HasPerformedSeek(3)">$INFO[Player.SeekTime]</value>
+		<value>$INFO[Player.TimeRemaining,-]</value>
+	</variable>
+	<variable name="PlayPauseIcon">
+		<value condition="Player.Paused | Player.Forwarding | Player.Rewinding">icon_play.png</value>
+		<value>icon_pause.png</value>
+	</variable>
+	<variable name="OSDHint">
+		<value condition="Control.HasFocus(600)">Retroceder 10 s</value>
+		<value condition="Control.HasFocus(601)">Reproducir / pausa</value>
+		<value condition="Control.HasFocus(602)">Avanzar 10 s</value>
+		<value condition="Control.HasFocus(603)">Siguiente</value>
+		<value condition="Control.HasFocus(604)">Audio</value>
+		<value condition="Control.HasFocus(605)">Subtítulos</value>
+		<value condition="Control.HasFocus(606)">Salir del vídeo</value>
+	</variable>
+
+	<!-- ===== Fila horizontal del inicio ===== -->
+	<include name="Row">
+		<param name="cond">true</param>
+		<definition>
+			<control type="label" id="$PARAM[id]9">
+				<left>80</left><width>1600</width><height>52</height>
+				<aligny>bottom</aligny><font>font13_b</font><textcolor>text</textcolor>
+				<label>$PARAM[label]</label>
+				<visible>$PARAM[cond] + !Integer.IsGreater(Window(Home).Property(row),$PARAM[index]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+			</control>
+			<control type="fixedlist" id="$PARAM[id]">
+				<left>80</left><width>1840</width><height>254</height>
+				<orientation>horizontal</orientation>
+				<focusposition>0</focusposition>
+				<movement>0</movement>
+				<scrolltime tween="cubic" easing="out">240</scrolltime>
+				<onfocus>SetProperty(row,$PARAM[index],home)</onfocus>
+				<onback>SetFocus(9000)</onback>
+				<onclick condition="!String.IsEqual(ListItem.DBType,episode)">Action(Info)</onclick>
+				<onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
+				<visible allowhiddenfocus="true">$PARAM[cond] + !Integer.IsGreater(Window(Home).Property(row),$PARAM[index]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+				<itemlayout width="400" height="254"><include>Card</include></itemlayout>
+				<focusedlayout width="400" height="254">
+					<include content="Card"><param name="focused">true</param></include>
+				</focusedlayout>
+				<content target="videos" limit="25">$PARAM[path]</content>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Botón al final de una pestaña para abrir el catálogo completo (vista de cuadrícula propia) -->
+	<include name="CatalogButton">
+		<control type="button" id="$PARAM[id]">
+			<left>80</left><width>560</width><height>76</height>
+			<font>font12_b</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
+			<textoffsetx>36</textoffsetx><aligny>center</aligny>
+			<texturefocus border="31">pill.png</texturefocus>
+			<texturenofocus border="31" colordiffuse="33FFFFFF">pill.png</texturenofocus>
+			<label>$PARAM[label]</label>
+			<onfocus>SetProperty(row,99,home)</onfocus>
+			<onback>SetFocus(9000)</onback>
+			<onclick>ActivateWindow(Videos,"$PARAM[path]",return)</onclick>
+		</control>
+	</include>
+
+	<!-- ===== Bloque principal (fondo + datos) ===== -->
+	<!-- c = prefijo del contenedor, p. ej. "Container(2103)." o vacío para el foco actual -->
+	<include name="HeroBlock">
+		<control type="group">
+			<visible>$PARAM[visible]</visible>
+			<control type="image">
+				<left>520</left><width>1400</width><height>788</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>300</fadetime>
+				<texture background="true">$INFO[$PARAM[c]ListItem.Art(fanart)]</texture>
+				<visible>!Container.Scrolling</visible>
+			</control>
+			<control type="image">
+				<left>520</left><width>900</width><height>788</height>
+				<texture>grad_left.png</texture>
+			</control>
+			<control type="image">
+				<top>380</top><width>1920</width><height>420</height>
+				<texture>grad_bottom.png</texture>
+			</control>
+			<control type="group">
+				<left>80</left><top>150</top>
+				<control type="image">
+					<width>640</width><height>190</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true">$INFO[$PARAM[c]ListItem.Art(clearlogo)]</texture>
+				</control>
+				<control type="textbox">
+					<top>10</top><width>1000</width><height>190</height>
+					<aligny>bottom</aligny><font>font_hero</font><shadowcolor>80000000</shadowcolor>
+					<label>$INFO[$PARAM[c]ListItem.Title]</label>
+					<visible>String.IsEmpty($PARAM[c]ListItem.Art(clearlogo)) + !String.IsEqual($PARAM[c]ListItem.DBType,episode)</visible>
+				</control>
+				<control type="textbox">
+					<top>10</top><width>1000</width><height>190</height>
+					<aligny>bottom</aligny><font>font_hero</font><shadowcolor>80000000</shadowcolor>
+					<label>$INFO[$PARAM[c]ListItem.TVShowTitle]</label>
+					<visible>String.IsEmpty($PARAM[c]ListItem.Art(clearlogo)) + String.IsEqual($PARAM[c]ListItem.DBType,episode)</visible>
+				</control>
+				<control type="grouplist">
+					<top>222</top><width>1100</width><height>44</height>
+					<orientation>horizontal</orientation><itemgap>18</itemgap>
+					<control type="label">
+						<width>auto</width><height>44</height><font>font13_b</font><textcolor>green</textcolor>
+						<label>$INFO[$PARAM[c]ListItem.Season,T]$INFO[$PARAM[c]ListItem.Episode,:E]$INFO[$PARAM[c]ListItem.Title, ]</label>
+						<visible>String.IsEqual($PARAM[c]ListItem.DBType,episode)</visible>
+					</control>
+					<control type="label">
+						<width>auto</width><height>44</height><font>font13</font><textcolor>text</textcolor>
+						<label>$INFO[$PARAM[c]ListItem.Year]</label>
+						<visible>!String.IsEqual($PARAM[c]ListItem.DBType,episode)</visible>
+					</control>
+					<control type="label">
+						<width>auto</width><height>44</height><font>font12</font><textcolor>text</textcolor>
+						<label>$INFO[$PARAM[c]ListItem.Mpaa]</label>
+					</control>
+					<control type="label">
+						<width>auto</width><height>44</height><font>font13</font><textcolor>text</textcolor>
+						<label>$INFO[$PARAM[c]ListItem.Duration(mins),, min]</label>
+					</control>
+					<control type="label">
+						<width>auto</width><height>44</height><font>font13</font><textcolor>text</textcolor>
+						<label>$INFO[$PARAM[c]ListItem.Property(TotalSeasons),, temporadas]</label>
+						<visible>Integer.IsGreater($PARAM[c]ListItem.Property(TotalSeasons),1)</visible>
+					</control>
+					<control type="image">
+						<width>30</width><height>44</height><aspectratio>keep</aspectratio>
+						<texture colordiffuse="FFF5C518">icon_star.png</texture>
+						<visible>!String.IsEmpty($PARAM[c]ListItem.Rating)</visible>
+					</control>
+					<control type="label">
+						<width>auto</width><height>44</height><font>font13</font><textcolor>text</textcolor>
+						<label>$INFO[$PARAM[c]ListItem.Rating]</label>
+					</control>
+				</control>
+				<control type="textbox">
+					<top>278</top><width>880</width><height>126</height>
+					<font>font13</font><textcolor>text</textcolor>
+					<label>$INFO[$PARAM[c]ListItem.Plot]</label>
+				</control>
+			</control>
+		</control>
+	</include>
+
+	<!-- ===== Menú superior: la pestaña cambia al recibir el foco ===== -->
+	<include name="NavButton">
+		<control type="togglebutton" id="$PARAM[id]">
+			<width>auto</width><height>64</height>
+			<font>font13_b</font><textcolor>grey</textcolor><focusedcolor>FF000000</focusedcolor>
+			<textoffsetx>26</textoffsetx><aligny>center</aligny>
+			<texturefocus border="31">pill.png</texturefocus>
+			<texturenofocus/>
+			<alttexturefocus border="31">pill.png</alttexturefocus>
+			<alttexturenofocus border="20,0,20,0" colordiffuse="accent">underline.png</alttexturenofocus>
+			<usealttexture>$PARAM[sel]</usealttexture>
+			<label>$PARAM[label]</label>
+			<altlabel>$PARAM[label]</altlabel>
+			<onfocus>SetProperty(tab,$PARAM[tab],home)</onfocus>
+			<onfocus>ClearProperty(row,home)</onfocus>
+			<ondown>$PARAM[down]</ondown>
+			<onclick>SetFocus($PARAM[down])</onclick>
+		</control>
+	</include>
+	<variable name="SearchLabel">
+		<value condition="String.IsEmpty(Skin.String(telon.search))">Escribe un título, actor o género…</value>
+		<value>Resultados para «$INFO[Skin.String(telon.search)]»  ·  Cambiar</value>
+	</variable>
+
+	<!-- ===== Botón de icono (radiobutton con icono) ===== -->
+	<include name="IconButton">
+		<control type="radiobutton" id="$PARAM[id]">
+			<width>$PARAM[size]</width><height>$PARAM[size]</height>
+			<texturefocus>circle.png</texturefocus>
+			<texturenofocus colordiffuse="$PARAM[bg]">circle.png</texturenofocus>
+			<textureradioonfocus colordiffuse="FF000000">$PARAM[icon]</textureradioonfocus>
+			<textureradioofffocus colordiffuse="FF000000">$PARAM[icon]</textureradioofffocus>
+			<textureradioonnofocus>$PARAM[icon]</textureradioonnofocus>
+			<textureradiooffnofocus>$PARAM[icon]</textureradiooffnofocus>
+			<radioposx>$PARAM[pad]</radioposx><radioposy>$PARAM[pad]</radioposy>
+			<radiowidth>$PARAM[inner]</radiowidth><radioheight>$PARAM[inner]</radioheight>
+			<onclick>$PARAM[onclick]</onclick>
+			<visible>$PARAM[visible]</visible>
+		</control>
+	</include>
+
+	<!-- ===== Botón de píldora con texto (fichas y OSD) ===== -->
+	<include name="PillButton">
+		<param name="visible">true</param>
+		<param name="width">auto</param>
+		<param name="onclick2">noop</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>$PARAM[width]</width><height>76</height>
+				<font>font13_b</font><textcolor>white</textcolor><focusedcolor>FF000000</focusedcolor>
+				<textoffsetx>40</textoffsetx><aligny>center</aligny><align>center</align>
+				<texturefocus border="31">pill.png</texturefocus>
+				<texturenofocus border="31" colordiffuse="40FFFFFF">pill.png</texturenofocus>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>$PARAM[onclick2]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+</includes>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Ficha de detalle. Reproducir lanza el elemento con RunPlugin: JellyCon gestiona
+	la reanudación con su propio diálogo. En series muestra temporadas y episodios
+	leyendo la ruta de carpeta que entrega JellyCon (/Shows/<id>/Seasons).
+-->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<include>FadeWindow</include>
+	<controls>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="bg">white.png</texture>
+		</control>
+		<control type="image">
+			<left>560</left><width>1360</width><height>765</height>
+			<aspectratio>scale</aspectratio><fadetime>300</fadetime>
+			<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+			<animation effect="zoom" start="104" end="100" center="auto" time="900" tween="cubic" easing="out">WindowOpen</animation>
+		</control>
+		<control type="image">
+			<left>560</left><width>900</width><height>765</height>
+			<texture>grad_left.png</texture>
+		</control>
+		<control type="image">
+			<top>400</top><width>1920</width><height>680</height>
+			<texture>grad_bottom.png</texture>
+		</control>
+
+		<!-- Detalle del episodio enfocado (sustituye a la sinopsis de la serie) -->
+		<control type="group">
+			<left>100</left><top>380</top>
+			<visible>Control.HasFocus(5002)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="label">
+				<width>1600</width><height>56</height><font>font16_b</font>
+				<label>$INFO[Container(5002).ListItem.Episode,,. ]$INFO[Container(5002).ListItem.Title]</label>
+			</control>
+			<control type="label">
+				<top>60</top><width>1600</width><height>40</height><font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[Container(5002).ListItem.Duration(mins),, min]$INFO[Container(5002).ListItem.Premiered,  ·  ]</label>
+			</control>
+			<control type="textbox">
+				<top>110</top><width>1100</width><height>200</height><font>font13</font><textcolor>text</textcolor>
+				<label>$INFO[Container(5002).ListItem.Plot]</label>
+			</control>
+		</control>
+
+		<control type="group">
+			<left>100</left><top>90</top>
+			<visible>!Control.HasFocus(5002)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<animation effect="slide" start="-40,0" end="0,0" time="350" tween="cubic" easing="out">WindowOpen</animation>
+			<control type="image">
+				<width>700</width><height>200</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+			</control>
+			<control type="textbox">
+				<width>1100</width><height>200</height><aligny>bottom</aligny>
+				<font>font_hero</font>
+				<label>$VAR[InfoTitle]</label>
+				<visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+			</control>
+			<control type="grouplist">
+				<top>226</top><width>1200</width><height>44</height>
+				<orientation>horizontal</orientation><itemgap>18</itemgap>
+				<control type="label">
+					<width>auto</width><height>44</height><font>font13_b</font><textcolor>green</textcolor>
+					<label>$INFO[ListItem.Season,T]$INFO[ListItem.Episode,:E]$INFO[ListItem.Title, ]</label>
+					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+				</control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Year]</label></control>
+				<control type="label"><width>auto</width><height>44</height><font>font12</font><label>$INFO[ListItem.Mpaa]</label></control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Duration(mins),, min]</label></control>
+				<control type="label">
+					<width>auto</width><height>44</height><font>font13</font>
+					<label>$INFO[ListItem.Property(TotalSeasons),, temporadas]</label>
+					<visible>Integer.IsGreater(ListItem.Property(TotalSeasons),1)</visible>
+				</control>
+				<control type="image">
+					<width>30</width><height>44</height><aspectratio>keep</aspectratio>
+					<texture colordiffuse="FFF5C518">icon_star.png</texture>
+					<visible>!String.IsEmpty(ListItem.Rating)</visible>
+				</control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Rating]</label></control>
+				<control type="label"><width>auto</width><height>44</height><font>font12</font><textcolor>grey</textcolor><label>$INFO[ListItem.VideoResolution,,p]</label></control>
+			</control>
+			<control type="textbox">
+				<top>284</top><width>900</width><height>170</height>
+				<font>font13</font><textcolor>text</textcolor>
+				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
+				<label>$INFO[ListItem.Plot]</label>
+			</control>
+			<control type="label">
+				<top>460</top><width>900</width><height>36</height>
+				<font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[ListItem.Genre,Géneros: ]</label>
+			</control>
+			<control type="label">
+				<top>498</top><width>900</width><height>36</height>
+				<font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[ListItem.Director,Dirección: ]</label>
+			</control>
+		</control>
+
+		<!-- Botones -->
+		<control type="grouplist" id="9000">
+			<left>100</left><top>650</top><width>1700</width><height>80</height>
+			<orientation>horizontal</orientation><itemgap>20</itemgap>
+			<ondown>5001</ondown>
+			<visible allowhiddenfocus="true">!Control.HasFocus(5002)</visible>
+			<include content="PillButton">
+				<param name="id" value="100"/><param name="width" value="330"/>
+				<param name="label" value="$VAR[PlayLabel]"/>
+				<param name="onclick" value="RunPlugin($INFO[ListItem.FileNameAndPath])"/>
+				<param name="onclick2" value="Dialog.Close(movieinformation)"/>
+				<param name="visible" value="!ListItem.IsFolder"/>
+			</include>
+			<include content="PillButton">
+				<param name="id" value="101"/><param name="label" value="Tráiler"/>
+				<param name="onclick" value="RunPlugin($INFO[ListItem.Trailer])"/>
+				<param name="visible" value="!String.IsEmpty(ListItem.Trailer)"/>
+			</include>
+			<include content="PillButton">
+				<param name="id" value="102"/><param name="label" value="Más opciones"/>
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.jellycon/?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])"/>
+				<param name="visible" value="!String.IsEmpty(ListItem.Property(id))"/>
+			</include>
+		</control>
+
+		<!-- Series: temporadas + episodios -->
+		<control type="list" id="5001">
+			<left>100</left><top>760</top><width>1720</width><height>60</height>
+			<orientation>horizontal</orientation>
+			<onup>9000</onup><ondown>5002</ondown>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<visible>String.IsEqual(ListItem.DBType,tvshow)</visible>
+			<itemlayout width="230" height="60">
+				<control type="label">
+					<width>210</width><height>56</height><align>center</align><aligny>center</aligny>
+					<font>font12_b</font><textcolor>grey</textcolor><label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="230" height="60">
+				<control type="image">
+					<width>210</width><height>56</height>
+					<texture border="27">pill.png</texture>
+					<visible>Control.HasFocus(5001)</visible>
+				</control>
+				<control type="image">
+					<left>40</left><top>50</top><width>130</width><height>5</height>
+					<texture colordiffuse="accent">white.png</texture>
+					<visible>!Control.HasFocus(5001)</visible>
+				</control>
+				<control type="label">
+					<width>210</width><height>56</height><align>center</align><aligny>center</aligny>
+					<font>font12_b</font><textcolor>white</textcolor><label>$INFO[ListItem.Label]</label>
+					<visible>!Control.HasFocus(5001)</visible>
+				</control>
+				<control type="label">
+					<width>210</width><height>56</height><align>center</align><aligny>center</aligny>
+					<font>font12_b</font><textcolor>FF000000</textcolor><label>$INFO[ListItem.Label]</label>
+					<visible>Control.HasFocus(5001)</visible>
+				</control>
+			</focusedlayout>
+			<content target="videos">$INFO[ListItem.FolderPath]</content>
+		</control>
+		<control type="fixedlist" id="5002">
+			<left>100</left><top>824</top><width>1820</width><height>256</height>
+			<orientation>horizontal</orientation>
+			<focusposition>0</focusposition><movement>0</movement>
+			<onup>5001</onup>
+			<scrolltime tween="cubic" easing="out">240</scrolltime>
+			<onclick>RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
+			<onclick>Dialog.Close(movieinformation)</onclick>
+			<visible>String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Container(5001).ListItem.DBType,season)</visible>
+			<itemlayout width="400" height="256"><include>EpisodeCard</include></itemlayout>
+			<focusedlayout width="400" height="256">
+				<include content="EpisodeCard"><param name="focused">true</param></include>
+			</focusedlayout>
+			<content target="videos">$INFO[Container(5001).ListItem.FolderPath]</content>
+		</control>
+	</controls>
+</window>

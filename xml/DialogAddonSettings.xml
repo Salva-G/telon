@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ajustes de complementos (JellyCon incluido). -->
+<window>
+	<defaultcontrol always="true">3</defaultcontrol>
+	<include>PopDialog</include>
+	<controls>
+		<include>DialogDim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1680</width><height>940</height>
+			<include content="DialogFrame">
+				<param name="w" value="1680"/><param name="h" value="940"/>
+				<param name="heading_id" value="2"/><param name="heading" value=""/>
+			</include>
+			<control type="grouplist" id="3">
+				<left>30</left><top>100</top><width>440</width><height>820</height>
+				<itemgap>4</itemgap><onright>5</onright>
+			</control>
+			<control type="grouplist" id="5">
+				<left>500</left><top>100</top><width>1150</width><height>620</height>
+				<itemgap>2</itemgap><onleft>3</onleft><ondown>9000</ondown><pagecontrol>60</pagecontrol>
+			</control>
+			<control type="scrollbar" id="60">
+				<left>1658</left><top>100</top><width>6</width><height>620</height>
+				<texturesliderbackground colordiffuse="14FFFFFF">white.png</texturesliderbackground>
+				<texturesliderbar colordiffuse="66FFFFFF">white.png</texturesliderbar>
+				<texturesliderbarfocus colordiffuse="accent">white.png</texturesliderbarfocus>
+				<orientation>vertical</orientation><showonepage>false</showonepage>
+			</control>
+			<control type="textbox" id="6">
+				<left>528</left><top>736</top><width>1100</width><height>90</height>
+				<font>font12</font><textcolor>grey</textcolor>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>500</left><top>844</top><width>1150</width><height>70</height>
+				<orientation>horizontal</orientation><itemgap>16</itemgap><align>right</align>
+				<onup>5</onup><onleft>3</onleft>
+				<include content="DialogButton"><param name="id" value="30"/></include>
+				<include content="DialogButton"><param name="id" value="29"/></include>
+				<include content="DialogButton"><param name="id" value="28"/></include>
+			</control>
+			<include content="CategoryTemplate"/>
+			<include content="SettingTemplates"><param name="w" value="1150"/><param name="radiox" value="1086"/></include>
+		</control>
+	</controls>
+</window>

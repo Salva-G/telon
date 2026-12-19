@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">450</defaultcontrol>
+	<include>PopDialog</include>
+	<controls>
+		<include>DialogDim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1400</width><height>900</height>
+			<include content="DialogFrame"><param name="w" value="1400"/><param name="h" value="900"/><param name="heading_id" value="411"/><param name="heading" value=""/></include>
+			<control type="label" id="412">
+				<left>44</left><top>86</top><width>1312</width><height>40</height><font>font12</font><textcolor>grey</textcolor>
+			</control>
+			<control type="list" id="450">
+				<left>30</left><top>140</top><width>1000</width><height>720</height>
+				<onright>9000</onright>
+				<include content="SimpleItem"><param name="w" value="1000"/><param name="list" value="450"/></include>
+			</control>
+			<control type="list" id="451">
+				<left>30</left><top>140</top><width>1000</width><height>720</height>
+				<visible>false</visible>
+				<include content="SimpleItem"><param name="w" value="1000"/><param name="list" value="451"/></include>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>1060</left><top>140</top><width>300</width><height>720</height>
+				<itemgap>14</itemgap><onleft>450</onleft>
+				<include content="DialogButton"><param name="id" value="413"/><param name="label" value="$LOCALIZE[186]"/></include>
+				<include content="DialogButton"><param name="id" value="414"/><param name="label" value="$LOCALIZE[222]"/></include>
+				<include content="DialogButton"><param name="id" value="415"/><param name="label" value="$LOCALIZE[119]"/></include>
+				<include content="DialogButton"><param name="id" value="416"/><param name="label" value="$LOCALIZE[749]"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

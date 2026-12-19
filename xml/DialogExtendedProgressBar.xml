@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="250">WindowClose</animation>
+	<coordinates><left>1300</left><top>940</top></coordinates>
+	<controls>
+		<control type="image">
+			<width>580</width><height>110</height>
+			<texture border="16" colordiffuse="F21F1F1F">rounded.png</texture>
+		</control>
+		<control type="label" id="30"><left>24</left><top>12</top><width>532</width><height>36</height><font>font12_b</font></control>
+		<control type="label" id="31"><left>24</left><top>46</top><width>532</width><height>32</height><font>font10</font><textcolor>grey</textcolor></control>
+		<control type="progress" id="32">
+			<left>24</left><top>86</top><width>532</width><height>6</height>
+			<texturebg colordiffuse="33FFFFFF">white.png</texturebg>
+			<midtexture colordiffuse="accent">white.png</midtexture>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.telon" version="0.1.0" name="Telón" provider-name="Telón">
+	<requires>
+		<!-- 5.17.0 = Kodi 21 Omega. Kodi 22 Piers mantiene compatibilidad ABI con 5.17.0 -->
+		<import addon="xbmc.gui" version="5.17.0"/>
+		<import addon="plugin.video.jellycon" version="0.0.1" optional="true"/>
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<summary lang="es_ES">Skin ligero tipo streaming para Jellyfin con JellyCon</summary>
+		<summary lang="en_GB">Lightweight streaming-style skin for Jellyfin via JellyCon</summary>
+		<description lang="es_ES">Inicio con filas de contenido de Jellyfin servidas por JellyCon, ficha de detalle con temporadas y episodios, y reproductor limpio. Pensado para Android TV y Fire TV.</description>
+		<description lang="en_GB">Home screen built from JellyCon widgets, detail page with seasons and episodes, and a clean player. Made for Android TV and Fire TV.</description>
+		<license>GPL-2.0-or-later</license>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+	</extension>
+</addon>

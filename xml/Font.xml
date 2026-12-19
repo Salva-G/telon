@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Un único TTF; la negrita es sintética (style=bold) para no cargar más ficheros. -->
+<fonts>
+	<fontset id="Default" idloc="31390">
+		<font><name>font10</name><filename>NotoSans-Regular.ttf</filename><size>22</size></font>
+		<font><name>font12</name><filename>NotoSans-Regular.ttf</filename><size>26</size></font>
+		<font><name>font13</name><filename>NotoSans-Regular.ttf</filename><size>30</size></font>
+		<font><name>font14</name><filename>NotoSans-Regular.ttf</filename><size>33</size></font>
+		<font><name>font12_b</name><filename>NotoSans-Regular.ttf</filename><size>26</size><style>bold</style></font>
+		<font><name>font13_b</name><filename>NotoSans-Regular.ttf</filename><size>30</size><style>bold</style></font>
+		<font><name>font16_b</name><filename>NotoSans-Regular.ttf</filename><size>38</size><style>bold</style></font>
+		<font><name>font_title</name><filename>NotoSans-Regular.ttf</filename><size>56</size><style>bold</style></font>
+		<font><name>font_hero</name><filename>NotoSans-Regular.ttf</filename><size>84</size><style>bold</style><linespacing>0.95</linespacing></font>
+		<font><name>font_logo</name><filename>NotoSans-Regular.ttf</filename><size>46</size><style>bold</style></font>
+	</fontset>
+</fonts>

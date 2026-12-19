@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<animation effect="fade" start="0" end="100" time="300" delay="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>96</width><height>96</height>
+			<texture colordiffuse="accent">spinner.png</texture>
+			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+		</control>
+		<control type="label" id="10">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>96</width><height>96</height>
+			<align>center</align><aligny>center</aligny><font>font10</font>
+		</control>
+	</controls>
+</window>
