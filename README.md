@@ -9,7 +9,7 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 - **Al pulsar una película o una serie se abre su ficha**, y un episodio se reproduce directamente.
 - **Ficha**: Reproducir o Reanudar, Tráiler y Más opciones (el menú de JellyCon: favoritos, visto o no visto…). En las series también salen las temporadas y los episodios.
 - **Reproductor**: barra roja de progreso, botones de -10 s y +10 s, audio y subtítulos, y una ficha superpuesta al estar 5 s en pausa. Las ventanas de «siguiente episodio», reanudar y saltar intro son las de JellyCon.
-- **Ligero**: un solo tipo de letra y texturas pequeñas que se tiñen por GPU. Solo se cargan las filas de la pestaña visible y, dentro de ella, las tres primeras; el resto se pide a medida que bajas. Las imágenes se piden a Jellyfin ya reducidas (tarjetas a 480 px de ancho, fondos a 1280 px) en lugar del original.
+- **Ligero**: un solo tipo de letra y texturas pequeñas que se tiñen por GPU. Solo se piden las filas de la pestaña abierta (o ya visitada) y, dentro de ella, las tres primeras; el resto se pide a medida que bajas. Kodi pide el contenido de todas las listas al abrir una ventana, estén visibles o no, así que cada ruta está en `xml/Includes_Rows.xml` y queda vacía hasta que toca cargarla. Las imágenes se piden a Jellyfin ya reducidas (tarjetas a 480 px de ancho, fondos a 1280 px) en lugar del original.
 
 ## Instalación
 
@@ -26,6 +26,7 @@ La primera vez que se abre el inicio, Telón ajusta JellyCon solo (`scripts/jell
 |---|---|---|
 | Usar datos en caché para widgets | Sí | El inicio carga al instante después de la primera vez |
 | Aplanar temporada única (*flatten single season*) | No | La ficha de la serie necesita la lista de temporadas |
+| Formato del nombre del episodio | `{ItemName}` | La tarjeta ya muestra el nombre de la serie |
 
 Si cambias esos ajustes a mano después, Telón no los vuelve a tocar. Para que los aplique de nuevo, reinstala el skin o borra sus ajustes.
 
@@ -42,6 +43,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.2** (probada en Kodi 21.3 para Windows con Jellyfin real): textos que no se veían (títulos de tarjetas, cabecera, ficha y diálogos), filas alineadas a 80 px, la fila elegida sube entera bajo la cabecera, marco completo y solo en la fila con foco, degradados sin corte, carga real solo de la pestaña abierta (antes se pedían todas las filas al abrir el inicio y las búsquedas vacías abrían el teclado), episodios sin repetir el nombre de la serie.
 - **0.1.1**: JellyCon se configura solo; carga perezosa de filas; imágenes reducidas en el servidor; sin parpadeo del fondo al moverse; zoom de las tarjetas centrado.
 - **0.1.0**: primera versión.
 
@@ -50,6 +52,6 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 - `tools/make_media.ps1` regenera las texturas de `media/`.
 - `tools/build.ps1` genera `dist/skin.telon-<versión>.zip`.
 
-Para cambiar las filas, edita `xml/Home.xml`. Cada fila es un `<include content="Row">` con su ruta de JellyCon. Los tipos de widget disponibles son `nextup_episodes`, `inprogress_movies`, `inprogress_episodes`, `recent_movies`, `recent_tvshows`, `recent_episodes`, `recent_all`, `movie_recommendations`, `random_movies`, `random_tvshows`, `random_all` y `favorites_all`.
+Para cambiar las filas, edita `xml/Home.xml` (cada fila es un `<include content="Row">`) y su ruta en `xml/Includes_Rows.xml` (variable `RowPath<id>`). Los tipos de widget disponibles son `nextup_episodes`, `inprogress_movies`, `inprogress_episodes`, `recent_movies`, `recent_tvshows`, `recent_episodes`, `recent_all`, `movie_recommendations`, `random_movies`, `random_tvshows`, `random_all` y `favorites_all`.
 
 Tipo de letra: Noto Sans (licencia OFL, ver `fonts/noto_license.txt`).

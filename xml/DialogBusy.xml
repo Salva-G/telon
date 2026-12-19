@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<animation effect="fade" start="0" end="100" time="300" delay="200">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
@@ -11,6 +11,6 @@
 		<control type="label" id="10">
 			<centerleft>50%</centerleft><centertop>50%</centertop><width>96</width><height>96</height>
 			<align>center</align><aligny>center</aligny><font>font10</font>
-		</control>
+		<textcolor>white</textcolor></control>
 	</controls>
 </window>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<include>FadeWindow</include>
@@ -10,11 +10,11 @@
 		<control type="label">
 			<left>80</left><top>40</top><width>1400</width><height>80</height>
 			<font>font_title</font><label>$LOCALIZE[5]</label>
-		</control>
+		<textcolor>white</textcolor></control>
 		<control type="list" id="9000">
 			<left>80</left><top>160</top><width>900</width><height>880</height>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
-			<include content="SimpleItem"><param name="w" value="900"/><param name="list" value="9000"/></include>
+			<include content="SimpleItem"><param name="w" value="900" /><param name="list" value="9000" /></include>
 			<content>
 				<item><label>JellyCon</label><label2>Servidor, usuario, caché</label2><onclick>Addon.OpenSettings(plugin.video.jellycon)</onclick></item>
 				<item><label>Telón</label><label2>Ajustes del skin</label2><onclick>ActivateWindow(SkinSettings)</onclick></item>

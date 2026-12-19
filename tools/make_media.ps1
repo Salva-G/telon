@@ -37,15 +37,15 @@ $b, $g = New-Canvas 260 390; $g.FillPath($W, (RoundPath 0 0 259 389 10)); Save $
 # Subrayado de la pestaña activa
 $b, $g = New-Canvas 64 64; $g.FillPath($W, (RoundPath 18 57 28 5 2)); Save $b $g 'underline.png'
 
-# Degradados (negro con alfa)
+# Degradados (blanco con alfa: se tiñen con colordiffuse, "bg" en pantallas de menú y negro sobre vídeo)
 $b, $g = New-Canvas 512 8
-for ($x = 0; $x -lt 512; $x++) { $a = [int](255 * [math]::Pow(1 - $x / 511, 1.6)); $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($a, 0, 0, 0))), $x, 0, 1, 8) }
+for ($x = 0; $x -lt 512; $x++) { $a = [int](255 * [math]::Pow(1 - $x / 511, 1.6)); $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($a, 255, 255, 255))), $x, 0, 1, 8) }
 Save $b $g 'grad_left.png'
 $b, $g = New-Canvas 8 512
-for ($y = 0; $y -lt 512; $y++) { $a = [int](255 * [math]::Pow($y / 511, 1.4)); $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($a, 0, 0, 0))), 0, $y, 8, 1) }
+for ($y = 0; $y -lt 512; $y++) { $a = [int](255 * [math]::Pow($y / 511, 1.4)); $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($a, 255, 255, 255))), 0, $y, 8, 1) }
 Save $b $g 'grad_bottom.png'
 $b, $g = New-Canvas 8 256
-for ($y = 0; $y -lt 256; $y++) { $a = [int](220 * [math]::Pow(1 - $y / 255, 1.5)); $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($a, 0, 0, 0))), 0, $y, 8, 1) }
+for ($y = 0; $y -lt 256; $y++) { $a = [int](220 * [math]::Pow(1 - $y / 255, 1.5)); $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($a, 255, 255, 255))), 0, $y, 8, 1) }
 Save $b $g 'grad_top.png'
 
 # Iconos 96x96

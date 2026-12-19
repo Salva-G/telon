@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Barra de progreso: aparece al buscar, en pausa y con el OSD abierto. -->
 <window>
 	<visible>Window.IsActive(fullscreenvideo)</visible>
@@ -6,12 +6,12 @@
 	<visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Player.ShowTime | Window.IsActive(videoosd) | !String.IsEmpty(Player.SeekNumeric)</visible>
 	<depth>DepthOSD</depth>
 	<zorder>0</zorder>
-	<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="200"/></animation>
-	<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="200"/></animation>
+	<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="200" /></animation>
+	<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="200" /></animation>
 	<controls>
 		<control type="image">
 			<top>680</top><width>1920</width><height>400</height>
-			<texture>grad_bottom.png</texture>
+			<texture colordiffuse="FF000000">grad_bottom.png</texture>
 		</control>
 		<control type="group">
 			<left>80</left><top>900</top>
@@ -38,13 +38,13 @@
 				<left>1620</left><top>-20</top><width>140</width><height>48</height>
 				<font>font13</font><aligny>center</aligny>
 				<label>$VAR[SeekRemaining]</label>
-			</control>
+			<textcolor>white</textcolor></control>
 			<control type="label" id="40000">
 				<top>24</top><width>1600</width><height>40</height>
 				<align>center</align><font>font13_b</font>
 				<label>$INFO[Player.SeekTime]$INFO[Player.SeekOffset, (,)]</label>
 				<visible>Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</visible>
-			</control>
+			<textcolor>white</textcolor></control>
 		</control>
 		<!-- Título cuando no hay OSD (en pausa o al buscar) -->
 		<control type="label">
@@ -52,6 +52,6 @@
 			<font>font16_b</font>
 			<label>$VAR[NowPlayingTitle]</label>
 			<visible>!Window.IsActive(videoosd)</visible>
-		</control>
+		<textcolor>white</textcolor></control>
 	</controls>
 </window>

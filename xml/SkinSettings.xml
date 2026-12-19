@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<include>FadeWindow</include>
@@ -10,18 +10,18 @@
 		<control type="label">
 			<left>80</left><top>40</top><width>1400</width><height>80</height>
 			<font>font_title</font><label>Telón</label>
-		</control>
+		<textcolor>white</textcolor></control>
 		<control type="grouplist" id="9000">
 			<left>80</left><top>160</top><width>1100</width><height>800</height>
 			<itemgap>4</itemgap>
 			<control type="radiobutton" id="701">
-				<include content="SettingRow"/>
+				<include content="SettingRow" />
 				<label>Ocultar las filas por género en Películas (menos peticiones, inicio más rápido)</label>
 				<selected>Skin.HasSetting(telon.nogenres)</selected>
 				<onclick>Skin.ToggleSetting(telon.nogenres)</onclick>
 			</control>
 			<control type="button" id="703">
-				<include content="SettingRow"/>
+				<include content="SettingRow" />
 				<label>Borrar la última búsqueda</label>
 				<onclick>Skin.Reset(telon.search)</onclick>
 			</control>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol always="true">3</defaultcontrol>
 	<include>FadeWindow</include>
@@ -10,7 +10,7 @@
 		<control type="label" id="2">
 			<left>80</left><top>40</top><width>1400</width><height>80</height>
 			<font>font_title</font>
-		</control>
+		<textcolor>white</textcolor></control>
 		<control type="grouplist" id="3">
 			<left>80</left><top>150</top><width>440</width><height>800</height>
 			<itemgap>4</itemgap><onright>5</onright><ondown>20</ondown>
@@ -19,8 +19,8 @@
 			<left>80</left><top>980</top><width>440</width><height>64</height>
 			<font>font12</font><textcolor>grey</textcolor><focusedcolor>FF000000</focusedcolor>
 			<textoffsetx>28</textoffsetx><aligny>center</aligny>
-			<texturefocus border="16">rounded.png</texturefocus><texturenofocus/>
-			<textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/>
+			<texturefocus border="16">rounded.png</texturefocus><texturenofocus />
+			<textureradioonfocus /><textureradioonnofocus /><textureradioofffocus /><textureradiooffnofocus />
 			<onup>3</onup><onright>5</onright>
 		</control>
 		<control type="image">
@@ -43,7 +43,7 @@
 			<left>580</left><top>960</top><width>1260</width><height>100</height>
 			<font>font12</font><textcolor>grey</textcolor>
 		</control>
-		<include content="CategoryTemplate"/>
-		<include content="SettingTemplates"><param name="w" value="1260"/><param name="radiox" value="1196"/></include>
+		<include content="CategoryTemplate" />
+		<include content="SettingTemplates"><param name="w" value="1260" /><param name="radiox" value="1196" /></include>
 	</controls>
 </window>

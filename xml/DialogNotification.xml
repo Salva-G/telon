@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<depth>DepthMax</depth>
 	<animation type="WindowOpen" reversible="false">
-		<effect type="fade" start="0" end="100" time="250"/>
-		<effect type="slide" start="0,-60" end="0,0" time="300" tween="cubic" easing="out"/>
+		<effect type="fade" start="0" end="100" time="250" />
+		<effect type="slide" start="0,-60" end="0,0" time="300" tween="cubic" easing="out" />
 	</animation>
 	<animation effect="fade" start="100" end="0" time="250">WindowClose</animation>
 	<coordinates><left>1240</left><top>40</top></coordinates>
 	<controls>
 		<control type="image">
 			<width>640</width><height>130</height>
-			<texture border="16" colordiffuse="F21F1F1F">rounded.png</texture>
+			<texture border="16" colordiffuse="FF1F1F1F">rounded.png</texture>
 		</control>
 		<control type="image">
 			<width>6</width><height>130</height>
@@ -23,7 +23,7 @@
 		<control type="fadelabel" id="401">
 			<left>126</left><top>20</top><width>490</width><height>44</height>
 			<font>font13_b</font><scrollout>false</scrollout><pauseatend>2000</pauseatend>
-		</control>
+		<textcolor>white</textcolor></control>
 		<control type="fadelabel" id="402">
 			<left>126</left><top>66</top><width>490</width><height>44</height>
 			<font>font12</font><textcolor>text</textcolor><scrollout>false</scrollout><pauseatend>2000</pauseatend>

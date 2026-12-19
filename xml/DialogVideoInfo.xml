@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
 	Ficha de detalle. Reproducir lanza el elemento con RunPlugin: JellyCon gestiona
 	la reanudación con su propio diálogo. En series muestra temporadas y episodios
@@ -20,11 +20,11 @@
 		</control>
 		<control type="image">
 			<left>560</left><width>900</width><height>765</height>
-			<texture>grad_left.png</texture>
+			<texture colordiffuse="bg">grad_left.png</texture>
 		</control>
 		<control type="image">
 			<top>400</top><width>1920</width><height>680</height>
-			<texture>grad_bottom.png</texture>
+			<texture colordiffuse="bg">grad_bottom.png</texture>
 		</control>
 
 		<!-- Detalle del episodio enfocado (sustituye a la sinopsis de la serie) -->
@@ -35,7 +35,7 @@
 			<control type="label">
 				<width>1600</width><height>56</height><font>font16_b</font>
 				<label>$INFO[Container(5002).ListItem.Episode,,. ]$INFO[Container(5002).ListItem.Title]</label>
-			</control>
+			<textcolor>white</textcolor></control>
 			<control type="label">
 				<top>60</top><width>1600</width><height>40</height><font>font12</font><textcolor>grey</textcolor>
 				<label>$INFO[Container(5002).ListItem.Duration(mins),, min]$INFO[Container(5002).ListItem.Premiered,  ·  ]</label>
@@ -61,7 +61,7 @@
 				<font>font_hero</font>
 				<label>$VAR[InfoTitle]</label>
 				<visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
-			</control>
+			<textcolor>white</textcolor></control>
 			<control type="grouplist">
 				<top>226</top><width>1200</width><height>44</height>
 				<orientation>horizontal</orientation><itemgap>18</itemgap>
@@ -70,20 +70,20 @@
 					<label>$INFO[ListItem.Season,T]$INFO[ListItem.Episode,:E]$INFO[ListItem.Title, ]</label>
 					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
 				</control>
-				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Year]</label></control>
-				<control type="label"><width>auto</width><height>44</height><font>font12</font><label>$INFO[ListItem.Mpaa]</label></control>
-				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Duration(mins),, min]</label></control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Year]</label><textcolor>white</textcolor></control>
+				<control type="label"><width>auto</width><height>44</height><font>font12</font><label>$INFO[ListItem.Mpaa]</label><textcolor>white</textcolor></control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Duration(mins),, min]</label><textcolor>white</textcolor></control>
 				<control type="label">
 					<width>auto</width><height>44</height><font>font13</font>
 					<label>$INFO[ListItem.Property(TotalSeasons),, temporadas]</label>
 					<visible>Integer.IsGreater(ListItem.Property(TotalSeasons),1)</visible>
-				</control>
+				<textcolor>white</textcolor></control>
 				<control type="image">
 					<width>30</width><height>44</height><aspectratio>keep</aspectratio>
 					<texture colordiffuse="FFF5C518">icon_star.png</texture>
 					<visible>!String.IsEmpty(ListItem.Rating)</visible>
 				</control>
-				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Rating]</label></control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Rating]</label><textcolor>white</textcolor></control>
 				<control type="label"><width>auto</width><height>44</height><font>font12</font><textcolor>grey</textcolor><label>$INFO[ListItem.VideoResolution,,p]</label></control>
 			</control>
 			<control type="textbox">
@@ -111,21 +111,21 @@
 			<ondown>5001</ondown>
 			<visible allowhiddenfocus="true">!Control.HasFocus(5002)</visible>
 			<include content="PillButton">
-				<param name="id" value="100"/><param name="width" value="330"/>
-				<param name="label" value="$VAR[PlayLabel]"/>
-				<param name="onclick" value="RunPlugin($INFO[ListItem.FileNameAndPath])"/>
-				<param name="onclick2" value="Dialog.Close(movieinformation)"/>
-				<param name="visible" value="!ListItem.IsFolder"/>
+				<param name="id" value="100" /><param name="width" value="330" />
+				<param name="label" value="$VAR[PlayLabel]" />
+				<param name="onclick" value="RunPlugin($INFO[ListItem.FileNameAndPath])" />
+				<param name="onclick2" value="Dialog.Close(movieinformation)" />
+				<param name="visible" value="!ListItem.IsFolder" />
 			</include>
 			<include content="PillButton">
-				<param name="id" value="101"/><param name="label" value="Tráiler"/>
-				<param name="onclick" value="RunPlugin($INFO[ListItem.Trailer])"/>
-				<param name="visible" value="!String.IsEmpty(ListItem.Trailer)"/>
+				<param name="id" value="101" /><param name="label" value="Tráiler" />
+				<param name="onclick" value="RunPlugin($INFO[ListItem.Trailer])" />
+				<param name="visible" value="!String.IsEmpty(ListItem.Trailer)" />
 			</include>
 			<include content="PillButton">
-				<param name="id" value="102"/><param name="label" value="Más opciones"/>
-				<param name="onclick" value="RunPlugin(plugin://plugin.video.jellycon/?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])"/>
-				<param name="visible" value="!String.IsEmpty(ListItem.Property(id))"/>
+				<param name="id" value="102" /><param name="label" value="Más opciones" />
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.jellycon/?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])" />
+				<param name="visible" value="!String.IsEmpty(ListItem.Property(id))" />
 			</include>
 		</control>
 
@@ -177,7 +177,7 @@
 			<visible>String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Container(5001).ListItem.DBType,season)</visible>
 			<itemlayout width="400" height="256"><include>EpisodeCard</include></itemlayout>
 			<focusedlayout width="400" height="256">
-				<include content="EpisodeCard"><param name="focused">true</param></include>
+				<include content="EpisodeCard"><param name="focused">true</param><param name="list">5002</param></include>
 			</focusedlayout>
 			<content target="videos">$INFO[Container(5001).ListItem.FolderPath]</content>
 		</control>

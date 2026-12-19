@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Teclado en pantalla. Kodi rellena las teclas 100-172 según la distribución activa. -->
 <window>
 	<defaultcontrol always="true">300</defaultcontrol>
@@ -12,7 +12,7 @@
 		<control type="label" id="311">
 			<left>284</left><top>250</top><width>1352</width><height>60</height>
 			<font>font16_b</font>
-		</control>
+		<textcolor>white</textcolor></control>
 		<control type="image">
 			<left>284</left><top>326</top><width>1352</width><height>96</height>
 			<texture border="16" colordiffuse="1FFFFFFF">rounded.png</texture>
@@ -20,7 +20,7 @@
 		<control type="edit" id="312">
 			<left>310</left><top>326</top><width>1300</width><height>96</height>
 			<font>font16_b</font><aligny>center</aligny>
-			<texturefocus/><texturenofocus/>
+			<texturefocus /><texturenofocus />
 		</control>
 		<control type="label" id="313">
 			<left>310</left><top>440</top><width>1300</width><height>50</height>
@@ -112,11 +112,11 @@
 		<control type="grouplist" id="95200">
 			<left>1660</left><top>560</top><width>240</width><height>440</height>
 			<itemgap>12</itemgap><onleft>100</onleft>
-			<include content="DialogButton"><param name="id" value="300"/><param name="label" value="$LOCALIZE[186]"/><param name="width" value="240"/></include>
-			<include content="DialogButton"><param name="id" value="301"/><param name="label" value="$LOCALIZE[222]"/><param name="width" value="240"/></include>
-			<include content="DialogButton"><param name="id" value="310"/><param name="width" value="240"/></include>
-			<include content="DialogButton"><param name="id" value="309"/><param name="width" value="240"/></include>
-			<include content="DialogButton"><param name="id" value="307"/><param name="width" value="240"/></include>
+			<include content="DialogButton"><param name="id" value="300" /><param name="label" value="$LOCALIZE[186]" /><param name="width" value="240" /></include>
+			<include content="DialogButton"><param name="id" value="301" /><param name="label" value="$LOCALIZE[222]" /><param name="width" value="240" /></include>
+			<include content="DialogButton"><param name="id" value="310" /><param name="width" value="240" /></include>
+			<include content="DialogButton"><param name="id" value="309" /><param name="width" value="240" /></include>
+			<include content="DialogButton"><param name="id" value="307" /><param name="width" value="240" /></include>
 		</control>
 	</controls>
 </window>
