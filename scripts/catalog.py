@@ -7,6 +7,7 @@
 import json
 import re
 import sys
+import unicodedata
 from urllib.parse import quote, unquote
 
 import xbmc
@@ -43,14 +44,46 @@ def genres(kind):
             'params': {'directory': path, 'media': 'files'}})))
     finally:
         xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-    found = []
+    # Jellyfin guarda los géneros tal cual se los dio la fuente de metadatos: hay repetidos
+    # («Comedia» y «Comedy») y TMDb deja algunos de series en inglés («Sci-Fi & Fantasy»).
+    # Se traducen al idioma de Kodi y se juntan en una sola entrada que pide todos sus ids.
+    names = GENRE_NAMES.get(xbmc.getLanguage(xbmc.ISO_639_1), {})
+    merged = {}
     for item in res.get('result', {}).get('files') or []:
         m = re.search(r'GenreIds=([0-9a-fA-F]+)', unquote(unquote(item.get('file', ''))))
-        if m:
-            found.append((item.get('label', ''), m.group(1)))
+        if not m:
+            continue
+        label = item.get('label', '')
+        for name in names.get(label.lower(), [label]):
+            merged.setdefault(name.lower(), [name, []])[1].append(m.group(1))
+    found = sorted(((n, ','.join(ids)) for n, ids in merged.values()), key=lambda g: sort_key(g[0]))
     if found:
         prop('genres_' + kind, json.dumps(found))
     return found
+
+
+def sort_key(text):
+    """Orden alfabético sin que las tildes manden «Bélica» al final."""
+    return unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+
+
+# Idioma de Kodi -> {género tal como llega (en minúsculas): [nombre(s) que se muestran]}.
+# Un género compuesto se reparte en dos («Action & Adventure» sale en Acción y en Aventura).
+GENRE_NAMES = {
+    'es': {
+        'action': ['Acción'], 'adventure': ['Aventura'], 'action & adventure': ['Acción', 'Aventura'],
+        'animation': ['Animación'], 'children': ['Infantil'], 'kids': ['Infantil'],
+        'comedy': ['Comedia'], 'crime': ['Crimen'], 'documentary': ['Documental'],
+        'family': ['Familia'], 'fantasy': ['Fantasía'], 'fantástico': ['Fantasía'],
+        'science fiction': ['Ciencia ficción'], 'sci-fi': ['Ciencia ficción'],
+        'sci-fi & fantasy': ['Ciencia ficción', 'Fantasía'],
+        'history': ['Historia'], 'horror': ['Terror'], 'music': ['Música'], 'mystery': ['Misterio'],
+        'war': ['Bélica'], 'war & politics': ['Bélica', 'Política'], 'politics': ['Política'],
+        'news': ['Noticias'], 'reality': ['Telerrealidad'], 'soap': ['Telenovela'],
+        'talk': ['Entrevistas'], 'sport': ['Deporte'], 'sports': ['Deporte'],
+        'tv movie': ['Película de TV'], 'thriller': ['Suspense'],
+    },
+}
 
 
 def pick_genre(kind):

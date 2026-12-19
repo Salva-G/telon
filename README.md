@@ -6,7 +6,7 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 
 - **Inicio** con menú superior (Inicio, Series, Películas, Mi lista y Buscar) y filas horizontales. Cada fila es un widget de JellyCon o una consulta propia a Jellyfin.
 - **Bloque principal**: fondo, logo o título, año, clasificación, duración, nota y sinopsis del elemento seleccionado.
-- **Catálogo completo, como en Netflix**: al pulsar OK sobre «Series» o «Películas» (o en «Ver todas» al final de sus filas) se elige un género («Todos» el primero) y se abre la cuadrícula. Arriba, dos botones cambian el género y el orden: título, añadidos recientemente, año o valoración. El orden elegido se recuerda; Atrás vuelve al inicio. La lista de géneros se pide una vez por sesión.
+- **Catálogo completo, como en Netflix**: al pulsar OK sobre «Series» o «Películas» (o en «Ver todas» al final de sus filas) se elige un género («Todos» el primero) y se abre la cuadrícula. Arriba, dos botones cambian el género y el orden: título, añadidos recientemente, año o valoración. El orden elegido se recuerda; Atrás vuelve al inicio. La lista de géneros se pide una vez por sesión. Como Jellyfin guarda los géneros tal cual llegan de la fuente de metadatos (a veces en inglés, o repetidos como «Comedia» y «Comedy»), el selector los traduce al idioma de Kodi y junta los repetidos en una sola entrada; de momento hay tabla para el español (`GENRE_NAMES` en `scripts/catalog.py`).
 - **Al pulsar una película o una serie se abre su ficha**, y un episodio se reproduce directamente.
 - **Ficha**: Reproducir o Reanudar, Tráiler y Más opciones (el menú de JellyCon: favoritos, visto o no visto…). En las series también salen las temporadas y los episodios.
 - **Reproductor**: barra roja de progreso, botones de -10 s y +10 s, audio y subtítulos, y una ficha superpuesta al estar 5 s en pausa. Las ventanas de «siguiente episodio», reanudar y saltar intro son las de JellyCon.
@@ -48,6 +48,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.7**: géneros del catálogo en español y sin repetidos: «Comedy» se junta con «Comedia», «Sci-Fi & Fantasy» sale en Ciencia ficción y en Fantasía, «Thriller» en Suspense, etc. (Series: de 27 a 21; Películas: de 21 a 19).
 - **0.1.6**: OK sobre «Series» o «Películas» pide el género y abre la cuadrícula, con botones de género y orden (`scripts/catalog.py`); en las ventanas de selección ya se ve la opción marcada (antes quedaba en blanco).
 - **0.1.5**: pulsar OK sobre «Series» o «Películas» abre el catálogo completo (todas, por orden alfabético, en cuadrícula); al pasar por encima se siguen viendo las filas. El listado se titula con el nombre de la pestaña y ya no empieza por «..». Kodi queda sin sonidos de navegación.
 - **0.1.4**: Series y Películas abren al instante (precarga en segundo plano); se acaba la recarga en bucle de todas las filas (la provocaban «Recomendadas» y las filas por género, que devuelven algo distinto en cada llamada); «Recomendadas» se pide al bajar, porque es la llamada más lenta de JellyCon (≈2,5 s); las filas por género muestran lo más reciente del género en lugar de un orden aleatorio.
