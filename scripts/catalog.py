@@ -199,12 +199,40 @@ def show(kind, genre, replace, surprise=False):
         for _ in range(75):
             xbmc.sleep(200)
             if '&n=' in xbmc.getInfoLabel('Container.FolderPath') and xbmc.getCondVisibility('Integer.IsGreater(Container.NumItems,0)'):
-                xbmc.executebuiltin('SetFocus(50,0)')
-                xbmc.sleep(100)
-                xbmc.executebuiltin('Action(Info)')
+                # la cuadrícula tarda un instante en aceptar el foco: se reintenta hasta ver la ficha
+                for _ in range(15):
+                    xbmc.executebuiltin('SetFocus(50,0)')
+                    xbmc.sleep(150)
+                    if xbmc.getCondVisibility('Control.HasFocus(50)'):
+                        xbmc.executebuiltin('Action(Info)')
+                        xbmc.sleep(500)
+                        if xbmc.getCondVisibility('Window.IsActive(movieinformation)'):
+                            back_to_grid(kind, genre)
+                            break
                 break
         else:
             xbmcgui.Dialog().notification(L(31039), L(31041), xbmcgui.NOTIFICATION_INFO, 3000)
+
+
+def back_to_grid(kind, genre):
+    """Al cerrar la ficha de «Sorpréndeme» (o al acabar lo que se reprodujo desde ella),
+    vuelve la cuadrícula completa con los filtros, en vez de la lista de un solo título."""
+    monitor = xbmc.Monitor()
+    info = 'Window.IsActive(movieinformation)'
+    for _ in range(30):                          # que llegue a abrirse
+        if xbmc.getCondVisibility(info) or monitor.waitForAbort(0.1):
+            break
+    busy = lambda: xbmc.getCondVisibility(info) or xbmc.getCondVisibility('Player.HasMedia')
+    while True:
+        while busy():
+            if monitor.waitForAbort(0.3):
+                return
+        if monitor.waitForAbort(1.5):            # «Reproducir» tarda un poco en arrancar
+            return
+        if not busy():
+            break
+    if '&n=' in xbmc.getInfoLabel('Container.FolderPath'):   # seguimos en la lista del azar
+        show(kind, genre, replace=True)
 
 
 args = (sys.argv[1] if len(sys.argv) > 1 else '').split(',') + sys.argv[2:]
