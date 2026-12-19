@@ -49,6 +49,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.12**: botones del destacado más pequeños y con letra menor.
 - **0.1.11**: OK sobre «Series» o «Películas» abre todo de la A a la Z, sin pedir género; el destacado va cambiando y tiene botones «Reproducir» y «Más información», con anterior/siguiente; más aire entre el destacado y la primera fila.
 - **0.1.10**: Atrás desde la ficha de «Sorpréndeme» vuelve a la cuadrícula con los filtros, no al inicio; la ficha se abre siempre (antes a veces no llegaba a abrirse).
 - **0.1.9**: en el catálogo, filtros por década y «Solo no vistas», y botón «Sorpréndeme».

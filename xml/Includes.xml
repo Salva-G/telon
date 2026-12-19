@@ -444,11 +444,11 @@
 		<param name="after">noop</param>
 		<definition>
 			<control type="button" id="$PARAM[id]">
-				<width>auto</width><height>64</height>
-				<font>font13_b</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
-				<textoffsetx>36</textoffsetx><aligny>center</aligny>
-				<texturefocus border="31">pill.png</texturefocus>
-				<texturenofocus border="31" colordiffuse="33FFFFFF">pill.png</texturenofocus>
+				<width>auto</width><height>52</height>
+				<font>font12_b</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
+				<textoffsetx>26</textoffsetx><aligny>center</aligny>
+				<texturefocus border="26">pill.png</texturefocus>
+				<texturenofocus border="26" colordiffuse="33FFFFFF">pill.png</texturenofocus>
 				<label>$PARAM[label]</label>
 				<onclick condition="[$EXP[TabHome]]">$PARAM[home]</onclick>
 				<onclick condition="[$EXP[TabSeries]]">$PARAM[series]</onclick>

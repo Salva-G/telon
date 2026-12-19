@@ -102,8 +102,8 @@
 		<include content="HeroSource"><param name="id" value="2280" /><param name="row" value="2202" /><param name="visible" value="[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))" /></include>
 		<include content="HeroSource"><param name="id" value="2380" /><param name="row" value="2301" /><param name="visible" value="[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))" /></include>
 		<control type="grouplist" id="2010">
-			<left>80</left><top>494</top><width>1200</width><height>64</height>
-			<orientation>horizontal</orientation><itemgap>16</itemgap>
+			<left>80</left><top>502</top><width>1200</width><height>52</height>
+			<orientation>horizontal</orientation><itemgap>12</itemgap>
 			<onup>9000</onup>
 			<ondown condition="[$EXP[TabHome]]">2100</ondown>
 			<ondown condition="[$EXP[TabSeries]]">2200</ondown>
