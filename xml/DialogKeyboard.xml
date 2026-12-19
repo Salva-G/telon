@@ -102,12 +102,12 @@
 			<left>284</left><top>912</top><width>1352</width><height>80</height>
 			<orientation>horizontal</orientation><itemgap>8</itemgap><onright>95200</onright>
 			<control type="radiobutton" id="304"><width>120</width><onup>160</onup><ondown>100</ondown><label>#@!</label><include>KeySpecial</include></control>
-			<control type="radiobutton" id="303"><width>200</width><onup>161</onup><ondown>101</ondown><label>BLOQ MAYÚS</label><include>KeySpecial</include></control>
-			<control type="radiobutton" id="302"><width>140</width><onup>162</onup><ondown>102</ondown><label>MAYÚS</label><include>KeySpecial</include></control>
-			<control type="radiobutton" id="32"><width>380</width><onup>164</onup><ondown>104</ondown><label>ESPACIO</label><include>KeySpecial</include></control>
+			<control type="radiobutton" id="303"><width>200</width><onup>161</onup><ondown>101</ondown><label>$LOCALIZE[20179]</label><include>KeySpecial</include></control>
+			<control type="radiobutton" id="302"><width>140</width><onup>162</onup><ondown>102</ondown><label>$LOCALIZE[20178]</label><include>KeySpecial</include></control>
+			<control type="radiobutton" id="32"><width>380</width><onup>164</onup><ondown>104</ondown><label>$LOCALIZE[20182]</label><include>KeySpecial</include></control>
 			<control type="radiobutton" id="305"><width>120</width><onup>167</onup><ondown>107</ondown><label>&lt;</label><include>KeySpecial</include></control>
 			<control type="radiobutton" id="306"><width>120</width><onup>169</onup><ondown>109</ondown><label>&gt;</label><include>KeySpecial</include></control>
-			<control type="radiobutton" id="8"><width>160</width><onup>171</onup><ondown>111</ondown><label>BORRAR</label><include>KeySpecial</include></control>
+			<control type="radiobutton" id="8"><width>160</width><onup>171</onup><ondown>111</ondown><label>$LOCALIZE[20181]</label><include>KeySpecial</include></control>
 		</control>
 		<control type="grouplist" id="95200">
 			<left>1660</left><top>560</top><width>240</width><height>440</height>

@@ -155,8 +155,8 @@
 		</definition>
 	</include>
 	<variable name="PlayLabel">
-		<value condition="Integer.IsGreater(ListItem.PercentPlayed,0)">Reanudar</value>
-		<value>Reproducir</value>
+		<value condition="Integer.IsGreater(ListItem.PercentPlayed,0)">$LOCALIZE[13404]</value>
+		<value>$LOCALIZE[208]</value>
 	</variable>
 	<variable name="InfoTitle">
 		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
@@ -235,7 +235,7 @@
 		<control type="label">
 			<left>224</left><top>62</top><width>1380</width><height>50</height>
 			<font>font12</font><textcolor>grey</textcolor>
-			<label>$INFO[ListItem.Duration(mins),, min  ]$INFO[ListItem.Plot]</label>
+			<label>$INFO[ListItem.Duration(mins),, $LOCALIZE[31001]  ]$INFO[ListItem.Plot]</label>
 		</control>
 		<control type="image">
 			<left>1680</left><top>42</top><width>40</width><height>40</height>
@@ -262,13 +262,13 @@
 		<value>icon_pause.png</value>
 	</variable>
 	<variable name="OSDHint">
-		<value condition="Control.HasFocus(600)">Retroceder 10 s</value>
-		<value condition="Control.HasFocus(601)">Reproducir / pausa</value>
-		<value condition="Control.HasFocus(602)">Avanzar 10 s</value>
-		<value condition="Control.HasFocus(603)">Siguiente</value>
-		<value condition="Control.HasFocus(604)">Audio</value>
-		<value condition="Control.HasFocus(605)">Subtítulos</value>
-		<value condition="Control.HasFocus(606)">Salir del vídeo</value>
+		<value condition="Control.HasFocus(600)">$LOCALIZE[31022]</value>
+		<value condition="Control.HasFocus(601)">$LOCALIZE[31024]</value>
+		<value condition="Control.HasFocus(602)">$LOCALIZE[31023]</value>
+		<value condition="Control.HasFocus(603)">$LOCALIZE[209]</value>
+		<value condition="Control.HasFocus(604)">$LOCALIZE[292]</value>
+		<value condition="Control.HasFocus(605)">$LOCALIZE[287]</value>
+		<value condition="Control.HasFocus(606)">$LOCALIZE[31025]</value>
 	</variable>
 
 	<!-- ===== Fila horizontal del inicio ===== -->
@@ -380,11 +380,11 @@
 					</control>
 					<control type="label">
 						<width>auto</width><height>44</height><font>font13</font><textcolor>text</textcolor>
-						<label>$INFO[$PARAM[c]ListItem.Duration(mins),, min]</label>
+						<label>$INFO[$PARAM[c]ListItem.Duration(mins),, $LOCALIZE[31001]]</label>
 					</control>
 					<control type="label">
 						<width>auto</width><height>44</height><font>font13</font><textcolor>text</textcolor>
-						<label>$INFO[$PARAM[c]ListItem.Property(TotalSeasons),, temporadas]</label>
+						<label>$INFO[$PARAM[c]ListItem.Property(TotalSeasons),, $LOCALIZE[33054]]</label>
 						<visible>Integer.IsGreater($PARAM[c]ListItem.Property(TotalSeasons),1)</visible>
 					</control>
 					<control type="image">
@@ -427,8 +427,8 @@
 		</control>
 	</include>
 	<variable name="SearchLabel">
-		<value condition="String.IsEmpty(Skin.String(telon.search))">Escribe un título, actor o género…</value>
-		<value>Resultados para «$INFO[Skin.String(telon.search)]»  ·  Cambiar</value>
+		<value condition="String.IsEmpty(Skin.String(telon.search))">$LOCALIZE[31019]</value>
+		<value>$LOCALIZE[31020] «$INFO[Skin.String(telon.search)]»  ·  $LOCALIZE[31021]</value>
 	</variable>
 
 	<!-- ===== Botón de icono (radiobutton con icono) ===== -->

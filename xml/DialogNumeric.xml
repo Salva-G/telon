@@ -24,7 +24,7 @@
 				<control type="button" id="19"><left>290</left><top>220</top><onup>16</onup><onleft>18</onleft><ondown>21</ondown><label>9</label><include>NumKey</include></control>
 				<control type="button" id="23"><left>0</left><top>330</top><onup>17</onup><onright>10</onright><label>&lt;</label><include>NumKey</include></control>
 				<control type="button" id="10"><left>145</left><top>330</top><onup>18</onup><onleft>23</onleft><onright>21</onright><label>0</label><include>NumKey</include></control>
-				<control type="button" id="21"><left>290</left><top>330</top><onup>19</onup><onleft>10</onleft><label>OK</label><include>NumKey</include></control>
+				<control type="button" id="21"><left>290</left><top>330</top><onup>19</onup><onleft>10</onleft><label>$LOCALIZE[186]</label><include>NumKey</include></control>
 				<control type="button" id="20"><visible>false</visible></control>
 				<control type="button" id="22"><visible>false</visible></control>
 			</control>

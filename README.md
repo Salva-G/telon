@@ -43,9 +43,16 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.3**: textos en el idioma de Kodi (cadenas propias de Kodi siempre que existen; las de Telón en `language/`, en inglés y español); ficha con fondo a pantalla completa, sin «Reproducir» en series y con los títulos de episodio enteros.
 - **0.1.2** (probada en Kodi 21.3 para Windows con Jellyfin real): textos que no se veían (títulos de tarjetas, cabecera, ficha y diálogos), filas alineadas a 80 px, la fila elegida sube entera bajo la cabecera, marco completo y solo en la fila con foco, degradados sin corte, carga real solo de la pestaña abierta (antes se pedían todas las filas al abrir el inicio y las búsquedas vacías abrían el teclado), episodios sin repetir el nombre de la serie.
 - **0.1.1**: JellyCon se configura solo; carga perezosa de filas; imágenes reducidas en el servidor; sin parpadeo del fondo al moverse; zoom de las tarjetas centrado.
 - **0.1.0**: primera versión.
+
+## Idiomas
+
+Telón sigue el idioma de Kodi. Siempre que Kodi ya tiene el texto se usa su cadena (`$LOCALIZE[id]`), así que sale traducido a todos los idiomas de Kodi. Las frases propias del skin (ids 31000–31029) están en `language/resource.language.<idioma>/strings.po`, de momento en inglés y español; si falta un idioma, Kodi muestra el inglés. Para añadir otro idioma, copia `resource.language.en_gb` con el código del idioma y rellena los `msgstr`.
+
+Los textos que vienen de JellyCon (como «Todo» en la lista de temporadas) los traduce JellyCon.
 
 ## Desarrollo
 

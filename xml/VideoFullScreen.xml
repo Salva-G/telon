@@ -19,7 +19,7 @@
 				<left>120</left><top>260</top>
 				<control type="label">
 					<width>1000</width><height>40</height><font>font13</font><textcolor>grey</textcolor>
-					<label>Estás viendo</label>
+					<label>$LOCALIZE[31026]</label>
 				</control>
 				<control type="textbox">
 					<top>44</top><width>1100</width><height>200</height>
@@ -40,7 +40,7 @@
 			<control type="label">
 				<right>100</right><bottom>80</bottom><width>500</width><height>40</height>
 				<align>right</align><font>font12</font><textcolor>grey</textcolor>
-				<label>En pausa</label>
+				<label>$LOCALIZE[112]</label>
 			</control>
 		</control>
 

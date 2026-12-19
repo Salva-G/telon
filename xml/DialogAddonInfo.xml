@@ -13,7 +13,7 @@
 			</control>
 			<control type="label">
 				<left>340</left><top>110</top><width>1200</width><height>40</height><font>font12</font><textcolor>grey</textcolor>
-				<label>$INFO[ListItem.AddonVersion,Versión ]$INFO[ListItem.AddonCreator,  ·  ]</label>
+				<label>$INFO[ListItem.AddonVersion,$LOCALIZE[24051] ]$INFO[ListItem.AddonCreator,  ·  ]</label>
 			</control>
 			<control type="textbox">
 				<left>340</left><top>160</top><width>1200</width><height>480</height>

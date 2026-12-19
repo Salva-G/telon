@@ -1,0 +1,126 @@
+# Telón - English
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_gb\n"
+
+msgctxt "#31000"
+msgid "My list"
+msgstr ""
+
+msgctxt "#31001"
+msgid "min"
+msgstr ""
+
+msgctxt "#31002"
+msgid "Skin settings"
+msgstr ""
+
+msgctxt "#31003"
+msgid "Movies in progress"
+msgstr ""
+
+msgctxt "#31004"
+msgid "Recommended for you"
+msgstr ""
+
+msgctxt "#31005"
+msgid "Recommended"
+msgstr ""
+
+msgctxt "#31006"
+msgid "Top rated"
+msgstr ""
+
+msgctxt "#31007"
+msgid "Shows to discover"
+msgstr ""
+
+msgctxt "#31008"
+msgid "Movies for tonight"
+msgstr ""
+
+msgctxt "#31009"
+msgid "To discover"
+msgstr ""
+
+msgctxt "#31010"
+msgid "Shows with new episodes"
+msgstr ""
+
+msgctxt "#31011"
+msgid "Action"
+msgstr ""
+
+msgctxt "#31012"
+msgid "Comedy"
+msgstr ""
+
+msgctxt "#31013"
+msgid "Science fiction"
+msgstr ""
+
+msgctxt "#31014"
+msgid "Animation"
+msgstr ""
+
+msgctxt "#31015"
+msgid "See all movies"
+msgstr ""
+
+msgctxt "#31016"
+msgid "See all TV shows"
+msgstr ""
+
+msgctxt "#31017"
+msgid "Your list is empty. Add favourites from an item's page (More...)."
+msgstr ""
+
+msgctxt "#31018"
+msgid "Movies, TV shows and episodes from your Jellyfin server"
+msgstr ""
+
+msgctxt "#31019"
+msgid "Type a title, actor or genre…"
+msgstr ""
+
+msgctxt "#31020"
+msgid "Results for"
+msgstr ""
+
+msgctxt "#31021"
+msgid "Change"
+msgstr ""
+
+msgctxt "#31022"
+msgid "Back 10 s"
+msgstr ""
+
+msgctxt "#31023"
+msgid "Forward 10 s"
+msgstr ""
+
+msgctxt "#31024"
+msgid "Play / pause"
+msgstr ""
+
+msgctxt "#31025"
+msgid "Exit video"
+msgstr ""
+
+msgctxt "#31026"
+msgid "You're watching"
+msgstr ""
+
+msgctxt "#31027"
+msgid "Server, user, cache"
+msgstr ""
+
+msgctxt "#31028"
+msgid "Hide genre rows in Movies (fewer requests, faster start)"
+msgstr ""
+
+msgctxt "#31029"
+msgid "Clear last search"
+msgstr ""
+

@@ -16,13 +16,13 @@
 			<itemgap>4</itemgap>
 			<control type="radiobutton" id="701">
 				<include content="SettingRow" />
-				<label>Ocultar las filas por género en Películas (menos peticiones, inicio más rápido)</label>
+				<label>$LOCALIZE[31028]</label>
 				<selected>Skin.HasSetting(telon.nogenres)</selected>
 				<onclick>Skin.ToggleSetting(telon.nogenres)</onclick>
 			</control>
 			<control type="button" id="703">
 				<include content="SettingRow" />
-				<label>Borrar la última búsqueda</label>
+				<label>$LOCALIZE[31029]</label>
 				<onclick>Skin.Reset(telon.search)</onclick>
 			</control>
 		</control>

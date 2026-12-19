@@ -1,0 +1,126 @@
+# Telón - Español
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_es\n"
+
+msgctxt "#31000"
+msgid "My list"
+msgstr "Mi lista"
+
+msgctxt "#31001"
+msgid "min"
+msgstr "min"
+
+msgctxt "#31002"
+msgid "Skin settings"
+msgstr "Ajustes del skin"
+
+msgctxt "#31003"
+msgid "Movies in progress"
+msgstr "Películas a medias"
+
+msgctxt "#31004"
+msgid "Recommended for you"
+msgstr "Recomendado para ti"
+
+msgctxt "#31005"
+msgid "Recommended"
+msgstr "Recomendadas"
+
+msgctxt "#31006"
+msgid "Top rated"
+msgstr "Las más valoradas"
+
+msgctxt "#31007"
+msgid "Shows to discover"
+msgstr "Series para descubrir"
+
+msgctxt "#31008"
+msgid "Movies for tonight"
+msgstr "Películas para esta noche"
+
+msgctxt "#31009"
+msgid "To discover"
+msgstr "Para descubrir"
+
+msgctxt "#31010"
+msgid "Shows with new episodes"
+msgstr "Series con episodios nuevos"
+
+msgctxt "#31011"
+msgid "Action"
+msgstr "Acción"
+
+msgctxt "#31012"
+msgid "Comedy"
+msgstr "Comedia"
+
+msgctxt "#31013"
+msgid "Science fiction"
+msgstr "Ciencia ficción"
+
+msgctxt "#31014"
+msgid "Animation"
+msgstr "Animación"
+
+msgctxt "#31015"
+msgid "See all movies"
+msgstr "Ver todas las películas"
+
+msgctxt "#31016"
+msgid "See all TV shows"
+msgstr "Ver todas las series"
+
+msgctxt "#31017"
+msgid "Your list is empty. Add favourites from an item's page (More...)."
+msgstr "Aún no tienes nada en Mi lista. Márcalo como favorito desde la ficha (Más...)."
+
+msgctxt "#31018"
+msgid "Movies, TV shows and episodes from your Jellyfin server"
+msgstr "Películas, series y episodios de tu servidor Jellyfin"
+
+msgctxt "#31019"
+msgid "Type a title, actor or genre…"
+msgstr "Escribe un título, actor o género…"
+
+msgctxt "#31020"
+msgid "Results for"
+msgstr "Resultados para"
+
+msgctxt "#31021"
+msgid "Change"
+msgstr "Cambiar"
+
+msgctxt "#31022"
+msgid "Back 10 s"
+msgstr "Retroceder 10 s"
+
+msgctxt "#31023"
+msgid "Forward 10 s"
+msgstr "Avanzar 10 s"
+
+msgctxt "#31024"
+msgid "Play / pause"
+msgstr "Reproducir / pausa"
+
+msgctxt "#31025"
+msgid "Exit video"
+msgstr "Salir del vídeo"
+
+msgctxt "#31026"
+msgid "You're watching"
+msgstr "Estás viendo"
+
+msgctxt "#31027"
+msgid "Server, user, cache"
+msgstr "Servidor, usuario, caché"
+
+msgctxt "#31028"
+msgid "Hide genre rows in Movies (fewer requests, faster start)"
+msgstr "Ocultar las filas por género en Películas (menos peticiones, inicio más rápido)"
+
+msgctxt "#31029"
+msgid "Clear last search"
+msgstr "Borrar la última búsqueda"
+
