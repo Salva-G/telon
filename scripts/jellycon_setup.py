@@ -1,7 +1,12 @@
-# Ajusta JellyCon una sola vez para que funcione bien con Telón.
-# Lo lanza Home.xml mientras no exista la marca Skin.HasSetting(telon.jcsetup3).
+# Ajusta Kodi y JellyCon una sola vez para que funcionen bien con Telón.
+# Lo lanza Home.xml mientras no exista la marca Skin.HasSetting(telon.jcsetup4).
 import xbmc
 import xbmcaddon
+
+# Sin sonidos al moverse por los menús (se pueden volver a activar en Ajustes › Interfaz › Skin)
+xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"Settings.SetSettingValue","params":{"setting":"lookandfeel.soundskin","value":""}}')
+# Sin la casilla «..» al principio de los listados (en la TV se vuelve con Atrás)
+xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"Settings.SetSettingValue","params":{"setting":"filelists.showparentdiritems","value":false}}')
 
 try:
     jc = xbmcaddon.Addon('plugin.video.jellycon')
@@ -9,7 +14,7 @@ try:
     jc.setSetting('flatten_single_season', 'false')   # la ficha necesita la lista de temporadas
     jc.setSetting('episode_name_format', '{ItemName}')  # la tarjeta ya muestra la serie; sin repetirla
     jc.setSetting('simple_new_content_check', 'false')  # recargar filas solo si hay contenido nuevo de verdad
-    xbmc.executebuiltin('Skin.SetBool(telon.jcsetup3)')
+    xbmc.executebuiltin('Skin.SetBool(telon.jcsetup4)')
     xbmc.log('Telón: JellyCon configurado', xbmc.LOGINFO)
 except Exception as e:  # JellyCon no instalado o API distinta: se reintenta en el próximo inicio
     xbmc.log('Telón: no se pudo configurar JellyCon: %s' % e, xbmc.LOGWARNING)

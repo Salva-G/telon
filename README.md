@@ -21,13 +21,15 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 
 ## Ajustes de JellyCon
 
-La primera vez que se abre el inicio, Telón ajusta JellyCon solo (`scripts/jellycon_setup.py`, se ejecuta una vez y no vuelve a lanzarse):
+La primera vez que se abre el inicio, Telón ajusta Kodi y JellyCon solo (`scripts/jellycon_setup.py`, se ejecuta una vez y no vuelve a lanzarse):
 
 | Ajuste | Valor | Motivo |
 |---|---|---|
 | Usar datos en caché para widgets | Sí | El inicio carga al instante después de la primera vez |
 | Aplanar temporada única (*flatten single season*) | No | La ficha de la serie necesita la lista de temporadas |
 | Formato del nombre del episodio | `{ItemName}` | La tarjeta ya muestra el nombre de la serie |
+| Sonidos de navegación (Kodi, *Ajustes › Interfaz › Skin*) | Desactivados | Como en las plataformas de streaming |
+| Mostrar el elemento «..» en los listados (Kodi, *Ajustes › Medios*) | No | En la TV se vuelve con Atrás |
 | Comprobación simple de contenido nuevo | No | Con «Sí», JellyCon manda recargar todas las filas cada vez que refresca una; con «No», solo si hay algo añadido o visto de verdad |
 
 Si cambias esos ajustes a mano después, Telón no los vuelve a tocar. Para que los aplique de nuevo, reinstala el skin o borra sus ajustes.
@@ -45,6 +47,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.5**: pulsar OK sobre «Series» o «Películas» abre el catálogo completo (todas, por orden alfabético, en cuadrícula); al pasar por encima se siguen viendo las filas. El listado se titula con el nombre de la pestaña y ya no empieza por «..». Kodi queda sin sonidos de navegación.
 - **0.1.4**: Series y Películas abren al instante (precarga en segundo plano); se acaba la recarga en bucle de todas las filas (la provocaban «Recomendadas» y las filas por género, que devuelven algo distinto en cada llamada); «Recomendadas» se pide al bajar, porque es la llamada más lenta de JellyCon (≈2,5 s); las filas por género muestran lo más reciente del género en lugar de un orden aleatorio.
 - **0.1.3**: textos en el idioma de Kodi (cadenas propias de Kodi siempre que existen; las de Telón en `language/`, en inglés y español); ficha con fondo a pantalla completa, sin «Reproducir» en series y con los títulos de episodio enteros.
 - **0.1.2** (probada en Kodi 21.3 para Windows con Jellyfin real): textos que no se veían (títulos de tarjetas, cabecera, ficha y diálogos), filas alineadas a 80 px, la fila elegida sube entera bajo la cabecera, marco completo y solo en la fila con foco, degradados sin corte, carga real solo de la pestaña abierta (antes se pedían todas las filas al abrir el inicio y las búsquedas vacías abrían el teclado), episodios sin repetir el nombre de la serie.

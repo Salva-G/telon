@@ -423,7 +423,8 @@
 			<onfocus>SetProperty(seen_$PARAM[tab],1,home)</onfocus>
 			<onfocus>ClearProperty(row,home)</onfocus>
 			<ondown>$PARAM[down]</ondown>
-			<onclick>SetFocus($PARAM[down])</onclick>
+			<!-- OK: Series y Películas abren su catálogo completo; el resto baja a sus filas -->
+			<onclick>$PARAM[click]</onclick>
 		</control>
 	</include>
 	<variable name="SearchLabel">
@@ -467,4 +468,10 @@
 			</control>
 		</definition>
 	</include>
+	<!-- Título del listado: el catálogo completo de JellyCon no trae nombre («JellyCon»), se pone el de la pestaña -->
+	<variable name="CatalogTitle">
+		<value condition="String.Contains(Container.FolderPath,item_type=Movie)">$LOCALIZE[20342]</value>
+		<value condition="String.Contains(Container.FolderPath,item_type=Series)">$LOCALIZE[36903]</value>
+		<value>$INFO[Container.FolderName]</value>
+	</variable>
 </includes>
