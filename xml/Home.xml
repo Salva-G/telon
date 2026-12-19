@@ -104,8 +104,8 @@
 
 		<!-- ===== Destacado: listas ocultas que van rotando (mismo origen que antes) y sus botones ===== -->
 		<include content="HeroSource"><param name="id" value="2180" /><param name="row" value="2180" /><param name="visible" value="[$EXP[TabHome]]" /></include>
-		<include content="HeroSource"><param name="id" value="2280" /><param name="row" value="2202" /><param name="visible" value="[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))" /></include>
-		<include content="HeroSource"><param name="id" value="2380" /><param name="row" value="2301" /><param name="visible" value="[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))" /></include>
+		<include content="HeroSource"><param name="id" value="2280" /><param name="row" value="2280" /><param name="visible" value="[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))" /></include>
+		<include content="HeroSource"><param name="id" value="2380" /><param name="row" value="2380" /><param name="visible" value="[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))" /></include>
 		<control type="grouplist" id="2010">
 			<left>80</left><top>502</top><width>1200</width><height>52</height>
 			<orientation>horizontal</orientation><itemgap>12</itemgap>
