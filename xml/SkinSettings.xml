@@ -9,7 +9,7 @@
 		</control>
 		<control type="label">
 			<left>80</left><top>40</top><width>1400</width><height>80</height>
-			<font>font_title</font><label>Telón</label>
+			<font>font_title</font><label>Telon</label>
 		<textcolor>white</textcolor></control>
 		<control type="grouplist" id="9000">
 			<left>80</left><top>160</top><width>1100</width><height>800</height>

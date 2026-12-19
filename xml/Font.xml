@@ -11,7 +11,5 @@
 		<font><name>font16_b</name><filename>NotoSans-Regular.ttf</filename><size>38</size><style>bold</style></font>
 		<font><name>font_title</name><filename>NotoSans-Regular.ttf</filename><size>56</size><style>bold</style></font>
 		<font><name>font_hero</name><filename>NotoSans-Regular.ttf</filename><size>84</size><style>bold</style><linespacing>0.95</linespacing></font>
-		<font><name>font_logo</name><filename>NotoSans-Regular.ttf</filename><size>46</size><style>bold</style></font>
-		<font><name>font_intro</name><filename>NotoSans-Regular.ttf</filename><size>170</size><style>bold</style></font>
 	</fontset>
 </fonts>

@@ -17,7 +17,7 @@
 			<include content="SimpleItem"><param name="w" value="900" /><param name="list" value="9000" /></include>
 			<content>
 				<item><label>JellyCon</label><label2>$LOCALIZE[31027]</label2><onclick>Addon.OpenSettings(plugin.video.jellycon)</onclick></item>
-				<item><label>Telón</label><label2>$LOCALIZE[31002]</label2><onclick>ActivateWindow(SkinSettings)</onclick></item>
+				<item><label>Telon</label><label2>$LOCALIZE[31002]</label2><onclick>ActivateWindow(SkinSettings)</onclick></item>
 				<item><label>$LOCALIZE[14200]</label><onclick>ActivateWindow(PlayerSettings)</onclick></item>
 				<item><label>$LOCALIZE[14211]</label><onclick>ActivateWindow(MediaSettings)</onclick></item>
 				<item><label>$LOCALIZE[14206]</label><onclick>ActivateWindow(InterfaceSettings)</onclick></item>

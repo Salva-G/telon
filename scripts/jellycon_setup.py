@@ -1,4 +1,4 @@
-# Ajusta Kodi y JellyCon una sola vez para que funcionen bien con Telón.
+# Ajusta Kodi y JellyCon una sola vez para que funcionen bien con Telon.
 # Lo lanza Home.xml mientras no exista la marca Skin.HasSetting(telon.jcsetup4).
 import xbmc
 import xbmcaddon
@@ -15,6 +15,6 @@ try:
     jc.setSetting('episode_name_format', '{ItemName}')  # la tarjeta ya muestra la serie; sin repetirla
     jc.setSetting('simple_new_content_check', 'false')  # recargar filas solo si hay contenido nuevo de verdad
     xbmc.executebuiltin('Skin.SetBool(telon.jcsetup4)')
-    xbmc.log('Telón: JellyCon configurado', xbmc.LOGINFO)
+    xbmc.log('Telon: JellyCon configurado', xbmc.LOGINFO)
 except Exception as e:  # JellyCon no instalado o API distinta: se reintenta en el próximo inicio
-    xbmc.log('Telón: no se pudo configurar JellyCon: %s' % e, xbmc.LOGWARNING)
+    xbmc.log('Telon: no se pudo configurar JellyCon: %s' % e, xbmc.LOGWARNING)

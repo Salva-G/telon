@@ -1,4 +1,4 @@
-# Telón — skin de Kodi para Jellyfin con JellyCon
+# Telon — skin de Kodi para Jellyfin con JellyCon
 
 Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. Todo el contenido se carga desde JellyCon, sin pasar por sus menús. Funciona en Kodi 21 (Omega) y en Kodi 22 (Piers).
 
@@ -6,7 +6,7 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 
 - **Inicio** con menú superior (Inicio, Series, Películas, Mi lista y Buscar) y filas horizontales. Cada fila es un widget de JellyCon o una consulta propia a Jellyfin.
 - **Bloque principal**: fondo, logo o título, año, clasificación, duración, nota y sinopsis del elemento seleccionado.
-- **Intro**: al arrancar Kodi, «TELÓN» sobre un telón que se abre (unos 2 s), con la versión del skin debajo. Va encima de Inicio, así que las filas se cargan mientras dura; solo sale la primera vez que se abre Inicio.
+- **Intro**: al arrancar Kodi, el logo sobre un telón que se abre (unos 2 s), con la versión del skin debajo. Va encima de Inicio, así que las filas se cargan mientras dura; solo sale la primera vez que se abre Inicio.
 - **Destacado**: arriba, en Inicio, Series y Películas, un título de lo añadido recientemente (en Inicio, películas y series alternadas, sin episodios sueltos) que cambia cada 10 s (`scripts/hero.py`), con «Reproducir» (no en series) y «Más información». Mientras el foco está en esos botones no cambia; izquierda en el primero y derecha en el último pasan al destacado anterior o al siguiente; unas flechas ‹ › a los lados lo indican mientras el foco está en los botones.
 - **Catálogo completo, como en Netflix**: al pulsar OK sobre «Series» o «Películas» (o en «Ver todas» al final de sus filas) se abre la cuadrícula con todo, de la A a la Z y sin filtros. Bajo el título, una fila de botones: género; edad (todas, todos los públicos, hasta 7, 12 o 16 años, con la clasificación de Jellyfin; con una edad elegida no salen los títulos sin clasificar); década (de los años 2020 a los 1980, o antes de 1980); «Solo no vistas»; campo de orden (título, añadidos recientemente, año o valoración) y ascendente o descendente. Arriba a la derecha, «Sorpréndeme» elige un título al azar entre los que cumplen los filtros y abre su ficha; al cerrarla (o al terminar lo que se reprodujo desde ella) vuelve la cuadrícula completa. Los filtros se mantienen mientras se está en el catálogo y se quitan al volver a entrar desde Inicio. Atrás vuelve al inicio. La lista de géneros se pide una vez por sesión. Como Jellyfin guarda los géneros tal cual llegan de la fuente de metadatos (a veces en inglés, o repetidos como «Comedia» y «Comedy»), el selector los traduce al idioma de Kodi y junta los repetidos en una sola entrada; de momento hay tabla para el español (`GENRE_NAMES` en `scripts/catalog.py`).
 - **Al pulsar una película o una serie se abre su ficha**, y un episodio se reproduce directamente.
@@ -24,7 +24,7 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 
 ## Ajustes de JellyCon
 
-La primera vez que se abre el inicio, Telón ajusta Kodi y JellyCon solo (`scripts/jellycon_setup.py`, se ejecuta una vez y no vuelve a lanzarse):
+La primera vez que se abre el inicio, Telon ajusta Kodi y JellyCon solo (`scripts/jellycon_setup.py`, se ejecuta una vez y no vuelve a lanzarse):
 
 | Ajuste | Valor | Motivo |
 |---|---|---|
@@ -35,13 +35,13 @@ La primera vez que se abre el inicio, Telón ajusta Kodi y JellyCon solo (`scrip
 | Mostrar el elemento «..» en los listados (Kodi, *Ajustes › Medios*) | No | En la TV se vuelve con Atrás |
 | Comprobación simple de contenido nuevo | No | Con «Sí», JellyCon manda recargar todas las filas cada vez que refresca una; con «No», solo si hay algo añadido o visto de verdad |
 
-Si cambias esos ajustes a mano después, Telón no los vuelve a tocar. Para que los aplique de nuevo, reinstala el skin o borra sus ajustes.
+Si cambias esos ajustes a mano después, Telon no los vuelve a tocar. Para que los aplique de nuevo, reinstala el skin o borra sus ajustes.
 
 Opcional: *Número de elementos filtrados* entre 20 y 25 (filas más cortas, menos peticiones).
 
 ## Ajustes del skin
 
-*Engranaje › Telón*:
+*Engranaje › Telon*:
 
 - **Ocultar las filas por género**: quita cuatro peticiones de la pestaña Películas. Úsalo si el aparato va justo.
 - **Borrar la última búsqueda**.
@@ -50,6 +50,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.15**: el nombre pasa a «Telon», sin tilde; logo nuevo (escenario con el telón abierto + «TELON») en la cabecera y en la intro, y el mismo símbolo como icono del complemento.
 - **0.1.14**: intro al arrancar con la versión; el destacado de Inicio alterna película y serie; ‹ › siguen ese orden y el foco ya no se pierde al pasar a una serie.
 - **0.1.13**: flechas ‹ › junto a los botones del destacado; en Inicio el destacado son películas y series recientes (antes salían también episodios).
 - **0.1.12**: botones del destacado más pequeños y con letra menor.
@@ -61,20 +62,21 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 - **0.1.6**: OK sobre «Series» o «Películas» pide el género y abre la cuadrícula, con botones de género y orden (`scripts/catalog.py`); en las ventanas de selección ya se ve la opción marcada (antes quedaba en blanco).
 - **0.1.5**: pulsar OK sobre «Series» o «Películas» abre el catálogo completo (todas, por orden alfabético, en cuadrícula); al pasar por encima se siguen viendo las filas. El listado se titula con el nombre de la pestaña y ya no empieza por «..». Kodi queda sin sonidos de navegación.
 - **0.1.4**: Series y Películas abren al instante (precarga en segundo plano); se acaba la recarga en bucle de todas las filas (la provocaban «Recomendadas» y las filas por género, que devuelven algo distinto en cada llamada); «Recomendadas» se pide al bajar, porque es la llamada más lenta de JellyCon (≈2,5 s); las filas por género muestran lo más reciente del género en lugar de un orden aleatorio.
-- **0.1.3**: textos en el idioma de Kodi (cadenas propias de Kodi siempre que existen; las de Telón en `language/`, en inglés y español); ficha con fondo a pantalla completa, sin «Reproducir» en series y con los títulos de episodio enteros.
+- **0.1.3**: textos en el idioma de Kodi (cadenas propias de Kodi siempre que existen; las de Telon en `language/`, en inglés y español); ficha con fondo a pantalla completa, sin «Reproducir» en series y con los títulos de episodio enteros.
 - **0.1.2** (probada en Kodi 21.3 para Windows con Jellyfin real): textos que no se veían (títulos de tarjetas, cabecera, ficha y diálogos), filas alineadas a 80 px, la fila elegida sube entera bajo la cabecera, marco completo y solo en la fila con foco, degradados sin corte, carga real solo de la pestaña abierta (antes se pedían todas las filas al abrir el inicio y las búsquedas vacías abrían el teclado), episodios sin repetir el nombre de la serie.
 - **0.1.1**: JellyCon se configura solo; carga perezosa de filas; imágenes reducidas en el servidor; sin parpadeo del fondo al moverse; zoom de las tarjetas centrado.
 - **0.1.0**: primera versión.
 
 ## Idiomas
 
-Telón sigue el idioma de Kodi. Siempre que Kodi ya tiene el texto se usa su cadena (`$LOCALIZE[id]`), así que sale traducido a todos los idiomas de Kodi. Las frases propias del skin (ids 31000–31029) están en `language/resource.language.<idioma>/strings.po`, de momento en inglés y español; si falta un idioma, Kodi muestra el inglés. Para añadir otro idioma, copia `resource.language.en_gb` con el código del idioma y rellena los `msgstr`.
+Telon sigue el idioma de Kodi. Siempre que Kodi ya tiene el texto se usa su cadena (`$LOCALIZE[id]`), así que sale traducido a todos los idiomas de Kodi. Las frases propias del skin (ids 31000–31029) están en `language/resource.language.<idioma>/strings.po`, de momento en inglés y español; si falta un idioma, Kodi muestra el inglés. Para añadir otro idioma, copia `resource.language.en_gb` con el código del idioma y rellena los `msgstr`.
 
 Los textos que vienen de JellyCon (como «Todo» en la lista de temporadas) los traduce JellyCon.
 
 ## Desarrollo
 
 - `tools/make_media.ps1` regenera las texturas de `media/`.
+- `tools/logo.ps1` regenera el logo (`media/logo.png`) y el icono (`resources/icon.png`).
 - `tools/build.ps1` genera `dist/skin.telon-<versión>.zip`.
 
 El catálogo (género y orden) está en `scripts/catalog.py`: construye rutas `GET_CONTENT` de JellyCon con `sort=none`, para que Kodi no reordene lo que devuelve Jellyfin, y `telon_cat=1`, que la ventana `MyVideoNav.xml` usa para mostrar los botones.
