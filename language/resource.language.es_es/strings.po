@@ -175,3 +175,7 @@ msgstr "Nada cumple los filtros elegidos"
 msgctxt "#31042"
 msgid "More info"
 msgstr "Más información"
+
+msgctxt "#31043"
+msgid "Show the intro on startup"
+msgstr "Mostrar la intro al arrancar"

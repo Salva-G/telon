@@ -20,6 +20,13 @@
 				<selected>Skin.HasSetting(telon.nogenres)</selected>
 				<onclick>Skin.ToggleSetting(telon.nogenres)</onclick>
 			</control>
+			<!-- Intro al arrancar: activada por defecto (el ajuste guarda lo contrario, telon.nointro) -->
+			<control type="radiobutton" id="702">
+				<include content="SettingRow" />
+				<label>$LOCALIZE[31043]</label>
+				<selected>!Skin.HasSetting(telon.nointro)</selected>
+				<onclick>Skin.ToggleSetting(telon.nointro)</onclick>
+			</control>
 			<control type="button" id="703">
 				<include content="SettingRow" />
 				<label>$LOCALIZE[31029]</label>

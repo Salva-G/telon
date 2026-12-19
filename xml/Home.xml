@@ -255,7 +255,7 @@
 		<!-- ===== Intro (≈2 s): el logo sobre un telón que se abre. Va encima de Inicio, así que
 		     las filas se cargan detrás mientras dura. Solo animaciones: no retrasa nada. ===== -->
 		<control type="group">
-			<visible>String.IsEmpty(Window(Home).Property(telon_intro_seen))</visible>
+			<visible>String.IsEmpty(Window(Home).Property(telon_intro_seen)) + !Skin.HasSetting(telon.nointro)</visible>
 			<animation effect="fade" start="100" end="0" delay="1900" time="450" condition="true">Conditional</animation>
 			<control type="image">
 				<width>1920</width><height>1080</height>
