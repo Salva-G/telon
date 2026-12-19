@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.telon" version="0.1.19" name="Telon" provider-name="Telon">
+<addon id="skin.telon" version="0.1.20" name="Telon" provider-name="Telon">
 	<requires>
 		<!-- 5.17.0 = Kodi 21 Omega. Kodi 22 Piers mantiene compatibilidad ABI con 5.17.0 -->
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.jellycon" version="0.0.1" optional="true"/>
+		<!-- JellyCon viene del repositorio de Jellyfin; repository.telon lo incluye y Kodi lo instala solo -->
+		<import addon="plugin.video.jellycon" version="1.0.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Repositorio de Telon. tools/repo.ps1 cambia @BASE@ por la dirección pública del repositorio.
+     El segundo <dir> es el repositorio oficial de Jellyfin: de ahí sale JellyCon, que el skin necesita. -->
+<addon id="repository.telon" version="1.0.0" name="Telon Repository" provider-name="Telon">
+	<requires>
+		<import addon="xbmc.addon" version="12.0.0"/>
+	</requires>
+	<extension point="xbmc.addon.repository" name="Telon Repository">
+		<dir>
+			<info compressed="false">@BASE@/addons.xml</info>
+			<checksum>@BASE@/addons.xml.md5</checksum>
+			<datadir zip="true">@BASE@</datadir>
+		</dir>
+		<dir>
+			<info compressed="false">https://kodi.jellyfin.org/py3/addons.xml</info>
+			<checksum>https://kodi.jellyfin.org/py3/addons.xml.md5</checksum>
+			<datadir zip="true">https://kodi.jellyfin.org/py3</datadir>
+		</dir>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="es_ES">Repositorio del skin Telon (incluye JellyCon de Jellyfin)</summary>
+		<summary lang="en_GB">Repository for the Telon skin (includes JellyCon from Jellyfin)</summary>
+		<description lang="es_ES">Instala el skin Telon y, con él, JellyCon desde el repositorio oficial de Jellyfin.</description>
+		<description lang="en_GB">Installs the Telon skin and, with it, JellyCon from the official Jellyfin repository.</description>
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>

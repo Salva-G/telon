@@ -17,10 +17,15 @@ Skin para Android TV y Fire TV con funcionamiento tipo plataforma de streaming. 
 
 ## Instalación
 
+Telon necesita JellyCon, que está en el repositorio oficial de Jellyfin. El repositorio de Telon incluye el de Jellyfin, así que al instalar el skin Kodi instala JellyCon solo.
+
 1. En Kodi, activa *Ajustes › Sistema › Complementos › Orígenes desconocidos*.
-2. Copia `skin.telon-<versión>.zip` al aparato o a una carpeta compartida.
-3. Ve a *Complementos › Instalar desde un archivo zip* y elige el fichero.
-4. Kodi te ofrecerá cambiar al skin. Si no, ve a *Ajustes › Interfaz › Skin*.
+2. *Ajustes › Explorador de archivos › Añadir fuente*: la dirección pública del repositorio (pendiente de publicar).
+3. *Complementos › Instalar desde un archivo zip*: esa fuente › `repository.telon-<versión>.zip`.
+4. *Complementos › Instalar desde repositorio › Telon Repository › Aspecto › Telon*. Kodi instala también JellyCon y ofrece cambiar al skin. Las versiones nuevas llegan solas.
+5. Abre JellyCon una vez para conectar con tu servidor Jellyfin (Quick Connect o usuario y contraseña).
+
+Instalar solo el zip del skin (`skin.telon-<versión>.zip`) funciona únicamente si JellyCon ya está instalado.
 
 ## Ajustes de JellyCon
 
@@ -51,6 +56,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.20**: repositorio de Kodi propio (`repository.telon`, generado con `tools/repo.ps1`) que incluye el de Jellyfin; JellyCon pasa a ser obligatorio y se instala solo.
 - **0.1.19**: el destacado rota 7 títulos y solo con imagen de fondo; Series y Películas tienen su propia lista y no repiten los de Inicio.
 - **0.1.18**: Inicio se abre con el foco en el destacado (Reproducir / Más información), no en «Continuar viendo».
 - **0.1.17**: la intro se ve de verdad al arrancar Kodi (antes se daba por terminada antes del primer fotograma) y dura menos de 3 s.
@@ -83,6 +89,7 @@ Los textos que vienen de JellyCon (como «Todo» en la lista de temporadas) los 
 - `tools/make_media.ps1` regenera las texturas de `media/`.
 - `tools/logo.ps1` regenera el logo (`media/logo.png`) y el icono (`resources/icon.png`).
 - `tools/build.ps1` genera `dist/skin.telon-<versión>.zip`.
+- `tools/repo.ps1 -BaseUrl <dirección>` genera en `dist/repo` el repositorio de Kodi (zips, `addons.xml` y su md5, iconos e `index.html`), listo para subir a la web. `repository.telon/` es el complemento del repositorio; su `@BASE@` se cambia por la dirección.
 
 El catálogo (género y orden) está en `scripts/catalog.py`: construye rutas `GET_CONTENT` de JellyCon con `sort=none`, para que Kodi no reordene lo que devuelve Jellyfin, y `telon_cat=1`, que la ventana `MyVideoNav.xml` usa para mostrar los botones.
 

@@ -7,7 +7,7 @@ if (Test-Path $zip) { Remove-Item $zip }
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $z = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
 try {
-    Get-ChildItem $root -Recurse -File | Where-Object { $_.FullName -notmatch '\\(tools|dist)\\' } | ForEach-Object {
+    Get-ChildItem $root -Recurse -File | Where-Object { $_.FullName -notmatch '\\(tools|dist|repository\.telon)\\' } | ForEach-Object {
         $rel = 'skin.telon/' + $_.FullName.Substring($root.Length + 1).Replace('\', '/')
         [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $_.FullName, $rel, 'Optimal')
     }
