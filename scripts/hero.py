@@ -16,16 +16,20 @@ SECONDS = 10
 SHOWN = 7  # títulos que rotan en el destacado
 TICK = 0.2
 
-# Precarga, por turnos: cada paso espera a que acabe de cargar el anterior (Inicio, Series, Películas,
-# catálogo de Películas). Así las llamadas a JellyCon no compiten con las filas que se están viendo,
-# que en una tele lenta tardaban mucho más. Si algo no carga, se pasa al siguiente al minuto.
-# Los dos últimos pasos cargan los primeros títulos del catálogo (catalog.preview_url) en sus cuadrículas
-# de Home.xml (1151 y 1152): al entrar ya se ven, y catalog.py pide el resto.
-PRELOAD = (('seen_series', (2180, 2101, 2102, 2103)),
-           ('seen_movies', (2280, 2201, 2202, 2203)),
-           ('telon_cat_pre_movies', (2380, 2301, 2302)),
-           ('telon_cat_pre_tvshows', (1151,)))
-PRELOAD_MAX = 60
+# Cola de carga: cada lista de arriba de las pestañas espera su turno (propiedad q<id>, que su ruta en
+# Includes_Rows.xml necesita) y se pide de una en una, por orden de lo que antes se ve: el destacado,
+# luego las filas de arriba de Inicio, después Series, Películas y los primeros títulos de los catálogos
+# (catalog.preview_url, en las cuadrículas 1151 y 1152). Cada llamada a JellyCon arranca Python y, en una
+# tele lenta, varias a la vez se frenan entre sí: de una en una, la primera llega mucho antes.
+# Lo de la pestaña que se está mirando se adelanta, aunque haya otra cosa cargando.
+# Las filas de más abajo siguen yendo aparte: se piden al bajar (depth, en Includes_Rows.xml).
+QUEUE = (('home', 2180), ('home', 2101), ('home', 2102), ('home', 2103),
+         ('series', 2280), ('series', 2201), ('series', 2202), ('series', 2203),
+         ('movies', 2380), ('movies', 2301), ('movies', 2302),
+         ('catalog', 1151), ('catalog', 1152))
+CATALOG = {1151: 'movies', 1152: 'tvshows'}
+PARALLEL = 2  # llamadas a la vez tras el destacado
+LOAD_MAX = 30  # una lista que no acaba en este tiempo deja pasar a la siguiente
 
 # Serie empezada en el destacado: su próximo episodio sale en la fila «Siguiente» de la pestaña
 # (2101 en Inicio, 2201 en Series). Su ruta va a la propiedad telon_hero_resume, que usa el botón
@@ -35,7 +39,8 @@ NEXTUP = {2180: 2101, 2280: 2201}
 home = xbmcgui.Window(10000)
 cache = {}
 resume_cache = {}
-started = [0.0]  # cuándo empezó el paso de precarga en curso
+loading = {}  # listas pedidas que aún cargan: id -> cuándo se pidieron
+current_tab = ['home', -1.0]  # pestaña mirada y desde cuándo (Inicio, ya al arrancar)
 home_titles = set()  # los que rotan en Inicio, para no repetirlos en Series y Películas
 
 
@@ -100,18 +105,45 @@ def resume_path(lid):
     return resume_cache[lid][1]
 
 
-def preload(elapsed):
-    """Marca la siguiente pestaña para precargar cuando la anterior ya tiene su destacado
-    y ninguna de sus filas se está actualizando."""
-    for prop, rows in PRELOAD:
-        if home.getProperty(prop):
-            continue
-        ready = int(label(rows[0], 'NumItems') or 0) and not any(
-            xbmc.getCondVisibility('Container(%d).IsUpdating' % r) for r in rows)
-        if ready or elapsed - started[0] > PRELOAD_MAX:
-            started[0] = elapsed
-            home.setProperty(prop, catalog.preview_url(prop[14:]) if prop.startswith('telon_cat_pre_') else '1')
+def queue_prop(lid):
+    return 'telon_cat_pre_' + CATALOG[lid] if lid in CATALOG else 'q%d' % lid
+
+
+def still_loading(lid, elapsed):
+    """Pedida y sin terminar. Una lista vacía no avisa: se da por acabada si a los 1,5 s no está cargando."""
+    since = loading[lid]
+    if elapsed - since < LOAD_MAX and (xbmc.getCondVisibility('Container(%d).IsUpdating' % lid)
+                                       or (elapsed - since < 1.5 and not int(label(lid, 'NumItems') or 0))):
+        return True
+    del loading[lid]
+    return False
+
+
+def request(tab, lid, elapsed):
+    if tab in ('home', 'series', 'movies'):
+        home.setProperty('seen_' + tab, '1')  # su pestaña pasa a «visible» (transparente) para que Kodi la cargue
+    home.setProperty(queue_prop(lid), catalog.preview_url(CATALOG[lid]) if lid in CATALOG else '1')
+    loading[lid] = elapsed
+
+
+def load_next(elapsed):
+    """Pide la siguiente lista de la cola cuando no hay otra cargando (lo de la pestaña que se mira, siempre)."""
+    busy = [lid for lid in list(loading) if still_loading(lid, elapsed)]
+    pending = [(tab, lid) for tab, lid in QUEUE if not home.getProperty(queue_prop(lid))]
+    if not pending:
         return
+    # la pestaña cuenta como «mirada» tras medio segundo en ella: al pasar por encima no se pide nada
+    tab = home.getProperty('tab') or 'home'
+    if tab != current_tab[0]:
+        current_tab[:] = [tab, elapsed]
+    if elapsed - current_tab[1] < 0.5:
+        return
+    mine = [p for p in pending if p[0] == tab]
+    if mine:  # lo suyo, de uno en uno, y nada más mientras le quede algo
+        if not any(lid for t, lid in QUEUE if t == tab and lid in busy):
+            request(mine[0][0], mine[0][1], elapsed)
+    elif len(busy) < PARALLEL and 2180 not in busy:  # el destacado de Inicio va solo
+        request(pending[0][0], pending[0][1], elapsed)
 
 
 if not home.getProperty('telon_hero_running'):
@@ -122,7 +154,7 @@ if not home.getProperty('telon_hero_running'):
     try:
         while not monitor.waitForAbort(TICK):
             elapsed += TICK
-            preload(elapsed)
+            load_next(elapsed)
             lid = LISTS.get(home.getProperty('tab'))
             if lid:
                 # que se vea desde el primer momento uno de los elegidos (y que Inicio

@@ -102,7 +102,7 @@
 		</control>
 
 		<!-- ===== Destacado: listas ocultas que van rotando (mismo origen que antes) y sus botones ===== -->
-		<include content="HeroSource"><param name="id" value="2180" /><param name="row" value="2180" /><param name="visible" value="[$EXP[TabHome]]" /></include>
+		<include content="HeroSource"><param name="id" value="2180" /><param name="row" value="2180" /><param name="visible" value="[$EXP[TabHome]] | !String.IsEmpty(Window(Home).Property(seen_home))" /></include>
 		<include content="HeroSource"><param name="id" value="2280" /><param name="row" value="2280" /><param name="visible" value="[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))" /></include>
 		<include content="HeroSource"><param name="id" value="2380" /><param name="row" value="2380" /><param name="visible" value="[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))" /></include>
 		<control type="grouplist" id="2010">
@@ -181,7 +181,9 @@
 			<usecontrolcoords>true</usecontrolcoords>
 			<top>596</top><width>1920</width><height>3000</height>
 			<onup>2010</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
-			<visible>[$EXP[TabHome]]</visible>
+			<!-- Como Series y Películas: «visible» (para que Kodi pida sus filas) pero transparente si no es la pestaña activa -->
+			<visible>[$EXP[TabHome]] | !String.IsEmpty(Window(Home).Property(seen_home))</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[TabHome]]">Conditional</animation>
 			<include content="Row"><param name="id" value="2101" /><param name="index" value="1" /><param name="tab" value="21" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[13362]" /></include>
 			<include content="Row"><param name="id" value="2102" /><param name="index" value="2" /><param name="tab" value="21" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31003]" /></include>
 			<include content="Row"><param name="id" value="2103" /><param name="index" value="3" /><param name="tab" value="21" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20382]" /></include>
@@ -261,7 +263,12 @@
 				<label>$VAR[SearchLabel]</label>
 				<onfocus>SetProperty(row,0,home)</onfocus>
 				<onback>SetFocus(9000)</onback>
+				<!-- el teclado es modal: ClearProperty llega al cerrarlo. La propiedad le pone el título «Buscar».
+				     Empieza vacío: con la búsqueda anterior, lo tecleado se añadía detrás («monomono») -->
+				<onclick>SetProperty(telon_search_kb,1,home)</onclick>
+				<onclick>Skin.Reset(telon.search)</onclick>
 				<onclick>Skin.SetString(telon.search)</onclick>
+				<onclick>ClearProperty(telon_search_kb,home)</onclick>
 			</control>
 			<include content="Row"><param name="id" value="2501" /><param name="index" value="1" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20342]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
 			<include content="Row"><param name="id" value="2502" /><param name="index" value="2" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[36903]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
