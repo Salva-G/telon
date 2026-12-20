@@ -20,8 +20,14 @@ TICK = 0.2
 PRELOAD = (('seen_series', (2180, 2101, 2102, 2103)), ('seen_movies', (2280, 2201, 2202, 2203)))
 PRELOAD_MAX = 60
 
+# Serie empezada en el destacado: su próximo episodio sale en la fila «Siguiente» de la pestaña
+# (2101 en Inicio, 2201 en Series). Su ruta va a la propiedad telon_hero_resume, que usa el botón
+# «Continuar viendo»; vacía si la serie no está empezada.
+NEXTUP = {2180: 2101, 2280: 2201}
+
 home = xbmcgui.Window(10000)
 cache = {}
+resume_cache = {}
 home_titles = set()  # los que rotan en Inicio, para no repetirlos en Series y Películas
 
 
@@ -69,7 +75,21 @@ def move(lid, step):
         xbmc.executebuiltin('SetFocus(2012)')
         xbmc.sleep(30)
     if target != current:
+        home.clearProperty('telon_hero_resume')  # se recalcula para el nuevo en el siguiente paso
         xbmc.executebuiltin('Control.Move(%d,%d)' % (lid, target - current))
+
+
+def resume_path(lid):
+    row = NEXTUP.get(lid)
+    if not row or label(lid, 'ListItem.DBType') != 'tvshow':
+        return ''
+    show = label(lid, 'ListItem.Label')
+    n = int(label(row, 'NumItems') or 0)
+    key = (show, n, label(row, 'ListItemAbsolute(0).Label'))
+    if resume_cache.get(lid, (None,))[0] != key:
+        resume_cache[lid] = (key, next((label(row, 'ListItemAbsolute(%d).FileNameAndPath' % i) for i in range(n)
+                                        if label(row, 'ListItemAbsolute(%d).TVShowTitle' % i) == show), ''))
+    return resume_cache[lid][1]
 
 
 def preload(elapsed):
@@ -101,6 +121,9 @@ if not home.getProperty('telon_hero_running'):
                 seq = order(lid)
                 if seq and int(label(lid, 'CurrentItem') or 1) - 1 not in seq:
                     move(lid, 0)
+            path = resume_path(lid) if lid else ''
+            if home.getProperty('telon_hero_resume') != path:
+                home.setProperty('telon_hero_resume', path)
             step = home.getProperty('telon_hero_step')
             if step:
                 home.clearProperty('telon_hero_step')

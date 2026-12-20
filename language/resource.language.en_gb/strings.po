@@ -179,3 +179,7 @@ msgstr ""
 msgctxt "#31043"
 msgid "Show the intro on startup"
 msgstr ""
+
+msgctxt "#31044"
+msgid "Continue watching"
+msgstr ""

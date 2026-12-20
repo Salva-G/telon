@@ -27,6 +27,15 @@
 				<midtexture colordiffuse="accent">white.png</midtexture>
 				<info>Player.Progress</info>
 			</control>
+			<!-- Punto rojo en la posición actual. Kodi escala la imagen del extremo por el tamaño de la de fondo:
+			     nib_track.png mide lo mismo que el control (1628×28) para que el punto quede en 28 px.
+			     Recorre 1628-28 = 1600 px; empieza 14 px antes para que su centro caiga sobre la barra. -->
+			<control type="progress">
+				<left>-14</left><top>-10</top><width>1628</width><height>28</height>
+				<texturebg>nib_track.png</texturebg>
+				<righttexture colordiffuse="accent">nib.png</righttexture>
+				<info>Player.Progress</info>
+			</control>
 			<control type="label">
 				<left>1620</left><top>-20</top><width>140</width><height>48</height>
 				<font>font13</font><aligny>center</aligny>

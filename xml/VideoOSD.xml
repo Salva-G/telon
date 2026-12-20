@@ -24,6 +24,12 @@
 		<control type="grouplist" id="200">
 			<left>80</left><top>960</top><width>1760</width><height>84</height>
 			<orientation>horizontal</orientation><itemgap>22</itemgap><align>center</align>
+			<!-- Desde el principio: salto atrás de todo lo reproducido (Seek es relativo) -->
+			<include content="IconButton">
+				<param name="id" value="607" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
+				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_restart.png" /><param name="visible" value="Player.SeekEnabled" />
+				<param name="onclick" value="Seek(-$INFO[Player.Time(secs)])" />
+			</include>
 			<include content="IconButton">
 				<param name="id" value="600" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
 				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_rew.png" /><param name="visible" value="Player.SeekEnabled" />

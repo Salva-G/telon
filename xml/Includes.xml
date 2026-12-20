@@ -258,6 +258,7 @@
 		<value>$INFO[Player.TimeRemaining,-]</value>
 	</variable>
 	<variable name="OSDHint">
+		<value condition="Control.HasFocus(607)">$LOCALIZE[12021]</value>
 		<value condition="Control.HasFocus(600)">$LOCALIZE[31022]</value>
 		<value condition="Control.HasFocus(601)">$LOCALIZE[31024]</value>
 		<value condition="Control.HasFocus(602)">$LOCALIZE[31023]</value>
@@ -479,6 +480,12 @@
 			<onclick>$PARAM[click]</onclick>
 		</control>
 	</include>
+	<!-- «Reproducir» del destacado: «Continuar viendo» si la película está empezada -->
+	<variable name="HeroPlayLabel">
+		<value condition="[$EXP[TabHome]] + Integer.IsGreater(Container(2180).ListItem.PercentPlayed,0)">$LOCALIZE[31044]</value>
+		<value condition="[$EXP[TabMovies]] + Integer.IsGreater(Container(2380).ListItem.PercentPlayed,0)">$LOCALIZE[31044]</value>
+		<value>$LOCALIZE[208]</value>
+	</variable>
 	<variable name="SearchLabel">
 		<value condition="String.IsEmpty(Skin.String(telon.search))">$LOCALIZE[31019]</value>
 		<value>$LOCALIZE[31020] «$INFO[Skin.String(telon.search)]»  ·  $LOCALIZE[31021]</value>
@@ -520,9 +527,8 @@
 			</control>
 		</definition>
 	</include>
-	<!-- Título del listado: el catálogo completo de JellyCon no trae nombre («JellyCon»), se pone el de la pestaña -->
+	<!-- Título del listado: los listados completos de JellyCon no traen nombre («JellyCon»), se pone el de la pestaña -->
 	<variable name="CatalogTitle">
-		<value condition="String.Contains(Container.FolderPath,telon_cat)">$INFO[Window(Home).Property(telon_cat_title)]</value>
 		<value condition="String.Contains(Container.FolderPath,item_type=Movie)">$LOCALIZE[20342]</value>
 		<value condition="String.Contains(Container.FolderPath,item_type=Series)">$LOCALIZE[36903]</value>
 		<value>$INFO[Container.FolderName]</value>

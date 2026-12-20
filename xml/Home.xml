@@ -8,7 +8,7 @@
 	     así se ven las sugerencias y no la ficha del primer «Continuar viendo» -->
 	<defaultcontrol always="false">2010</defaultcontrol>
 	<include>FadeWindow</include>
-	<onload condition="!Skin.HasSetting(telon.jcsetup5) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
+	<onload condition="!Skin.HasSetting(telon.jcsetup6) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
 	<!-- Instantánea de las marcas de recarga de JellyCon (ver Includes_Rows.xml) -->
 	<onload>SetProperty(telon_reload,$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)],home)</onload>
 	<onload>SetProperty(telon_rnd_movies,$INFO[Window(Home).Property(plugin.video.jellycon-random-movies-changed)],home)</onload>
@@ -118,11 +118,19 @@
 			<onright>SetProperty(telon_hero_step,1,home)</onright>
 			<visible allowhiddenfocus="true">![$EXP[HeroFocused]] + [[$EXP[TabHome]] | [$EXP[TabSeries]] | [$EXP[TabMovies]]]</visible>
 			<include content="HeroButton">
-				<param name="id" value="2011" /><param name="label" value="$LOCALIZE[208]" />
+				<param name="id" value="2011" /><param name="label" value="$VAR[HeroPlayLabel]" />
 				<param name="visible" value="[[$EXP[TabHome]] + !String.IsEmpty(Container(2180).ListItem.Label) + !String.IsEqual(Container(2180).ListItem.DBType,tvshow)] | [[$EXP[TabMovies]] + !String.IsEmpty(Container(2380).ListItem.Label) + !String.IsEqual(Container(2380).ListItem.DBType,tvshow)]" />
 				<param name="home" value="RunPlugin($INFO[Container(2180).ListItem.FileNameAndPath])" />
 				<param name="series" value="RunPlugin($INFO[Container(2280).ListItem.FileNameAndPath])" />
 				<param name="movies" value="RunPlugin($INFO[Container(2380).ListItem.FileNameAndPath])" />
+			</include>
+			<!-- Serie empezada: «Continuar viendo» reproduce su próximo episodio (lo busca scripts/hero.py) -->
+			<include content="HeroButton">
+				<param name="id" value="2013" /><param name="label" value="$LOCALIZE[31044]" />
+				<param name="visible" value="!String.IsEmpty(Window(Home).Property(telon_hero_resume)) + [[$EXP[TabHome]] | [$EXP[TabSeries]]]" />
+				<param name="home" value="RunPlugin($INFO[Window(Home).Property(telon_hero_resume)])" />
+				<param name="series" value="RunPlugin($INFO[Window(Home).Property(telon_hero_resume)])" />
+				<param name="movies" value="noop" />
 			</include>
 			<include content="HeroButton">
 				<param name="id" value="2012" /><param name="label" value="$LOCALIZE[31042]" />
@@ -147,8 +155,14 @@
 				<control type="button">
 					<width>auto</width><height>52</height><font>font12_b</font><textoffsetx>26</textoffsetx>
 					<textcolor>00000000</textcolor><disabledcolor>00000000</disabledcolor><texturefocus /><texturenofocus />
-					<label>$LOCALIZE[208]</label><enable>false</enable>
+					<label>$VAR[HeroPlayLabel]</label><enable>false</enable>
 					<visible>[[$EXP[TabHome]] + !String.IsEmpty(Container(2180).ListItem.Label) + !String.IsEqual(Container(2180).ListItem.DBType,tvshow)] | [[$EXP[TabMovies]] + !String.IsEmpty(Container(2380).ListItem.Label) + !String.IsEqual(Container(2380).ListItem.DBType,tvshow)]</visible>
+				</control>
+				<control type="button">
+					<width>auto</width><height>52</height><font>font12_b</font><textoffsetx>26</textoffsetx>
+					<textcolor>00000000</textcolor><disabledcolor>00000000</disabledcolor><texturefocus /><texturenofocus />
+					<label>$LOCALIZE[31044]</label><enable>false</enable>
+					<visible>!String.IsEmpty(Window(Home).Property(telon_hero_resume)) + [[$EXP[TabHome]] | [$EXP[TabSeries]]]</visible>
 				</control>
 				<control type="button">
 					<width>auto</width><height>52</height><font>font12_b</font><textoffsetx>26</textoffsetx>

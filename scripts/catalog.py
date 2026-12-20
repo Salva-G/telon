@@ -1,5 +1,6 @@
-# Catálogo completo al estilo Netflix: se abre todo de la A a la Z y se filtra con los botones.
-#   catalog.py open,movies|tvshows  -> abre todo, de la A a la Z, sin filtros (desde las pestañas)
+# Catálogo completo al estilo Netflix: se abre todo, lo último añadido primero, y se filtra con los botones.
+# Se ve en su propia ventana (xml/Custom_1150_Catalog.xml), que carga la ruta de la propiedad telon_cat_url.
+#   catalog.py open,movies|tvshows  -> abre todo, sin filtros (desde las pestañas)
 #   catalog.py genre                -> cambia el género de la cuadrícula abierta
 #   catalog.py sort                 -> cambia el campo de orden (se recuerda)
 #   catalog.py dir                  -> alterna ascendente / descendente (se recuerda)
@@ -156,7 +157,7 @@ def direction(s):
     return d if d in ('Ascending', 'Descending') else SORTS[s][2]
 
 
-def show(kind, genre, replace, surprise=False):
+def show(kind, genre, surprise=False):
     """Abre (o sustituye) la cuadrícula con los filtros y el orden actuales.
     surprise: un solo título al azar entre los que cumplen los filtros, y se abre su ficha."""
     s = setting('sort', len(SORTS))
@@ -173,11 +174,11 @@ def show(kind, genre, replace, surprise=False):
         q += '&MaxOfficialRating=%s&HasParentalRating=true' % AGES[a][0]
     if DECADES[dec] is not None:
         q += '&Years=' + decade_years(dec)
-    if unwatched:
+    if unwatched or surprise:  # «Sorpréndeme» elige siempre entre lo no visto
         q += '&IsPlayed=false'
     if surprise:
         q += '&Limit=1'
-    url = 'plugin://plugin.video.jellycon/?url=%s&mode=GET_CONTENT&media_type=%s&sort=none&telon_cat=1' % (quote(q, safe=''), kind)
+    url = 'plugin://plugin.video.jellycon/?url=%s&mode=GET_CONTENT&media_type=%s&sort=none' % (quote(q, safe=''), kind)
     if surprise:
         url += '&n=%d' % int(time.time() * 1000)  # ruta distinta cada vez: Kodi no reutiliza la anterior
     prop('kind', kind)
@@ -190,15 +191,14 @@ def show(kind, genre, replace, surprise=False):
     prop('sort', L(SORTS[s][0]))  # solo el campo: «Ordenar por: …» no cabía en la fila
     prop('age_label', age_label(a))
     prop('dir_label', L(584 if order == 'Ascending' else 585))
-    if replace:
-        xbmc.executebuiltin('Container.Update("%s",replace)' % url)
-    else:
-        xbmc.executebuiltin('ActivateWindow(Videos,"%s",return)' % url)
+    prop('url', url)
+    if not xbmc.getCondVisibility('Window.IsActive(1150)'):
+        xbmc.executebuiltin('ActivateWindow(1150)')
     if surprise:
-        # cuando llegue el título, foco en la cuadrícula y abrir su ficha
+        # cuando llegue el título (la lista pasa a tener uno solo), foco en la cuadrícula y abrir su ficha
         for _ in range(75):
             xbmc.sleep(200)
-            if '&n=' in xbmc.getInfoLabel('Container.FolderPath') and xbmc.getCondVisibility('Integer.IsGreater(Container.NumItems,0)'):
+            if xbmc.getCondVisibility('!Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,1)'):
                 # la cuadrícula tarda un instante en aceptar el foco: se reintenta hasta ver la ficha
                 for _ in range(15):
                     xbmc.executebuiltin('SetFocus(50,0)')
@@ -231,46 +231,46 @@ def back_to_grid(kind, genre):
             return
         if not busy():
             break
-    if '&n=' in xbmc.getInfoLabel('Container.FolderPath'):   # seguimos en la lista del azar
-        show(kind, genre, replace=True)
+    if '&n=' in prop('url'):   # seguimos en la lista del azar
+        show(kind, genre)
 
 
 args = (sys.argv[1] if len(sys.argv) > 1 else '').split(',') + sys.argv[2:]
 action = args[0]
 if action == 'open' and len(args) > 1 and args[1] in KINDS:
-    # Al entrar, todo el catálogo de la A a la Z; los filtros se eligen después con los botones
-    for name, value in (('sort', 0), ('dir', 'Ascending'), ('age', 0), ('decade', 0), ('unwatched', 0)):
+    # Al entrar, todo el catálogo, lo último añadido primero; los filtros se eligen después con los botones
+    for name, value in (('sort', 1), ('dir', 'Descending'), ('age', 0), ('decade', 0), ('unwatched', 0)):
         save(name, value)
-    show(args[1], (L(593), ''), replace=False)
+    show(args[1], (L(593), ''))
 elif action == 'genre' and prop('kind') in KINDS:
     g = pick_genre(prop('kind'))
     if g:
-        show(prop('kind'), g, replace=True)
+        show(prop('kind'), g)
 elif action == 'sort' and prop('kind') in KINDS:
     i = xbmcgui.Dialog().select(L(550).replace('{0:s}', '').strip(' :'), [L(s[0]) for s in SORTS],
                                 preselect=setting('sort', len(SORTS)))
     if i >= 0:
         save('sort', i)
         save('dir', 'auto')  # al cambiar de campo, su orden natural (A-Z, lo más nuevo primero…)
-        show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+        show(prop('kind'), (prop('genre'), prop('genre_id')))
 elif action == 'dir' and prop('kind') in KINDS:
     current = direction(setting('sort', len(SORTS)))
     save('dir', 'Descending' if current == 'Ascending' else 'Ascending')
-    show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+    show(prop('kind'), (prop('genre'), prop('genre_id')))
 elif action == 'decade' and prop('kind') in KINDS:
     i = xbmcgui.Dialog().select(L(31034), [decade_label(n) for n in range(len(DECADES))],
                                 preselect=setting('decade', len(DECADES)))
     if i >= 0:
         save('decade', i)
-        show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+        show(prop('kind'), (prop('genre'), prop('genre_id')))
 elif action == 'unwatched' and prop('kind') in KINDS:
     save('unwatched', 0 if setting('unwatched', 2) else 1)
-    show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+    show(prop('kind'), (prop('genre'), prop('genre_id')))
 elif action == 'surprise' and prop('kind') in KINDS:
-    show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True, surprise=True)
+    show(prop('kind'), (prop('genre'), prop('genre_id')), surprise=True)
 elif action == 'age' and prop('kind') in KINDS:
     i = xbmcgui.Dialog().select(L(31030), [age_label(n) for n in range(len(AGES))],
                                 preselect=setting('age', len(AGES)))
     if i >= 0:
         save('age', i)
-        show(prop('kind'), (prop('genre'), prop('genre_id')), replace=True)
+        show(prop('kind'), (prop('genre'), prop('genre_id')))
