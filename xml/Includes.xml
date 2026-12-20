@@ -155,6 +155,9 @@
 			</control>
 		</definition>
 	</include>
+	<variable name="InfoSeasonsPath">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.FolderPath]</value>
+	</variable>
 	<variable name="PlayLabel">
 		<value condition="Integer.IsGreater(ListItem.PercentPlayed,0)">$LOCALIZE[13404]</value>
 		<value>$LOCALIZE[208]</value>
@@ -293,6 +296,7 @@
 				<onfocus>SetProperty(row,$PARAM[index],home)</onfocus>
 				<onfocus condition="!Integer.IsGreaterOrEqual(Window(Home).Property(depth$PARAM[tab]),$PARAM[index])">SetProperty(depth$PARAM[tab],$PARAM[index],home)</onfocus>
 				<onback>SetFocus(9000)</onback>
+				<onclick condition="!String.IsEqual(ListItem.DBType,episode)">SetProperty(plugin.video.jellycon-jellycon_info_fallback,99999999999,home)</onclick><!-- ver DialogVideoInfo.xml -->
 				<onclick condition="!String.IsEqual(ListItem.DBType,episode)">Action(Info)</onclick>
 				<onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
 				<visible allowhiddenfocus="true">$PARAM[cond] + Integer.IsGreaterOrEqual(Window(Home).Property(depth$PARAM[tab]),$PARAM[need]) + !Integer.IsGreater(Window(Home).Property(row),$PARAM[index]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
@@ -431,6 +435,7 @@
 			<orientation>horizontal</orientation><focusposition>0</focusposition>
 			<scrolltime>0</scrolltime>
 			<onup>2012</onup><ondown>2012</ondown><onback>SetFocus(2012)</onback>
+			<onclick>SetProperty(plugin.video.jellycon-jellycon_info_fallback,99999999999,home)</onclick>
 			<onclick>Action(Info)</onclick>
 			<itemlayout width="20" height="20"></itemlayout>
 			<focusedlayout width="20" height="20"></focusedlayout>
@@ -442,6 +447,7 @@
 	<!-- Botón del destacado: la acción depende de la pestaña; «then» y «after» se ejecutan después -->
 	<include name="HeroButton">
 		<param name="visible">true</param>
+		<param name="pre">noop</param>
 		<param name="then">noop</param>
 		<param name="after">noop</param>
 		<definition>
@@ -455,6 +461,7 @@
 				<onclick condition="[$EXP[TabHome]]">$PARAM[home]</onclick>
 				<onclick condition="[$EXP[TabSeries]]">$PARAM[series]</onclick>
 				<onclick condition="[$EXP[TabMovies]]">$PARAM[movies]</onclick>
+				<onclick>$PARAM[pre]</onclick>
 				<onclick>$PARAM[then]</onclick>
 				<onclick>$PARAM[after]</onclick>
 				<onback>SetFocus(9000)</onback>

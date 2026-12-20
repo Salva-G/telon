@@ -234,6 +234,7 @@ def show(kind, genre, surprise=False):
                     xbmc.executebuiltin('SetFocus(%d,0)' % grid)
                     xbmc.sleep(150)
                     if xbmc.getCondVisibility('Control.HasFocus(%d)' % grid):
+                        HOME.setProperty('plugin.video.jellycon-jellycon_info_fallback', '99999999999')  # ver DialogVideoInfo.xml
                         xbmc.executebuiltin('Action(Info)')
                         xbmc.sleep(500)
                         if xbmc.getCondVisibility('Window.IsActive(movieinformation)'):

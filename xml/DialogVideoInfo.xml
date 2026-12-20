@@ -6,6 +6,10 @@
 -->
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
+	<!-- JellyCon 1.1 (info_monitor.py) cierra esta ficha y abre la suya para añadir el reparto, que aquí
+	     no se muestra: se veía un barrido. Deja la nativa si jellycon_info_fallback es un momento
+	     «reciente»; un valor en el futuro lo es siempre. JellyCon la borra cada vez -->
+	<onload>SetProperty(plugin.video.jellycon-jellycon_info_fallback,99999999999,home)</onload>
 	<include>FadeWindow</include>
 	<controls>
 		<control type="image">
@@ -117,6 +121,13 @@
 				<param name="onclick2" value="Dialog.Close(movieinformation)" />
 				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow)" />
 			</include>
+			<!-- Empezada: además de Reanudar, desde el principio (auto_resume=0 hace que JellyCon no pregunte ni salte) -->
+			<include content="PillButton">
+				<param name="id" value="103" /><param name="label" value="$LOCALIZE[12021]" />
+				<param name="onclick" value="RunPlugin($INFO[ListItem.FileNameAndPath]&amp;auto_resume=0)" />
+				<param name="onclick2" value="Dialog.Close(movieinformation)" />
+				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)" />
+			</include>
 			<include content="PillButton">
 				<param name="id" value="101" /><param name="label" value="$LOCALIZE[20410]" />
 				<param name="onclick" value="RunPlugin($INFO[ListItem.Trailer])" />
@@ -164,7 +175,9 @@
 					<visible>Control.HasFocus(5001)</visible>
 				</control>
 			</focusedlayout>
-			<content target="videos">$INFO[ListItem.FolderPath]</content>
+			<!-- Solo en series: Kodi pide el contenido aunque la lista esté oculta, y en una película
+			     la ruta es la de reproducir (JellyCon la lanzaba y la ficha se cerraba y volvía a abrir) -->
+			<content target="videos">$VAR[InfoSeasonsPath]</content>
 		</control>
 		<control type="fixedlist" id="5002">
 			<left>100</left><top>780</top><width>1820</width><height>300</height>

@@ -54,6 +54,7 @@
 			<orientation>vertical</orientation>
 			<scrolltime tween="cubic" easing="out">260</scrolltime>
 			<onup>1160</onup>
+			<onclick>SetProperty(plugin.video.jellycon-jellycon_info_fallback,99999999999,home)</onclick><!-- ver DialogVideoInfo.xml -->
 			<onclick>Action(Info)</onclick>
 			<include>CatalogBack</include>
 			<!-- Siempre «visible», para que Kodi la cargue; si no es el catálogo abierto, transparente y fuera

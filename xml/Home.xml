@@ -124,7 +124,7 @@
 				<param name="id" value="2012" /><param name="label" value="$LOCALIZE[31042]" />
 				<!-- la ficha es modal: la acción siguiente (devolver el foco) llega al cerrarla -->
 				<param name="home" value="SetFocus(2180)" /><param name="series" value="SetFocus(2280)" /><param name="movies" value="SetFocus(2380)" />
-				<param name="then" value="Action(Info)" /><param name="after" value="SetFocus(2012)" />
+				<param name="pre" value="SetProperty(plugin.video.jellycon-jellycon_info_fallback,99999999999,home)" /><param name="then" value="Action(Info)" /><param name="after" value="SetFocus(2012)" />
 			</include>
 		</control>
 		<!-- Pista: flechas ‹ › a los lados de los botones, solo con el foco en ellos. Fuera del grupo,
@@ -222,6 +222,7 @@
 			<orientation>vertical</orientation>
 			<onup>9000</onup><onback>SetFocus(9000)</onback>
 			<scrolltime tween="cubic" easing="out">260</scrolltime>
+			<onclick>SetProperty(plugin.video.jellycon-jellycon_info_fallback,99999999999,home)</onclick>
 			<onclick>Action(Info)</onclick>
 			<visible>[$EXP[TabMyList]]</visible>
 			<itemlayout width="440" height="254"><include>Card</include></itemlayout>
