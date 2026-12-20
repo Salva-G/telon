@@ -183,3 +183,11 @@ msgstr ""
 msgctxt "#31044"
 msgid "Continue watching"
 msgstr ""
+
+msgctxt "#31045"
+msgid "Ends at"
+msgstr ""
+
+msgctxt "#31046"
+msgid "Loading video…"
+msgstr ""

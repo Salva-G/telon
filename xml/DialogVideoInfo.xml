@@ -10,6 +10,7 @@
 	     no se muestra: se veía un barrido. Deja la nativa si jellycon_info_fallback es un momento
 	     «reciente»; un valor en el futuro lo es siempre. JellyCon la borra cada vez -->
 	<onload>SetProperty(plugin.video.jellycon-jellycon_info_fallback,99999999999,home)</onload>
+	<onload>ClearProperty(telon_play_wait,home)</onload>
 	<include>FadeWindow</include>
 	<controls>
 		<control type="image">
@@ -118,14 +119,14 @@
 				<param name="id" value="100" /><param name="width" value="330" />
 				<param name="label" value="$VAR[PlayLabel]" />
 				<param name="onclick" value="RunPlugin($INFO[ListItem.FileNameAndPath])" />
-				<param name="onclick2" value="Dialog.Close(movieinformation)" />
+				<param name="onclick2" value="SetProperty(telon_play_wait,1,home)" />
 				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow)" />
 			</include>
 			<!-- Empezada: además de Reanudar, desde el principio (auto_resume=0 hace que JellyCon no pregunte ni salte) -->
 			<include content="PillButton">
 				<param name="id" value="103" /><param name="label" value="$LOCALIZE[12021]" />
 				<param name="onclick" value="RunPlugin($INFO[ListItem.FileNameAndPath]&amp;auto_resume=0)" />
-				<param name="onclick2" value="Dialog.Close(movieinformation)" />
+				<param name="onclick2" value="SetProperty(telon_play_wait,1,home)" />
 				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)" />
 			</include>
 			<include content="PillButton">
@@ -138,6 +139,24 @@
 				<param name="onclick" value="RunPlugin(plugin://plugin.video.jellycon/?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])" />
 				<param name="visible" value="!String.IsEmpty(ListItem.Property(id))" />
 			</include>
+		</control>
+
+		<!-- Tras pulsar Reproducir: JellyCon tarda unos segundos en arrancar el vídeo. La ficha se queda
+		     con un indicador y hero.py la cierra cuando empieza (antes se cerraba y se veía Inicio) -->
+		<control type="group">
+			<right>100</right><top>630</top><width>400</width><height>76</height>
+			<visible>!String.IsEmpty(Window(Home).Property(telon_play_wait))</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="image">
+				<right>0</right><top>8</top><width>60</width><height>60</height>
+				<texture colordiffuse="accent">spinner.png</texture>
+				<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+			</control>
+			<control type="label">
+				<right>80</right><width>320</width><height>76</height>
+				<align>right</align><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+				<label>$LOCALIZE[31046]</label>
+			</control>
 		</control>
 
 		<!-- Series: temporadas + episodios -->
@@ -186,7 +205,7 @@
 			<onup>5001</onup>
 			<scrolltime tween="cubic" easing="out">240</scrolltime>
 			<onclick>RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
-			<onclick>Dialog.Close(movieinformation)</onclick>
+			<onclick>SetProperty(telon_play_wait,1,home)</onclick>
 			<visible>String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Container(5001).ListItem.DBType,season)</visible>
 			<itemlayout width="400" height="256"><include>EpisodeCard</include></itemlayout>
 			<focusedlayout width="400" height="256">

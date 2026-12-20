@@ -257,9 +257,24 @@
 		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
 		<value>$INFO[VideoPlayer.Title]</value>
 	</variable>
-	<variable name="SeekRemaining">
-		<value condition="Player.Seeking | Player.HasPerformedSeek(3)">$INFO[Player.SeekTime]</value>
-		<value>$INFO[Player.TimeRemaining,-]</value>
+	<!-- Al saltar con izquierda/derecha (videoplayer.seeksteps): cuánto, en palabras. Adónde lo dice el tiempo de la izquierda.
+		 En las condiciones «+» es «y», así que no se puede comparar con «+00:30»: se mira el signo y el final.
+		 Con horas («+01:30:00») se deja tal cual -->
+	<variable name="SeekStep">
+		<value condition="String.Contains(Player.SeekStepSize,:00:) | String.Contains(Player.SeekStepSize,:30:)">$INFO[Player.SeekStepSize]</value>
+		<value condition="String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,00:10)">-10 s</value>
+		<value condition="String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,00:30)">-30 s</value>
+		<value condition="String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,01:00)">-1 min</value>
+		<value condition="String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,05:00)">-5 min</value>
+		<value condition="String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,10:00)">-10 min</value>
+		<value condition="String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,30:00)">-30 min</value>
+		<value condition="String.EndsWith(Player.SeekStepSize,00:10)">+10 s</value>
+		<value condition="String.EndsWith(Player.SeekStepSize,00:30)">+30 s</value>
+		<value condition="String.EndsWith(Player.SeekStepSize,01:00)">+1 min</value>
+		<value condition="String.EndsWith(Player.SeekStepSize,05:00)">+5 min</value>
+		<value condition="String.EndsWith(Player.SeekStepSize,10:00)">+10 min</value>
+		<value condition="String.EndsWith(Player.SeekStepSize,30:00)">+30 min</value>
+		<value>$INFO[Player.SeekStepSize]</value>
 	</variable>
 	<variable name="OSDHint">
 		<value condition="Control.HasFocus(607)">$LOCALIZE[12021]</value>

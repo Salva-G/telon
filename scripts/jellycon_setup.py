@@ -1,5 +1,5 @@
 # Ajusta Kodi y JellyCon una sola vez para que funcionen bien con Telon.
-# Lo lanza Home.xml mientras no exista la marca Skin.HasSetting(telon.jcsetup6).
+# Lo lanza Home.xml mientras no exista la marca Skin.HasSetting(telon.jcsetup7).
 import xbmc
 import xbmcaddon
 
@@ -17,6 +17,8 @@ kodi_setting('videoplayer.seekdelay', '1500')
 kodi_setting('lookandfeel.soundskin', '""')
 # Sin la casilla «..» al principio de los listados (en la TV se vuelve con Atrás)
 kodi_setting('filelists.showparentdiritems', 'false')
+# Hora en 24 h (la región España de Kodi la da en 12 h, con AM/PM): reloj y «Termina a las» del reproductor
+kodi_setting('locale.use24hourclock', '"24hours"')
 
 try:
     jc = xbmcaddon.Addon('plugin.video.jellycon')
@@ -24,7 +26,7 @@ try:
     jc.setSetting('flatten_single_season', 'false')   # la ficha necesita la lista de temporadas
     jc.setSetting('episode_name_format', '{ItemName}')  # la tarjeta ya muestra la serie; sin repetirla
     jc.setSetting('simple_new_content_check', 'false')  # recargar filas solo si hay contenido nuevo de verdad
-    xbmc.executebuiltin('Skin.SetBool(telon.jcsetup6)')
+    xbmc.executebuiltin('Skin.SetBool(telon.jcsetup7)')
     xbmc.log('Telon: JellyCon configurado', xbmc.LOGINFO)
 except Exception as e:  # JellyCon no instalado o API distinta: se reintenta en el próximo inicio
     xbmc.log('Telon: no se pudo configurar JellyCon: %s' % e, xbmc.LOGWARNING)

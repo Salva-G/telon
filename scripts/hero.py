@@ -41,6 +41,24 @@ cache = {}
 resume_cache = {}
 loading = {}  # listas pedidas que aún cargan: id -> cuándo se pidieron
 current_tab = ['home', -1.0]  # pestaña mirada y desde cuándo (Inicio, ya al arrancar)
+play_wait = [None]  # cuándo se pulsó Reproducir en la ficha (DialogVideoInfo.xml)
+
+
+def close_info_on_play(elapsed):
+    """La ficha se queda abierta, con un indicador, hasta que arranca el vídeo; entonces se cierra.
+    Si se cierra a mano o el vídeo no llega en 45 s, se quita el indicador."""
+    if not home.getProperty('telon_play_wait'):
+        play_wait[0] = None
+        return
+    if play_wait[0] is None:
+        play_wait[0] = elapsed
+    if xbmc.getCondVisibility('Player.HasVideo'):
+        if xbmc.getCondVisibility('Window.IsActive(movieinformation)'):
+            xbmc.executebuiltin('Dialog.Close(movieinformation)')
+        home.clearProperty('telon_play_wait')
+    elif (elapsed - play_wait[0] > 45
+          or not xbmc.getCondVisibility('Window.IsActive(movieinformation)')):
+        home.clearProperty('telon_play_wait')
 home_titles = set()  # los que rotan en Inicio, para no repetirlos en Series y Películas
 
 
@@ -154,6 +172,7 @@ if not home.getProperty('telon_hero_running'):
     try:
         while not monitor.waitForAbort(TICK):
             elapsed += TICK
+            close_info_on_play(elapsed)
             load_next(elapsed)
             lid = LISTS.get(home.getProperty('tab'))
             if lid:
