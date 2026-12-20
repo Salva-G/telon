@@ -1,5 +1,6 @@
 # Catálogo completo al estilo Netflix: se abre todo, lo último añadido primero, y se filtra con los botones.
-# Se ve en su propia ventana (xml/Custom_1150_Catalog.xml), que carga la ruta de la propiedad telon_cat_url.
+# Es una capa de Inicio (xml/Includes_Catalog.xml): la cuadrícula de cada tipo (GRIDS) carga la ruta de
+# telon_cat_url_<tipo>, o si está vacía la precarga de hero.py (preview_url, los primeros títulos).
 #   catalog.py open,movies|tvshows  -> abre todo, sin filtros (desde las pestañas)
 #   catalog.py genre                -> cambia el género de la cuadrícula abierta
 #   catalog.py sort                 -> cambia el campo de orden (se recuerda)
@@ -157,6 +158,34 @@ def direction(s):
     return d if d in ('Ascending', 'Descending') else SORTS[s][2]
 
 
+# Orden al entrar en el catálogo: lo último añadido primero (índice en SORTS y sentido)
+DEFAULT_SORT = 1
+DEFAULT_DIR = 'Descending'
+
+
+def query(kind, by, order):
+    return ('/Users/{userid}/Items?Recursive=true&IsMissing=false&ImageTypeLimit=1&Fields={field_filters}'
+            '&IncludeItemTypes=%s&SortBy=%s&SortOrder=%s' % (KINDS[kind][0], by, order))
+
+
+def plugin_url(q, kind):
+    return 'plugin://plugin.video.jellycon/?url=%s&mode=GET_CONTENT&media_type=%s&sort=none' % (quote(q, safe=''), kind)
+
+
+GRIDS = {'movies': 1151, 'tvshows': 1152}
+PREVIEW = 60  # títulos que hero.py precarga desde Inicio; el resto se pide al entrar
+
+
+def default_url(kind):
+    """Lo que pide el catálogo al entrar: todo, lo último añadido primero."""
+    return plugin_url(query(kind, SORTS[DEFAULT_SORT][1], DEFAULT_DIR), kind)
+
+
+def preview_url(kind):
+    """Los primeros títulos de default_url, para que el catálogo salga al momento."""
+    return plugin_url(query(kind, SORTS[DEFAULT_SORT][1], DEFAULT_DIR) + '&Limit=%d' % PREVIEW, kind)
+
+
 def show(kind, genre, surprise=False):
     """Abre (o sustituye) la cuadrícula con los filtros y el orden actuales.
     surprise: un solo título al azar entre los que cumplen los filtros, y se abre su ficha."""
@@ -166,8 +195,7 @@ def show(kind, genre, surprise=False):
     unwatched = setting('unwatched', 2)
     order = direction(s)
     by = 'Random' if surprise else SORTS[s][1]
-    q = ('/Users/{userid}/Items?Recursive=true&IsMissing=false&ImageTypeLimit=1&Fields={field_filters}'
-         '&IncludeItemTypes=%s&SortBy=%s&SortOrder=%s' % (KINDS[kind][0], by, order))
+    q = query(kind, by, order)
     if genre[1]:
         q += '&GenreIds=' + genre[1]
     if AGES[a][0]:
@@ -178,10 +206,9 @@ def show(kind, genre, surprise=False):
         q += '&IsPlayed=false'
     if surprise:
         q += '&Limit=1'
-    url = 'plugin://plugin.video.jellycon/?url=%s&mode=GET_CONTENT&media_type=%s&sort=none' % (quote(q, safe=''), kind)
+    url = plugin_url(q, kind)
     if surprise:
         url += '&n=%d' % int(time.time() * 1000)  # ruta distinta cada vez: Kodi no reutiliza la anterior
-    prop('kind', kind)
     prop('genre_id', genre[1])
     title = L(KINDS[kind][2]) + ('  ·  ' + genre[0] if genre[1] else '')
     prop('title', title + ('  ·  ' + L(31039) if surprise else ''))
@@ -191,19 +218,22 @@ def show(kind, genre, surprise=False):
     prop('sort', L(SORTS[s][0]))  # solo el campo: «Ordenar por: …» no cabía en la fila
     prop('age_label', age_label(a))
     prop('dir_label', L(584 if order == 'Ascending' else 585))
-    prop('url', url)
-    if not xbmc.getCondVisibility('Window.IsActive(1150)'):
-        xbmc.executebuiltin('ActivateWindow(1150)')
+    grid = GRIDS[kind]
+    prop('url_' + kind, url)
+    # si queda filtrado, Atrás vuelve a pedir todo (Includes_Catalog.xml)
+    prop('full_' + kind, default_url(kind))
+    prop('filtered_' + kind, '' if url == default_url(kind) else '1')
+    prop('kind', kind)  # ya están los textos: se ven los filtros
     if surprise:
         # cuando llegue el título (la lista pasa a tener uno solo), foco en la cuadrícula y abrir su ficha
         for _ in range(75):
             xbmc.sleep(200)
-            if xbmc.getCondVisibility('!Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,1)'):
+            if xbmc.getCondVisibility('!Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,1)' % (grid, grid)):
                 # la cuadrícula tarda un instante en aceptar el foco: se reintenta hasta ver la ficha
                 for _ in range(15):
-                    xbmc.executebuiltin('SetFocus(50,0)')
+                    xbmc.executebuiltin('SetFocus(%d,0)' % grid)
                     xbmc.sleep(150)
-                    if xbmc.getCondVisibility('Control.HasFocus(50)'):
+                    if xbmc.getCondVisibility('Control.HasFocus(%d)' % grid):
                         xbmc.executebuiltin('Action(Info)')
                         xbmc.sleep(500)
                         if xbmc.getCondVisibility('Window.IsActive(movieinformation)'):
@@ -212,6 +242,21 @@ def show(kind, genre, surprise=False):
                 break
         else:
             xbmcgui.Dialog().notification(L(31039), L(31041), xbmcgui.NOTIFICATION_INFO, 3000)
+    else:
+        focus_grid(kind)
+
+
+def focus_grid(kind):
+    """Si la cuadrícula estaba vacía al abrir (la precarga aún no había llegado), Kodi no le dio el foco:
+    se le da en cuanto tenga algo, si el catálogo sigue abierto y el foco no está ya en sus botones."""
+    grid = GRIDS[kind]
+    for _ in range(100):
+        if (HOME.getProperty('telon_catalog') != kind
+                or xbmc.getCondVisibility('Control.HasFocus(%d) | ControlGroup(1160).HasFocus() | Control.HasFocus(1167)' % grid)):
+            return
+        if xbmc.getCondVisibility('Integer.IsGreater(Container(%d).NumItems,0)' % grid):
+            xbmc.executebuiltin('SetFocus(%d,0)' % grid)
+        xbmc.sleep(200)
 
 
 def back_to_grid(kind, genre):
@@ -231,15 +276,16 @@ def back_to_grid(kind, genre):
             return
         if not busy():
             break
-    if '&n=' in prop('url'):   # seguimos en la lista del azar
+    if '&n=' in prop('url_' + kind):   # seguimos en la lista del azar
         show(kind, genre)
 
 
+# hero.py importa este módulo (default_url): sin argumentos no hace nada
 args = (sys.argv[1] if len(sys.argv) > 1 else '').split(',') + sys.argv[2:]
-action = args[0]
+action = args[0] if __name__ == '__main__' else ''
 if action == 'open' and len(args) > 1 and args[1] in KINDS:
     # Al entrar, todo el catálogo, lo último añadido primero; los filtros se eligen después con los botones
-    for name, value in (('sort', 1), ('dir', 'Descending'), ('age', 0), ('decade', 0), ('unwatched', 0)):
+    for name, value in (('sort', DEFAULT_SORT), ('dir', DEFAULT_DIR), ('age', 0), ('decade', 0), ('unwatched', 0)):
         save(name, value)
     show(args[1], (L(593), ''))
 elif action == 'genre' and prop('kind') in KINDS:

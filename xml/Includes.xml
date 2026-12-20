@@ -2,6 +2,7 @@
 <includes>
 	<include file="Includes_Dialogs.xml" />
 	<include file="Includes_Rows.xml" />
+	<include file="Includes_Catalog.xml" />
 
 	<!-- ===== Pestañas del inicio ===== -->
 	<expression name="HeroFocused">!String.IsEmpty(ListItem.Label) + !ControlGroup(9000).HasFocus() + !ControlGroup(9100).HasFocus() + !ControlGroup(2010).HasFocus()</expression>
@@ -315,6 +316,10 @@
 			<label>$PARAM[label]</label>
 			<onfocus>SetProperty(row,99,home)</onfocus>
 			<onback>SetFocus(9000)</onback>
+			<!-- igual que OK en la pestaña (NavButton en Home.xml): la capa sale al momento con lo precargado -->
+			<onclick>ClearProperty(telon_cat_kind,home)</onclick>
+			<onclick>SetProperty(telon_catalog,$PARAM[kind],home)</onclick>
+			<onclick>SetFocus($PARAM[grid],0)</onclick>
 			<onclick>RunScript(special://skin/scripts/catalog.py,open,$PARAM[kind])</onclick>
 		</control>
 	</include>
@@ -329,7 +334,7 @@
 			<texturenofocus border="31" colordiffuse="33FFFFFF">pill.png</texturenofocus>
 			<label>$PARAM[label]</label>
 			<onclick>RunScript(special://skin/scripts/catalog.py,$PARAM[action])</onclick>
-			<onback>ActivateWindow(Home)</onback>
+			<include>CatalogBack</include>
 		</control>
 	</include>
 
@@ -461,6 +466,10 @@
 
 	<!-- ===== Menú superior: la pestaña cambia al recibir el foco ===== -->
 	<include name="NavButton">
+		<param name="click2">noop</param>
+		<param name="click3">noop</param>
+		<param name="click4">noop</param>
+		<definition>
 		<control type="togglebutton" id="$PARAM[id]">
 			<width>auto</width><height>64</height>
 			<font>font13_b</font><textcolor>grey</textcolor><focusedcolor>FF000000</focusedcolor>
@@ -478,7 +487,11 @@
 			<ondown>$PARAM[down]</ondown>
 			<!-- OK: Series y Películas abren su catálogo completo; el resto baja a sus filas -->
 			<onclick>$PARAM[click]</onclick>
+			<onclick>$PARAM[click2]</onclick>
+			<onclick>$PARAM[click3]</onclick>
+			<onclick>$PARAM[click4]</onclick>
 		</control>
+		</definition>
 	</include>
 	<!-- «Reproducir» del destacado: «Continuar viendo» si la película está empezada -->
 	<variable name="HeroPlayLabel">

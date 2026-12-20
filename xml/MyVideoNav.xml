@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Cualquier listado de JellyCon (temporadas, episodios, menús): cuadrícula de carátulas o lista.
-     El catálogo de Series y Películas va en su propia ventana (Custom_1150_Catalog.xml). -->
+     El catálogo de Series y Películas es una capa de Inicio (Includes_Catalog.xml). -->
 <window>
 	<defaultcontrol always="true">50</defaultcontrol>
 	<views>50,51</views>

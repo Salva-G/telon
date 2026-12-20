@@ -8,16 +8,23 @@
 import xbmc
 import xbmcgui
 
+import catalog
+
 LISTS = {'home': 2180, '': 2180, 'series': 2280, 'movies': 2380}
 ALTERNATE = 2180
 SECONDS = 10
 SHOWN = 7  # títulos que rotan en el destacado
 TICK = 0.2
 
-# Precarga de Series y Películas: cada una espera a que acabe de cargar la anterior (Inicio,
-# luego Series). Así las llamadas a JellyCon no compiten con las filas que se están viendo,
-# que en una tele lenta tardaban mucho más. Si algo no carga, se precarga igual al minuto.
-PRELOAD = (('seen_series', (2180, 2101, 2102, 2103)), ('seen_movies', (2280, 2201, 2202, 2203)))
+# Precarga, por turnos: cada paso espera a que acabe de cargar el anterior (Inicio, Series, Películas,
+# catálogo de Películas). Así las llamadas a JellyCon no compiten con las filas que se están viendo,
+# que en una tele lenta tardaban mucho más. Si algo no carga, se pasa al siguiente al minuto.
+# Los dos últimos pasos cargan los primeros títulos del catálogo (catalog.preview_url) en sus cuadrículas
+# de Home.xml (1151 y 1152): al entrar ya se ven, y catalog.py pide el resto.
+PRELOAD = (('seen_series', (2180, 2101, 2102, 2103)),
+           ('seen_movies', (2280, 2201, 2202, 2203)),
+           ('telon_cat_pre_movies', (2380, 2301, 2302)),
+           ('telon_cat_pre_tvshows', (1151,)))
 PRELOAD_MAX = 60
 
 # Serie empezada en el destacado: su próximo episodio sale en la fila «Siguiente» de la pestaña
@@ -28,6 +35,7 @@ NEXTUP = {2180: 2101, 2280: 2201}
 home = xbmcgui.Window(10000)
 cache = {}
 resume_cache = {}
+started = [0.0]  # cuándo empezó el paso de precarga en curso
 home_titles = set()  # los que rotan en Inicio, para no repetirlos en Series y Películas
 
 
@@ -100,8 +108,9 @@ def preload(elapsed):
             continue
         ready = int(label(rows[0], 'NumItems') or 0) and not any(
             xbmc.getCondVisibility('Container(%d).IsUpdating' % r) for r in rows)
-        if ready or elapsed > PRELOAD_MAX:
-            home.setProperty(prop, '1')
+        if ready or elapsed - started[0] > PRELOAD_MAX:
+            started[0] = elapsed
+            home.setProperty(prop, catalog.preview_url(prop[14:]) if prop.startswith('telon_cat_pre_') else '1')
         return
 
 
