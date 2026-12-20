@@ -61,6 +61,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.28**: Reproducir arranca unos 3 s antes. El skin ya no lanza JellyCon desde cero para cada vídeo (RunPlugin): scripts/hero.py le pasa la orden a su servicio, que ya está en marcha.
 - **0.1.27**: al pulsar Reproducir en la ficha ya no se vuelve a Inicio mientras JellyCon prepara el vídeo: la ficha muestra «Cargando el vídeo…» y se cierra al arrancar. Al saltar con izquierda/derecha se ve cuánto («+30 s», «-1 min»…) y el punto rojo va adonde se llegará. La barra es más corta, con el tiempo que lleva a la izquierda y lo que falta a la derecha (también al saltar). Arriba, junto a la hora, «Termina a las…», y las dos en 24 h.
 - **0.1.26**: la ficha ya no se cierra y vuelve a abrirse al poco de entrar (era JellyCon cambiándola por la suya), y en las películas ya no pide a JellyCon la ruta de reproducir como si fuera la lista de temporadas. Botón «Reproducir desde el inicio» en lo que está a medias.
 - **0.1.25**: Buscar sin el título grande: la barra va arriba, bajo el menú, y los resultados ocupan la pantalla (sin la ficha del título elegido encima).

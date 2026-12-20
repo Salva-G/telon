@@ -5,6 +5,9 @@
 # Solo rotan títulos con imagen de fondo, y como mucho SHOWN.
 # Se lanza una sola vez desde Home.xml y acaba con Kodi. No avanza solo si se está mirando:
 # foco en sus botones, una ventana encima o fuera de Inicio.
+import json
+from urllib.parse import parse_qs, urlparse
+
 import xbmc
 import xbmcgui
 
@@ -123,6 +126,28 @@ def resume_path(lid):
     return resume_cache[lid][1]
 
 
+def play_requested():
+    """Reproducir sin RunPlugin: el skin deja en telon_play la ruta de JellyCon (…?item_id=…&mode=PLAY) y
+    aquí se manda la misma orden que manda JellyCon (jellycon_play_action) a su servicio, que ya está en
+    marcha. RunPlugin arranca un Python nuevo y carga JellyCon entero solo para mandarla: segundos en la tele."""
+    url = home.getProperty('telon_play')
+    if not url:
+        return
+    home.clearProperty('telon_play')
+    query = parse_qs(urlparse(url).query)
+    item_id = query.get('item_id', [''])[0]
+    if query.get('mode', [''])[0] != 'PLAY' or not item_id:
+        xbmc.executebuiltin('RunPlugin(%s)' % url)  # otra cosa: como antes
+        return
+    if xbmc.Player().isPlaying():
+        xbmc.Player().stop()  # lo mismo que hace JellyCon antes de reproducir
+    info = {'action': 'play', 'item_id': item_id, 'auto_resume': query.get('auto_resume', ['-1'])[0],
+            'force_transcode': False, 'media_source_id': '', 'subtitle_stream_index': None,
+            'audio_stream_index': None}
+    data = json.dumps(info).replace('"', '\\"')
+    xbmc.executebuiltin('NotifyAll(plugin.video.jellycon, jellycon_play_action, "[%s]")' % data)
+
+
 def queue_prop(lid):
     return 'telon_cat_pre_' + CATALOG[lid] if lid in CATALOG else 'q%d' % lid
 
@@ -172,6 +197,7 @@ if not home.getProperty('telon_hero_running'):
     try:
         while not monitor.waitForAbort(TICK):
             elapsed += TICK
+            play_requested()
             close_info_on_play(elapsed)
             load_next(elapsed)
             lid = LISTS.get(home.getProperty('tab'))

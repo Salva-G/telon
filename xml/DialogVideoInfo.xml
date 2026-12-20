@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	Ficha de detalle. Reproducir lanza el elemento con RunPlugin: JellyCon gestiona
+	Ficha de detalle. Reproducir deja la ruta en telon_play y scripts/hero.py se la pasa al servicio de JellyCon, que gestiona
 	la reanudación con su propio diálogo. En series muestra temporadas y episodios
 	leyendo la ruta de carpeta que entrega JellyCon (/Shows/<id>/Seasons).
 -->
@@ -118,14 +118,14 @@
 			<include content="PillButton">
 				<param name="id" value="100" /><param name="width" value="330" />
 				<param name="label" value="$VAR[PlayLabel]" />
-				<param name="onclick" value="RunPlugin($INFO[ListItem.FileNameAndPath])" />
+				<param name="onclick" value="SetProperty(telon_play,$INFO[ListItem.FileNameAndPath],home)" />
 				<param name="onclick2" value="SetProperty(telon_play_wait,1,home)" />
 				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow)" />
 			</include>
 			<!-- Empezada: además de Reanudar, desde el principio (auto_resume=0 hace que JellyCon no pregunte ni salte) -->
 			<include content="PillButton">
 				<param name="id" value="103" /><param name="label" value="$LOCALIZE[12021]" />
-				<param name="onclick" value="RunPlugin($INFO[ListItem.FileNameAndPath]&amp;auto_resume=0)" />
+				<param name="onclick" value="SetProperty(telon_play,$INFO[ListItem.FileNameAndPath]&amp;auto_resume=0,home)" />
 				<param name="onclick2" value="SetProperty(telon_play_wait,1,home)" />
 				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)" />
 			</include>
@@ -204,7 +204,7 @@
 			<focusposition>0</focusposition><movement>0</movement>
 			<onup>5001</onup>
 			<scrolltime tween="cubic" easing="out">240</scrolltime>
-			<onclick>RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
+			<onclick>SetProperty(telon_play,$INFO[ListItem.FileNameAndPath],home)</onclick>
 			<onclick>SetProperty(telon_play_wait,1,home)</onclick>
 			<visible>String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Container(5001).ListItem.DBType,season)</visible>
 			<itemlayout width="400" height="256"><include>EpisodeCard</include></itemlayout>

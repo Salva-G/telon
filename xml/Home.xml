@@ -108,16 +108,16 @@
 			<include content="HeroButton">
 				<param name="id" value="2011" /><param name="label" value="$VAR[HeroPlayLabel]" />
 				<param name="visible" value="[[$EXP[TabHome]] + !String.IsEmpty(Container(2180).ListItem.Label) + !String.IsEqual(Container(2180).ListItem.DBType,tvshow)] | [[$EXP[TabMovies]] + !String.IsEmpty(Container(2380).ListItem.Label) + !String.IsEqual(Container(2380).ListItem.DBType,tvshow)]" />
-				<param name="home" value="RunPlugin($INFO[Container(2180).ListItem.FileNameAndPath])" />
-				<param name="series" value="RunPlugin($INFO[Container(2280).ListItem.FileNameAndPath])" />
-				<param name="movies" value="RunPlugin($INFO[Container(2380).ListItem.FileNameAndPath])" />
+				<param name="home" value="SetProperty(telon_play,$INFO[Container(2180).ListItem.FileNameAndPath],home)" />
+				<param name="series" value="SetProperty(telon_play,$INFO[Container(2280).ListItem.FileNameAndPath],home)" />
+				<param name="movies" value="SetProperty(telon_play,$INFO[Container(2380).ListItem.FileNameAndPath],home)" />
 			</include>
 			<!-- Serie empezada: «Continuar viendo» reproduce su próximo episodio (lo busca scripts/hero.py) -->
 			<include content="HeroButton">
 				<param name="id" value="2013" /><param name="label" value="$LOCALIZE[31044]" />
 				<param name="visible" value="!String.IsEmpty(Window(Home).Property(telon_hero_resume)) + [[$EXP[TabHome]] | [$EXP[TabSeries]]]" />
-				<param name="home" value="RunPlugin($INFO[Window(Home).Property(telon_hero_resume)])" />
-				<param name="series" value="RunPlugin($INFO[Window(Home).Property(telon_hero_resume)])" />
+				<param name="home" value="SetProperty(telon_play,$INFO[Window(Home).Property(telon_hero_resume)],home)" />
+				<param name="series" value="SetProperty(telon_play,$INFO[Window(Home).Property(telon_hero_resume)],home)" />
 				<param name="movies" value="noop" />
 			</include>
 			<include content="HeroButton">

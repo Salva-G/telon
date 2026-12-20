@@ -313,7 +313,7 @@
 				<onback>SetFocus(9000)</onback>
 				<onclick condition="!String.IsEqual(ListItem.DBType,episode)">SetProperty(plugin.video.jellycon-jellycon_info_fallback,99999999999,home)</onclick><!-- ver DialogVideoInfo.xml -->
 				<onclick condition="!String.IsEqual(ListItem.DBType,episode)">Action(Info)</onclick>
-				<onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
+				<onclick condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(telon_play,$INFO[ListItem.FileNameAndPath],home)</onclick>
 				<visible allowhiddenfocus="true">$PARAM[cond] + Integer.IsGreaterOrEqual(Window(Home).Property(depth$PARAM[tab]),$PARAM[need]) + !Integer.IsGreater(Window(Home).Property(row),$PARAM[index]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
 				<itemlayout width="400" height="254"><include>Card</include></itemlayout>
 				<focusedlayout width="400" height="254">
