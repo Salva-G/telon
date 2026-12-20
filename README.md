@@ -61,6 +61,7 @@ Las filas por género (Acción, Comedia, Ciencia ficción y Animación) usan los
 
 ## Cambios
 
+- **0.1.25**: Buscar sin el título grande: la barra va arriba, bajo el menú, y los resultados ocupan la pantalla (sin la ficha del título elegido encima).
 - **0.1.24**: Inicio, Series y Películas cargan primero lo que se ve (el destacado, solo, y luego las filas de arriba de dos en dos) y el resto en cola, con prioridad para la pestaña en la que estás. Búsqueda arreglada: lo escrito no se veía (la barra no tenía color de texto), el teclado empezaba en «Aceptar» (un OK sin querer lo cerraba vacío) y lo tecleado se añadía a la búsqueda anterior; ahora empieza vacío, en las letras y con el título «Buscar».
 - **0.1.23**: el catálogo de Películas y Series se abre al momento: es una capa de Inicio que precarga en segundo plano los 60 primeros títulos y pide el resto al entrar (antes, ventana aparte y 3-4 s de espera). Ya no asoma un instante la lista del otro catálogo al entrar.
 - **0.1.22**: saltos como en el skin de Kodi (10 s, 30 s, 1 min, 5 min… con 1,5 s entre pulsaciones); punto rojo en la barra de progreso; los destacados no muestran lo visto entero y lo empezado sale con «Continuar viendo» (en las series, su próximo episodio); Series y Películas se abren con lo último añadido primero; «Sorpréndeme» solo elige títulos no vistos; botón «Empezar desde el principio» en el reproductor; OK sobre una película o serie del catálogo abre su ficha (antes la reproducía), con el catálogo en una ventana propia.

@@ -29,7 +29,7 @@
 		<!-- ===== Bloque principal ===== -->
 		<include content="HeroBlock">
 			<param name="c" value="" /><param name="plot" value="126" /><param name="top" value="150" />
-			<param name="visible" value="[$EXP[HeroFocused]]" />
+			<param name="visible" value="[$EXP[HeroFocused]] + ![$EXP[TabSearch]]" /><!-- en Buscar las filas ocupan su sitio -->
 		</include>
 		<include content="HeroBlock">
 			<param name="c" value="Container(2180)." /><param name="plot" value="84" /><param name="top" value="120" />
@@ -47,18 +47,6 @@
 			<param name="c" value="Container(2401)." /><param name="plot" value="126" /><param name="top" value="150" />
 			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabMyList]]" />
 		</include>
-		<control type="group">
-			<left>80</left><top>260</top>
-			<visible>![$EXP[HeroFocused]] + [$EXP[TabSearch]]</visible>
-			<control type="label">
-				<width>1400</width><height>110</height><font>font_hero</font>
-				<label>$LOCALIZE[137]</label>
-			<textcolor>white</textcolor></control>
-			<control type="label">
-				<top>120</top><width>1400</width><height>50</height><font>font13</font><textcolor>grey</textcolor>
-				<label>$LOCALIZE[31018]</label>
-			</control>
-		</control>
 
 		<!-- ===== Barra superior ===== -->
 		<control type="image">
@@ -249,9 +237,10 @@
 		</control>
 
 		<!-- ===== Buscar ===== -->
+		<!-- sin cabecera: la barra va arriba, bajo el menú, y lo que manda son los resultados -->
 		<control type="grouplist" id="2500">
 			<usecontrolcoords>true</usecontrolcoords>
-			<top>596</top><width>1920</width><height>3000</height>
+			<top>150</top><width>1920</width><height>3000</height>
 			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
 			<visible>[$EXP[TabSearch]]</visible>
 			<control type="button" id="2550">
