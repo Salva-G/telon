@@ -113,7 +113,7 @@
 		<control type="grouplist" id="9000">
 			<left>100</left><top>630</top><width>1700</width><height>80</height>
 			<orientation>horizontal</orientation><itemgap>20</itemgap>
-			<ondown>5001</ondown>
+			<ondown condition="$EXP[SeasonsReady]">5001</ondown>
 			<visible allowhiddenfocus="true">!Control.HasFocus(5002)</visible>
 			<include content="PillButton">
 				<param name="id" value="100" /><param name="width" value="330" />
@@ -163,9 +163,11 @@
 		<control type="list" id="5001">
 			<left>100</left><top>720</top><width>1720</width><height>60</height>
 			<orientation>horizontal</orientation>
-			<onup>9000</onup><ondown>5002</ondown>
+			<onup>9000</onup><ondown condition="$EXP[EpisodesReady]">5002</ondown>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
 			<visible>String.IsEqual(ListItem.DBType,tvshow)</visible>
+			<!-- Transparente, no oculto: Kodi no recoge lo que llega a una lista oculta -->
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[SeasonsReady]]">Conditional</animation>
 			<itemlayout width="230" height="60">
 				<control type="label">
 					<width>210</width><height>56</height><align>center</align><aligny>center</aligny>
@@ -207,11 +209,18 @@
 			<onclick>SetProperty(telon_play,$INFO[ListItem.FileNameAndPath],home)</onclick>
 			<onclick>SetProperty(telon_play_wait,1,home)</onclick>
 			<visible>String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Container(5001).ListItem.DBType,season)</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[EpisodesReady]]">Conditional</animation>
 			<itemlayout width="400" height="256"><include>EpisodeCard</include></itemlayout>
 			<focusedlayout width="400" height="256">
 				<include content="EpisodeCard"><param name="focused">true</param><param name="list">5002</param></include>
 			</focusedlayout>
 			<content target="videos">$INFO[Container(5001).ListItem.FolderPath]</content>
+		</control>
+		<control type="image">
+			<left>100</left><top>850</top><width>60</width><height>60</height>
+			<texture colordiffuse="accent">spinner.png</texture>
+			<visible>String.IsEqual(ListItem.DBType,tvshow) + ![$EXP[EpisodesReady]] + [Container(5001).IsUpdating | Container(5002).IsUpdating]</visible>
+			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
 		</control>
 	</controls>
 </window>

@@ -45,6 +45,8 @@ resume_cache = {}
 loading = {}  # listas pedidas que aún cargan: id -> cuándo se pidieron
 current_tab = ['home', -1.0]  # pestaña mirada y desde cuándo (Inicio, ya al arrancar)
 play_wait = [None]  # cuándo se pulsó Reproducir en la ficha (DialogVideoInfo.xml)
+videos = [0, 0, '']  # vídeos ya recargados, vídeos vistos y último aviso de JellyCon (reload_rows)
+back = {}  # ficha de serie a la que volver al acabar el vídeo
 
 
 def close_info_on_play(elapsed):
@@ -55,13 +57,68 @@ def close_info_on_play(elapsed):
         return
     if play_wait[0] is None:
         play_wait[0] = elapsed
+        remember_show()  # ya, no al arrancar: Kodi puede cerrar la ficha antes
     if xbmc.getCondVisibility('Player.HasVideo'):
         if xbmc.getCondVisibility('Window.IsActive(movieinformation)'):
             xbmc.executebuiltin('Dialog.Close(movieinformation)')
+        if back:
+            back['played'] = True
         home.clearProperty('telon_play_wait')
     elif (elapsed - play_wait[0] > 45
           or not xbmc.getCondVisibility('Window.IsActive(movieinformation)')):
+        back.clear()  # no ha llegado a verse nada
         home.clearProperty('telon_play_wait')
+
+
+def remember_show():
+    """Kodi no deja la ficha abierta bajo el vídeo: se apunta de qué serie era para volver a abrirla."""
+    back.clear()
+    if xbmc.getCondVisibility('String.IsEqual(ListItem.DBType,tvshow)'):
+        back.update(id=xbmc.getInfoLabel('ListItem.Property(id)'), stopped=0.0)
+
+
+def return_to_show():
+    """Al acabar el vídeo (1 s parado, por si JellyCon enlaza con el siguiente) reabre la ficha de la serie, que
+    en Inicio sigue con el foco. Kodi conserva sus listas en la temporada y el episodio que se veían."""
+    if 'played' not in back:
+        return
+    if back.get('opened'):  # abierta: el foco, al episodio
+        back['opened'] -= 1
+        if xbmc.getCondVisibility('Window.IsActive(movieinformation) + String.IsEqual('
+                                  'Container(5002).ListItemAbsolute(0).TVShowTitle,ListItem.Label)'):
+            xbmc.executebuiltin('SetFocus(5002)')
+            back.clear()
+        elif not back['opened']:
+            back.clear()
+        return
+    if xbmc.getCondVisibility('Player.HasVideo | System.HasActiveModalDialog | !Window.IsActive(home)'):
+        back['stopped'] = 0.0
+        return
+    back['stopped'] += TICK
+    if back['stopped'] < 1:
+        return
+    hero = LISTS.get(home.getProperty('tab')) if xbmc.getCondVisibility('Control.HasFocus(2012)') else None
+    if (label(hero, 'ListItem.Property(id)') if hero else xbmc.getInfoLabel('ListItem.Property(id)')) != back['id']:
+        back.clear()  # la fila ha cambiado y ya no está ahí
+        return
+    back['opened'] = 25
+    # como si se pulsara OK sobre la serie: vale igual para las filas, el catálogo y el destacado
+    xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"Input.Select"}')
+
+
+def reload_rows():
+    """Tras un vídeo, o si JellyCon avisa de un cambio, recarga las filas que dependen de lo visto (las que
+    llevan telon_reload en su ruta). Solo con Inicio a la vista: con la ficha abierta harían cola delante de
+    sus episodios."""
+    if xbmc.getCondVisibility('Player.HasVideo'):
+        videos[1] = videos[0] + 1
+        return
+    new = home.getProperty('plugin.video.jellycon-jellycon_widget_reload')
+    if ((new != videos[2] or videos[1] != videos[0]) and not back and xbmc.getCondVisibility(
+            'Window.IsActive(home) + !System.HasActiveModalDialog')):
+        videos[0], videos[2] = videos[1], new
+        home.setProperty('telon_reload', '%s-%d' % (new, videos[0]))
+
 home_titles = set()  # los que rotan en Inicio, para no repetirlos en Series y Películas
 
 
@@ -194,13 +251,23 @@ if not home.getProperty('telon_hero_running'):
     monitor = xbmc.Monitor()
     waited = 0.0
     elapsed = 0.0
+    was_hidden = False
     try:
         while not monitor.waitForAbort(TICK):
             elapsed += TICK
             play_requested()
             close_info_on_play(elapsed)
+            return_to_show()
+            reload_rows()
             load_next(elapsed)
             lid = LISTS.get(home.getProperty('tab'))
+            # tras un vídeo abierto desde el destacado, Kodi deja el foco en su lista oculta: al botón
+            # (dos pasos seguidos, para no estorbar a «Más información», que pasa por ella)
+            hidden = bool(lid) and xbmc.getCondVisibility(
+                'Window.IsActive(home) + !System.HasActiveModalDialog + Control.HasFocus(%d)' % lid)
+            if hidden and was_hidden:
+                xbmc.executebuiltin('SetFocus(2012)')
+            was_hidden = hidden
             if lid:
                 # que se vea desde el primer momento uno de los elegidos (y que Inicio
                 # apunte los suyos aunque aún no haya rotado)

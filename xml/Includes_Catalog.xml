@@ -67,7 +67,7 @@
 			<focusedlayout width="292" height="460">
 				<include content="PosterCard"><param name="focused">true</param><param name="list">$PARAM[id]</param></include>
 			</focusedlayout>
-			<content target="videos" limit="10000">$VAR[CatalogPath$PARAM[id]]</content>
+			<content target="videos" limit="10000" sortby="programcount" sortorder="ascending">$VAR[CatalogPath$PARAM[id]]</content><!-- sortby: ver Row en Includes.xml -->
 		</control>
 	</include>
 
@@ -121,7 +121,7 @@
 				<include content="CatalogPill"><param name="id" value="1163" /><param name="label" value="$LOCALIZE[31030]: $INFO[Window(Home).Property(telon_cat_age_label)]" /><param name="action" value="age" /></include>
 				<include content="CatalogPill"><param name="id" value="1165" /><param name="label" value="$LOCALIZE[31034]: $INFO[Window(Home).Property(telon_cat_decade_label)]" /><param name="action" value="decade" /></include>
 				<include content="CatalogPill"><param name="id" value="1166" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_unwatched_label)]" /><param name="action" value="unwatched" /></include>
-				<include content="CatalogPill"><param name="id" value="1162" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_sort)]" /><param name="action" value="sort" /></include>
+				<include content="CatalogPill"><param name="id" value="1162" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_sort_label)]" /><param name="action" value="sort" /></include>
 				<include content="CatalogPill"><param name="id" value="1164" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_dir_label)]" /><param name="action" value="dir" /></include>
 			</control>
 

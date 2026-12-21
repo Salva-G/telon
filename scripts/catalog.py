@@ -215,7 +215,7 @@ def show(kind, genre, surprise=False):
     prop('decade_label', decade_label(dec))
     prop('unwatched_label', L(31038 if unwatched else 31037))
     prop('genre', genre[0])
-    prop('sort', L(SORTS[s][0]))  # solo el campo: «Ordenar por: …» no cabía en la fila
+    prop('sort_label', L(SORTS[s][0]))  # «sort» es el índice (save). Solo el campo: «Ordenar por: …» no cabía en la fila
     prop('age_label', age_label(a))
     prop('dir_label', L(584 if order == 'Ascending' else 585))
     grid = GRIDS[kind]

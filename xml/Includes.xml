@@ -155,6 +155,9 @@
 			</control>
 		</definition>
 	</include>
+	<!-- Ficha de serie: Kodi conserva las temporadas y episodios de la serie anterior hasta que llega lo nuevo -->
+	<expression name="SeasonsReady">String.IsEqual(Container(5001).ListItemAbsolute(0).TVShowTitle,ListItem.Label)</expression>
+	<expression name="EpisodesReady">$EXP[SeasonsReady] + String.IsEqual(Container(5002).ListItemAbsolute(0).TVShowTitle,ListItem.Label) + [Control.HasFocus(5002) | !Container(5002).IsUpdating]</expression>
 	<variable name="InfoSeasonsPath">
 		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.FolderPath]</value>
 	</variable>
@@ -319,7 +322,9 @@
 				<focusedlayout width="400" height="254">
 					<include content="Card"><param name="focused">true</param><param name="list">$PARAM[id]</param></include>
 				</focusedlayout>
-				<content target="videos" limit="25">$VAR[RowPath$PARAM[id]]</content>
+				<!-- sortby: sin él, Kodi vuelve a pedir la lista cada vez que empieza o acaba un vídeo (17 listas, 20 s).
+				     Por programcount empatan todos los títulos, así que se queda el orden de Jellyfin -->
+				<content target="videos" limit="25" sortby="programcount" sortorder="ascending">$VAR[RowPath$PARAM[id]]</content>
 			</control>
 		</definition>
 	</include>
@@ -454,7 +459,7 @@
 			<onclick>Action(Info)</onclick>
 			<itemlayout width="20" height="20"></itemlayout>
 			<focusedlayout width="20" height="20"></focusedlayout>
-			<content target="videos">$VAR[RowPath$PARAM[row]]</content>
+			<content target="videos" sortby="programcount" sortorder="ascending">$VAR[RowPath$PARAM[row]]</content><!-- sortby: ver Row -->
 			<visible>$PARAM[visible]</visible>
 			<animation effect="fade" start="0" end="0" time="0" condition="true">Conditional</animation>
 		</control>

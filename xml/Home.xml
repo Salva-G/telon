@@ -10,7 +10,6 @@
 	<include>FadeWindow</include>
 	<onload condition="!Skin.HasSetting(telon.jcsetup7) + System.AddonIsEnabled(plugin.video.jellycon)">RunScript(special://skin/scripts/jellycon_setup.py)</onload>
 	<!-- Instantánea de las marcas de recarga de JellyCon (ver Includes_Rows.xml) -->
-	<onload>SetProperty(telon_reload,$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)],home)</onload>
 	<onload>SetProperty(telon_rnd_movies,$INFO[Window(Home).Property(plugin.video.jellycon-random-movies-changed)],home)</onload>
 	<onload>SetProperty(telon_rnd_tvshows,$INFO[Window(Home).Property(plugin.video.jellycon-random-tvshows-changed)],home)</onload>
 	<!-- El destacado avanza un título cada 10 s. hero.py también precarga Series y Películas en
@@ -229,7 +228,7 @@
 			<focusedlayout width="440" height="254">
 				<include content="Card"><param name="focused">true</param><param name="list">2401</param></include>
 			</focusedlayout>
-			<content target="videos">$VAR[RowPath2401]</content>
+			<content target="videos" sortby="programcount" sortorder="ascending">$VAR[RowPath2401]</content><!-- sortby: ver Row -->
 		</control>
 		<control type="label">
 			<left>80</left><top>640</top><width>1400</width><height>60</height><font>font13</font><textcolor>grey</textcolor>
