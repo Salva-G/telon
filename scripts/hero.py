@@ -246,9 +246,21 @@ def load_next(elapsed):
         request(pending[0][0], pending[0][1], elapsed)
 
 
+class Seeks(xbmc.Player):
+    """Cuánto ha saltado el vídeo, para la barra (SeekStep en Includes.xml). Player.SeekOffset, de Kodi,
+    sale vacío en el primer salto de cada vídeo."""
+    left = 0.0  # lo que le queda al texto (la barra se ve 3 s)
+
+    def onPlayBackSeek(self, time, offset):
+        s = int(round(abs(offset) / 1000.0))
+        text = '%d s' % s if s < 60 else '%d min' % (s // 60) if s % 60 == 0 else '%d:%02d' % divmod(s, 60)
+        home.setProperty('telon_seek', ('-' if offset < 0 else '+') + text)
+        self.left = 3.0
+
 if not home.getProperty('telon_hero_running'):
     home.setProperty('telon_hero_running', '1')
     monitor = xbmc.Monitor()
+    seeks = Seeks()  # hay que guardarlo para que Kodi le avise
     waited = 0.0
     elapsed = 0.0
     was_hidden = False
@@ -260,6 +272,11 @@ if not home.getProperty('telon_hero_running'):
             return_to_show()
             reload_rows()
             load_next(elapsed)
+            seeks.left -= TICK
+            if seeks.left < 0:
+                home.clearProperty('telon_seek')  # que el próximo salto no empiece con el texto de este
+            if xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
+                continue  # el destacado no se ve, y calcularlo retrasa el aviso de los saltos
             lid = LISTS.get(home.getProperty('tab'))
             # tras un vídeo abierto desde el destacado, Kodi deja el foco en su lista oculta: al botón
             # (dos pasos seguidos, para no estorbar a «Más información», que pasa por ella)
