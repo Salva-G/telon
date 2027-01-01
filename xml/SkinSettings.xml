@@ -89,43 +89,43 @@
 			<control type="radiobutton" id="724">
 				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
 				<label>$LOCALIZE[2]</label>
-				<selected>!Skin.HasSetting(telon.nomusic)</selected>
-				<onclick>Skin.ToggleSetting(telon.nomusic)</onclick>
+				<selected>Skin.HasSetting(telon.music)</selected>
+				<onclick>Skin.ToggleSetting(telon.music)</onclick>
 				<onclick>SetProperty(tab,home,home)</onclick>
 			</control>
 			<control type="radiobutton" id="725">
 				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
 				<label>$LOCALIZE[19020]</label>
-				<selected>!Skin.HasSetting(telon.notv)</selected>
-				<onclick>Skin.ToggleSetting(telon.notv)</onclick>
+				<selected>Skin.HasSetting(telon.tv)</selected>
+				<onclick>Skin.ToggleSetting(telon.tv)</onclick>
 				<onclick>SetProperty(tab,home,home)</onclick>
 			</control>
 			<control type="radiobutton" id="726">
 				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
 				<label>$LOCALIZE[19021]</label>
-				<selected>!Skin.HasSetting(telon.noradio)</selected>
-				<onclick>Skin.ToggleSetting(telon.noradio)</onclick>
+				<selected>Skin.HasSetting(telon.radio)</selected>
+				<onclick>Skin.ToggleSetting(telon.radio)</onclick>
 				<onclick>SetProperty(tab,home,home)</onclick>
 			</control>
 			<control type="radiobutton" id="727">
 				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
 				<label>$LOCALIZE[1]</label>
-				<selected>!Skin.HasSetting(telon.nopics)</selected>
-				<onclick>Skin.ToggleSetting(telon.nopics)</onclick>
+				<selected>Skin.HasSetting(telon.pics)</selected>
+				<onclick>Skin.ToggleSetting(telon.pics)</onclick>
 				<onclick>SetProperty(tab,home,home)</onclick>
 			</control>
 			<control type="radiobutton" id="728">
 				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
 				<label>$LOCALIZE[1036]</label>
-				<selected>!Skin.HasSetting(telon.nofavs)</selected>
-				<onclick>Skin.ToggleSetting(telon.nofavs)</onclick>
+				<selected>Skin.HasSetting(telon.favs)</selected>
+				<onclick>Skin.ToggleSetting(telon.favs)</onclick>
 				<onclick>SetProperty(tab,home,home)</onclick>
 			</control>
 			<control type="radiobutton" id="729">
 				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
 				<label>$LOCALIZE[8]</label>
-				<selected>!Skin.HasSetting(telon.noweather)</selected>
-				<onclick>Skin.ToggleSetting(telon.noweather)</onclick>
+				<selected>Skin.HasSetting(telon.weather)</selected>
+				<onclick>Skin.ToggleSetting(telon.weather)</onclick>
 				<onclick>SetProperty(tab,home,home)</onclick>
 			</control>
 		</control>

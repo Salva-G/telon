@@ -63,12 +63,12 @@
 			<include content="NavButton"><param name="id" value="9003" /><param name="label" value="$LOCALIZE[20342]" /><param name="tab" value="movies" /><param name="down" value="2010" /><param name="click" value="ClearProperty(telon_cat_kind,home)" /><param name="click2" value="SetProperty(telon_catalog,movies,home)" /><param name="click3" value="SetFocus(1151,0)" /><param name="click4" value="RunScript(script.telon,catalog,open,movies)" /><param name="visible" value="!Skin.HasSetting(telon.nomovies)" /><param name="sel" value="[$EXP[TabMovies]]" /></include>
 			<include content="NavButton"><param name="id" value="9004" /><param name="label" value="$LOCALIZE[31000]" /><param name="tab" value="mylist" /><param name="down" value="2401" /><param name="click" value="SetFocus(2401)" /><param name="visible" value="!Skin.HasSetting(telon.nomylist)" /><param name="sel" value="[$EXP[TabMyList]]" /></include>
 			<include content="NavButton"><param name="id" value="9005" /><param name="label" value="$LOCALIZE[137]" /><param name="tab" value="search" /><param name="down" value="2500" /><param name="click" value="SetFocus(2500)" /><param name="sel" value="[$EXP[TabSearch]]" /></include>
-			<include content="NavLink"><param name="id" value="9006" /><param name="label" value="2" /><param name="open" value="Music,plugin://plugin.video.kofin/?mode=browse&amp;type=music&amp;folder=albums,return" /><param name="visible" value="!Skin.HasSetting(telon.nomusic)" /></include>
-			<include content="NavLink"><param name="id" value="9007" /><param name="label" value="19020" /><param name="open" value="TVChannels" /><param name="visible" value="!Skin.HasSetting(telon.notv) + PVR.HasTVChannels" /></include>
-			<include content="NavLink"><param name="id" value="9008" /><param name="label" value="19021" /><param name="open" value="RadioChannels" /><param name="visible" value="!Skin.HasSetting(telon.noradio) + PVR.HasRadioChannels" /></include>
-			<include content="NavLink"><param name="id" value="9009" /><param name="label" value="1" /><param name="open" value="Pictures" /><param name="visible" value="!Skin.HasSetting(telon.nopics)" /></include>
-			<include content="NavLink"><param name="id" value="9010" /><param name="label" value="1036" /><param name="open" value="favouritesbrowser" /><param name="visible" value="!Skin.HasSetting(telon.nofavs)" /></include>
-			<include content="NavLink"><param name="id" value="9011" /><param name="label" value="8" /><param name="open" value="Weather" /><param name="visible" value="!Skin.HasSetting(telon.noweather) + !String.IsEmpty(Weather.Plugin)" /></include>
+			<include content="NavLink"><param name="id" value="9006" /><param name="label" value="2" /><param name="open" value="Music,plugin://plugin.video.kofin/?mode=browse&amp;type=music&amp;folder=albums,return" /><param name="visible" value="Skin.HasSetting(telon.music)" /></include>
+			<include content="NavLink"><param name="id" value="9007" /><param name="label" value="19020" /><param name="open" value="TVChannels" /><param name="visible" value="Skin.HasSetting(telon.tv) + PVR.HasTVChannels" /></include>
+			<include content="NavLink"><param name="id" value="9008" /><param name="label" value="19021" /><param name="open" value="RadioChannels" /><param name="visible" value="Skin.HasSetting(telon.radio) + PVR.HasRadioChannels" /></include>
+			<include content="NavLink"><param name="id" value="9009" /><param name="label" value="1" /><param name="open" value="Pictures" /><param name="visible" value="Skin.HasSetting(telon.pics)" /></include>
+			<include content="NavLink"><param name="id" value="9010" /><param name="label" value="1036" /><param name="open" value="favouritesbrowser" /><param name="visible" value="Skin.HasSetting(telon.favs)" /></include>
+			<include content="NavLink"><param name="id" value="9011" /><param name="label" value="8" /><param name="open" value="Weather" /><param name="visible" value="Skin.HasSetting(telon.weather) + !String.IsEmpty(Weather.Plugin)" /></include>
 		</control>
 		<control type="grouplist" id="9100">
 			<right>80</right><top>37</top><width>200</width><height>56</height>
@@ -125,18 +125,36 @@
 				<param name="movies" value="noop" />
 			</include>
 			<include content="HeroButton">
-				<param name="id" value="2012" /><param name="label" value="$LOCALIZE[31042]" />
+				<param name="id" value="2012" /><param name="label" value="$LOCALIZE[31042]" /><param name="visible" value="![$EXP[NoSession]]" />
 				<!-- la ficha es modal: la acción siguiente (devolver el foco) llega al cerrarla -->
 				<param name="home" value="SetFocus(2180)" /><param name="series" value="SetFocus(2280)" /><param name="movies" value="SetFocus(2380)" />
 				<param name="then" value="Action(Info)" /><param name="after" value="SetFocus(2012)" />
 			</include>
+			<include content="HeroButton">
+				<param name="id" value="2014" /><param name="label" value="$LOCALIZE[31063]" /><param name="visible" value="[$EXP[NoSession]]" />
+				<param name="home" value="noop" /><param name="series" value="noop" /><param name="movies" value="noop" />
+				<param name="pre" value="Addon.OpenSettings(plugin.video.kofin)" />
+			</include>
+		</control>
+		<!-- Sin sesión en Kofin: qué hacer, en el sitio del destacado -->
+		<control type="group">
+			<left>80</left><top>300</top>
+			<visible>[$EXP[NoSession]] + [[$EXP[TabHome]] | [$EXP[TabSeries]] | [$EXP[TabMovies]]]</visible>
+			<control type="label">
+				<width>1600</width><height>80</height><font>font_title</font><textcolor>white</textcolor><aligny>center</aligny>
+				<label>$LOCALIZE[31061]</label>
+			</control>
+			<control type="textbox">
+				<top>92</top><width>1100</width><height>90</height><font>font13</font><textcolor>text</textcolor>
+				<label>$LOCALIZE[31062]</label>
+			</control>
 		</control>
 		<!-- Pista: flechas ‹ › a los lados de los botones, solo con el foco en ellos. Fuera del grupo,
 		     para que izquierda/derecha sigan llegando a sus bordes; la › va tras una copia invisible
 		     de los botones (mismos anchos) para quedar justo detrás del último. -->
 		<control type="group">
 			<top>502</top>
-			<visible>ControlGroup(2010).HasFocus()</visible>
+			<visible>ControlGroup(2010).HasFocus() + [[[$EXP[TabHome]] + !String.IsEmpty(Container(2180).ListItem.Label)] | [[$EXP[TabSeries]] + !String.IsEmpty(Container(2280).ListItem.Label)] | [[$EXP[TabMovies]] + !String.IsEmpty(Container(2380).ListItem.Label)]]</visible>
 			<control type="label">
 				<left>48</left><width>24</width><height>52</height><font>font13_b</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny>
 				<label>‹</label>

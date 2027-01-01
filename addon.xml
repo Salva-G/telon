@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.telon" version="0.3.0" name="Telon" provider-name="Telon">
+<addon id="skin.telon" version="0.3.1" name="Telon" provider-name="Telon">
 	<requires>
 		<import addon="xbmc.gui" version="5.18.0"/>
 		<!-- Lo que el skin no puede hacer solo (script.telon/, en este mismo repositorio) -->
-		<import addon="script.telon" version="0.3.0"/>
+		<import addon="script.telon" version="0.3.1"/>
 		<!-- Kofin está en el repositorio oficial de Kodi 22 -->
 		<import addon="plugin.video.kofin" version="1.0.3"/>
 	</requires>

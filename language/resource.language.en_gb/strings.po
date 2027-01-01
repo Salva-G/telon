@@ -243,3 +243,15 @@ msgstr ""
 msgctxt "#31060"
 msgid "Telon"
 msgstr ""
+
+msgctxt "#31061"
+msgid "Connect to your Jellyfin server"
+msgstr ""
+
+msgctxt "#31062"
+msgid "Enter its address and sign in. Your films and shows will appear here."
+msgstr ""
+
+msgctxt "#31063"
+msgid "Connect"
+msgstr ""

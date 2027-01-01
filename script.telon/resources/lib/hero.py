@@ -18,7 +18,7 @@ from .jellyfin import ask, server
 
 LISTS = {'home': 2180, '': 2180, 'series': 2280, 'movies': 2380}
 ALTERNATE = 2180
-SECONDS = 10
+SECONDS = 10  # como mínimo: con una sinopsis larga, lo que tarda en pasar (reading_time)
 SHOWN = 7  # títulos que rotan en el destacado
 TICK = 0.2
 
@@ -54,6 +54,7 @@ loading = {}  # lista pedida que aún carga: clave de QUEUE -> cuándo se pidió
 intro_asked = [0.0]  # última vez que se volvió a pedir el destacado (open_intro)
 mylist_visits = [0]  # «Mi lista» se vuelve a pedir en cada visita: los favoritos cambian también fuera de Telon
 current_tab = ['home', -1.0]  # pestaña mirada y desde cuándo (Inicio, ya al arrancar)
+login_seen = [-1.0]  # última vez que se miró si Kofin tiene sesión (watch_login); None: ya no hace falta
 play_wait = [None]  # cuándo se pulsó Reproducir en la ficha (DialogVideoInfo.xml)
 videos = [0, 0, 0.0]  # vídeos ya recargados, vídeos vistos y segundos desde que paró (reload_rows)
 back = {}  # ficha a la que volver al acabar el vídeo (serie, o película si era su tráiler)
@@ -272,6 +273,13 @@ def order(lid):
     return cache[lid][1]
 
 
+def reading_time(lid):
+    """Segundos que necesita la sinopsis para pasar entera: como <autoscroll> en HeroBlock, más 2 s al final.
+    Se ven 2 líneas de unos 55 caracteres."""
+    lines = len(label(lid, 'ListItem.Plot')) // 55 + 1
+    return min(3 + 2.5 * (lines - 2) + 2, 45) if lines > 2 else 0
+
+
 def move(lid, step):
     seq = order(lid)
     if not seq:
@@ -317,6 +325,33 @@ def play_requested():
         'item': {'file': path}, 'options': {'resume': path == url}}}))
 
 
+def watch_login(elapsed):
+    """Sin sesión en Kofin, Inicio invita a conectar (telon_login, NoSession en Includes.xml). Se mira cada segundo
+    hasta que la haya, y entonces se vuelve a pedir todo. Si ya hay títulos, hay sesión (por si Kofin la guarda de
+    otra forma). Después no se mira más: abrir los ajustes de Kofin cuesta en los aparatos lentos."""
+    if login_seen[0] is None or elapsed - login_seen[0] < 1 or loading:
+        return
+    login_seen[0] = elapsed
+    waiting = home.getProperty('telon_login')
+    if (int(label(2180, 'NumItems') or 0) or not xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.kofin)')
+            or xbmcaddon.Addon('plugin.video.kofin').getSetting('accessToken')):
+        login_seen[0] = None
+    elif waiting:
+        return
+    focused = xbmc.getCondVisibility('ControlGroup(2010).HasFocus()')
+    if login_seen[0] is not None:
+        home.setProperty('telon_login', '1')
+    elif waiting:
+        home.clearProperty('telon_login')
+        for _, key in QUEUE:
+            home.clearProperty(queue_prop(key))
+    else:
+        return
+    if focused:  # el botón que tenía el foco acaba de desaparecer
+        xbmc.sleep(50)
+        xbmc.executebuiltin('SetFocus(%d)' % (2012 if waiting else 2014))
+
+
 def open_intro(elapsed):
     """La intro (Home.xml) espera con el telón cerrado a que Kofin dé los primeros títulos. Si responde vacío (al
     encender la tele puede no haber red todavía), se le vuelve a pedir. Sin sesión iniciada o a los 30 s, se abre."""
@@ -326,7 +361,7 @@ def open_intro(elapsed):
             or xbmc.getCondVisibility('Skin.HasSetting(telon.nowait) | Skin.HasSetting(telon.nointro)'
                                       ' | !String.IsEmpty(Window(Home).Property(telon_intro_seen))'
                                       ' | !System.AddonIsEnabled(plugin.video.kofin)')
-            or not xbmcaddon.Addon('plugin.video.kofin').getSetting('accessToken')):
+            or home.getProperty('telon_login')):
         home.setProperty('telon_intro_go', '1')
     elif home.getProperty('q2180b') and not loading and elapsed - intro_asked[0] > 4:
         intro_asked[0] = elapsed
@@ -433,6 +468,7 @@ def main():
                 movie_details(elapsed)
                 return_to_show()
                 reload_rows()
+                watch_login(elapsed)  # antes de load_next: con una lista cargando no mira
                 load_next(elapsed)
                 open_intro(elapsed)
                 seeks.left -= TICK
@@ -465,7 +501,7 @@ def main():
                     waited = 0.0
                     continue
                 waited += TICK
-                if waited < SECONDS:
+                if waited < SECONDS or lid and waited < reading_time(lid):
                     continue
                 waited = 0.0
                 if lid and xbmc.getCondVisibility('Window.IsActive(home) + !System.HasActiveModalDialog'

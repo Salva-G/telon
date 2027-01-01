@@ -18,14 +18,13 @@ Skin de Kodi para ver tu Jellyfin como en una plataforma de streaming, pensado p
 2. **Añade la dirección**: *Ajustes › Explorador de archivos › Añadir fuente*. Escribe `https://salva-g.github.io/telon/` y ponle de nombre `telon`.
 3. **Instala el repositorio**: *Ajustes › Add-ons › Instalar desde un archivo .zip › telon › `repository.telon-….zip`*.
 4. **Instala Telon**: *Instalar desde repositorio › Telon Repository › Aspecto › Skin › Telon › Instalar*. Acepta también Kofin y contesta «Sí» a las dos preguntas sobre el skin.
-5. **Conecta con tu servidor**: en Telon, *engranaje › Kofin*. Pon la dirección de Jellyfin (por ejemplo `http://192.168.1.10:8096`) y pulsa *Iniciar sesión*, con tu usuario o con Quick Connect. Hasta entonces el inicio sale vacío. No hace falta elegir bibliotecas para sincronizar.
-6. **Cierra Kodi y vuelve a abrirlo.**
+5. **Conecta con tu servidor**: en Telon, pulsa *Conectar*. Pon la dirección de Jellyfin (por ejemplo `http://192.168.1.10:8096`) y pulsa *Iniciar sesión*, con tu usuario o con Quick Connect. El inicio se llena solo. No hace falta elegir bibliotecas para sincronizar.
 
 Las versiones nuevas llegan solas.
 
 **Si algo falla**
 
-- *Inicio sale vacío*: falta iniciar sesión en Kofin o el servidor no responde desde ese aparato.
+- *Inicio sale vacío*: el servidor no responde desde ese aparato. Si acabas de iniciar sesión, cierra Kodi y vuelve a abrirlo.
 - *Pide Kofin y no lo encuentra*: no es Kodi 22, o Kodi aún no ha actualizado su repositorio; prueba pasados unos minutos.
 - *Volver al skin de antes*: *engranaje › Interfaz › Skin*.
 
@@ -37,7 +36,7 @@ Las versiones nuevas llegan solas.
 - **Mi lista**, con tus favoritos de Jellyfin.
 - **Búsqueda** de películas, series y episodios.
 - **Reproductor** sencillo, con saltos de 10 s, 30 s, 1 min o más al pulsar varias veces seguidas.
-- **Música** de Jellyfin, TV y radio en directo, imágenes y el resto de Kodi, con el mismo aspecto.
+- **Música** de Jellyfin, TV y radio en directo, imágenes y el resto de Kodi, con el mismo aspecto. Estas secciones se activan en *engranaje › Telon*.
 
 En español e inglés.
 
@@ -49,6 +48,7 @@ La primera vez, Telon pregunta si puede cambiar algunos ajustes de Kodi (reloj d
 
 ## Novedades
 
+- **0.3.1**: botón para conectar con el servidor al empezar; las sinopsis largas pasan enteras; en el menú, de fábrica, solo Series, Películas, Mi lista y Buscar.
 - **0.3.0**: se eligen las secciones del menú; nuevas: Música, TV, Radio, Imágenes, Favoritos y Meteorología. Ahora son dos complementos, que se instalan juntos.
 - **0.2.8**: la página de un actor ya no enseña la lista anterior mientras carga.
 - **0.2.7**: el filtro de edad ya no incluye películas sin calificación.

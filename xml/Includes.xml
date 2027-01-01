@@ -13,6 +13,8 @@
 	<expression name="TabMovies">String.IsEqual(Window(Home).Property(tab),movies)</expression>
 	<expression name="TabMyList">String.IsEqual(Window(Home).Property(tab),mylist)</expression>
 	<expression name="TabSearch">String.IsEqual(Window(Home).Property(tab),search)</expression>
+	<!-- Kofin sin sesión iniciada (hero.py, watch_login) -->
+	<expression name="NoSession">!String.IsEmpty(Window(Home).Property(telon_login))</expression>
 
 	<!-- ===== Arte de las tarjetas ===== -->
 	<variable name="CardArt">
@@ -523,6 +525,8 @@
 					<top>278</top><width>880</width><height>$PARAM[plot]</height>
 					<font>font13</font><textcolor>text</textcolor>
 					<label>$INFO[$PARAM[c]ListItem.Plot]</label>
+					<!-- lo que no cabe va pasando; hero.py (reading_time) usa los mismos tiempos -->
+					<autoscroll delay="3000" time="2500" repeat="10000">true</autoscroll>
 				</control>
 			</control>
 		</control>
