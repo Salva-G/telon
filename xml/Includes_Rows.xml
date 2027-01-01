@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ruta de cada fila del inicio. Una ruta vacía no se pide: cada lista espera a que scripts/hero.py ponga
+     su propiedad q<id>, y las pone de una en una. No es solo por velocidad: con Kofin (que reutiliza Python),
+     dos rutas pedidas en el mismo instante cierran Kodi (github.com/xbmc/xbmc/issues/21653). No añadas
+     aquí una ruta que no dependa de su q<id>.
+     Rutas de Kofin (wiki «Custom nodes and widgets»). Kofin no junta películas y series ni deja elegir
+     límite u orden: donde hacen falta los dos tipos, la lista lleva dos rutas (RowPath… y RowPath…b).
+     reload cambia tras un vídeo y hace que Kodi vuelva a pedir la fila. -->
+<includes>
+	<variable name="RowPath2101"><value condition="!String.IsEmpty(Window(Home).Property(q2101))">plugin://plugin.video.kofin/?mode=nextepisodes&amp;reload=$INFO[Window(Home).Property(q2101)]</value></variable>
+	<variable name="RowPath2102"><value condition="!String.IsEmpty(Window(Home).Property(q2102))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=inprogress&amp;reload=$INFO[Window(Home).Property(q2102)]</value></variable>
+	<!-- Destacado de Inicio: lo último añadido, solo películas y series (sin episodios sueltos).
+	     Lo ya visto entero lo salta scripts/hero.py. -->
+	<variable name="RowPath2180"><value condition="!String.IsEmpty(Window(Home).Property(q2180))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=recent&amp;reload=$INFO[Window(Home).Property(q2180)]</value></variable>
+	<variable name="RowPath2180b"><value condition="!String.IsEmpty(Window(Home).Property(q2180b))">plugin://plugin.video.kofin/?mode=browse&amp;type=tvshows&amp;folder=recent&amp;reload=$INFO[Window(Home).Property(q2180b)]</value></variable>
+	<variable name="RowPath2103"><value condition="!String.IsEmpty(Window(Home).Property(q2103))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=recent&amp;reload=$INFO[Window(Home).Property(q2103)]</value></variable>
+	<variable name="RowPath2103b"><value condition="!String.IsEmpty(Window(Home).Property(q2103b))">plugin://plugin.video.kofin/?mode=browse&amp;type=tvshows&amp;folder=recent&amp;reload=$INFO[Window(Home).Property(q2103b)]</value></variable>
+	<variable name="RowPath2105"><value condition="!String.IsEmpty(Window(Home).Property(q2105))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=favorites&amp;reload=$INFO[Window(Home).Property(q2105)]</value></variable>
+	<variable name="RowPath2105b"><value condition="!String.IsEmpty(Window(Home).Property(q2105b))">plugin://plugin.video.kofin/?mode=browse&amp;type=tvshows&amp;folder=favoriteshows&amp;reload=$INFO[Window(Home).Property(q2105b)]</value></variable>
+	<variable name="RowPath2106"><value condition="!String.IsEmpty(Window(Home).Property(q2106))">plugin://plugin.video.kofin/?mode=browse&amp;type=tvshows&amp;folder=random&amp;reload=$INFO[Window(Home).Property(q2106)]</value></variable>
+	<variable name="RowPath2107"><value condition="!String.IsEmpty(Window(Home).Property(q2107))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=random&amp;reload=$INFO[Window(Home).Property(q2107)]</value></variable>
+	<variable name="RowPath2280"><value condition="!String.IsEmpty(Window(Home).Property(q2280))">plugin://plugin.video.kofin/?mode=browse&amp;type=tvshows&amp;folder=recent&amp;reload=$INFO[Window(Home).Property(q2280)]</value></variable>
+	<variable name="RowPath2201"><value condition="!String.IsEmpty(Window(Home).Property(q2201))">plugin://plugin.video.kofin/?mode=nextepisodes&amp;reload=$INFO[Window(Home).Property(q2201)]</value></variable>
+	<variable name="RowPath2202"><value condition="!String.IsEmpty(Window(Home).Property(q2202))">plugin://plugin.video.kofin/?mode=browse&amp;type=tvshows&amp;folder=recentepisodes&amp;reload=$INFO[Window(Home).Property(q2202)]</value></variable>
+	<variable name="RowPath2204"><value condition="!String.IsEmpty(Window(Home).Property(q2204))">plugin://plugin.video.kofin/?mode=browse&amp;type=tvshows&amp;folder=random&amp;reload=$INFO[Window(Home).Property(q2204)]</value></variable>
+	<variable name="RowPath2380"><value condition="!String.IsEmpty(Window(Home).Property(q2380))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=recent&amp;reload=$INFO[Window(Home).Property(q2380)]</value></variable>
+	<variable name="RowPath2301"><value condition="!String.IsEmpty(Window(Home).Property(q2301))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=recent&amp;reload=$INFO[Window(Home).Property(q2301)]</value></variable>
+	<variable name="RowPath2302"><value condition="!String.IsEmpty(Window(Home).Property(q2302))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=inprogress&amp;reload=$INFO[Window(Home).Property(q2302)]</value></variable>
+	<variable name="RowPath2309"><value condition="!String.IsEmpty(Window(Home).Property(q2309))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=random&amp;reload=$INFO[Window(Home).Property(q2309)]</value></variable>
+	<variable name="RowPath2501"><value condition="!String.IsEmpty(Window(Home).Property(q2501))">plugin://plugin.video.kofin/?mode=search&amp;type=movies&amp;query=$INFO[Window(Home).Property(q2501)]</value></variable>
+	<variable name="RowPath2502"><value condition="!String.IsEmpty(Window(Home).Property(q2502))">plugin://plugin.video.kofin/?mode=search&amp;type=tvshows&amp;query=$INFO[Window(Home).Property(q2502)]</value></variable>
+	<variable name="RowPath2503"><value condition="!String.IsEmpty(Window(Home).Property(q2503))">plugin://plugin.video.kofin/?mode=search&amp;type=episodes&amp;query=$INFO[Window(Home).Property(q2503)]</value></variable>
+	<variable name="RowPath2401"><value condition="!String.IsEmpty(Window(Home).Property(q2401))">plugin://plugin.video.kofin/?mode=browse&amp;type=movies&amp;folder=favorites&amp;reload=$INFO[Window(Home).Property(q2401)]</value></variable>
+	<variable name="RowPath2401b"><value condition="!String.IsEmpty(Window(Home).Property(q2401b))">plugin://plugin.video.kofin/?mode=browse&amp;type=tvshows&amp;folder=favoriteshows&amp;reload=$INFO[Window(Home).Property(q2401b)]</value></variable>
+</includes>
+

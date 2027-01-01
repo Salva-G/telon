@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Controles del reproductor. La barra de progreso la pinta DialogSeekBar. -->
+<window>
+	<defaultcontrol always="true">601</defaultcontrol>
+	<depth>DepthOSD</depth>
+	<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="180" /></animation>
+	<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="180" /></animation>
+	<controls>
+		<control type="image">
+			<width>1920</width><height>200</height>
+			<texture colordiffuse="FF000000">grad_top.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left><top>50</top><width>1500</width><height>60</height>
+			<font>font16_b</font>
+			<label>$VAR[NowPlayingTitle]</label>
+		<textcolor>white</textcolor></control>
+		<control type="label">
+			<right>80</right><top>56</top><width>700</width><height>50</height>
+			<align>right</align><font>font13</font><textcolor>text</textcolor>
+			<label>$INFO[System.Time]$INFO[Player.FinishTime,   ·   $LOCALIZE[31045] ,]</label>
+		</control>
+
+		<control type="grouplist" id="200">
+			<left>80</left><top>960</top><width>1760</width><height>84</height>
+			<orientation>horizontal</orientation><itemgap>22</itemgap><align>center</align>
+			<!-- Desde el principio: salto atrás de todo lo reproducido (Seek es relativo) -->
+			<include content="IconButton">
+				<param name="id" value="607" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
+				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_restart.png" /><param name="visible" value="Player.SeekEnabled" />
+				<param name="onclick" value="Seek(-$INFO[Player.Time(secs)])" />
+			</include>
+			<include content="IconButton">
+				<param name="id" value="600" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
+				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_rew.png" /><param name="visible" value="Player.SeekEnabled" />
+				<param name="onclick" value="Seek(-10)" />
+			</include>
+			<!-- Reproducir/pausa: las texturas del radiobutton no admiten $VAR, así que el icono sale de <selected> (en pausa = play) -->
+			<control type="radiobutton" id="601">
+				<width>80</width><height>80</height>
+				<texturefocus>circle.png</texturefocus>
+				<texturenofocus colordiffuse="33FFFFFF">circle.png</texturenofocus>
+				<textureradioonfocus colordiffuse="FF000000">icon_play.png</textureradioonfocus>
+				<textureradioonnofocus>icon_play.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="FF000000">icon_pause.png</textureradioofffocus>
+				<textureradiooffnofocus>icon_pause.png</textureradiooffnofocus>
+				<radioposx>20</radioposx><radioposy>20</radioposy><radiowidth>40</radiowidth><radioheight>40</radioheight>
+				<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+				<onclick>PlayerControl(Play)</onclick>
+				<visible>Player.PauseEnabled</visible>
+			</control>
+			<include content="IconButton">
+				<param name="id" value="602" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
+				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_ffwd.png" /><param name="visible" value="Player.SeekEnabled" />
+				<param name="onclick" value="Seek(10)" />
+			</include>
+			<include content="IconButton">
+				<param name="id" value="603" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
+				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_next.png" /><param name="visible" value="Integer.IsGreater(Playlist.Length(video),1) | Player.ChapterCount" />
+				<param name="onclick" value="PlayerControl(Next)" />
+			</include>
+			<include content="IconButton">
+				<param name="id" value="604" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
+				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_audio.png" /><param name="visible" value="true" />
+				<param name="onclick" value="ActivateWindow(osdaudiosettings)" />
+			</include>
+			<include content="IconButton">
+				<param name="id" value="605" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
+				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_subs.png" /><param name="visible" value="true" />
+				<param name="onclick" value="ActivateWindow(osdsubtitlesettings)" />
+			</include>
+			<include content="IconButton">
+				<param name="id" value="606" /><param name="size" value="80" /><param name="inner" value="40" /><param name="pad" value="20" />
+				<param name="bg" value="33FFFFFF" /><param name="icon" value="icon_stop.png" /><param name="visible" value="true" />
+				<param name="onclick" value="PlayerControl(Stop)" />
+			</include>
+		</control>
+		<control type="label">
+			<left>80</left><top>1044</top><width>1760</width><height>30</height>
+			<align>center</align><font>font10</font><textcolor>grey</textcolor>
+			<label>$VAR[OSDHint]</label>
+		</control>
+	</controls>
+</window>

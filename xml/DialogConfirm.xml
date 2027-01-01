@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sí/No, Aceptar y progreso modal comparten este diálogo en Kodi 21. -->
+<window>
+	<include>PopDialog</include>
+	<depth>DepthDialog+</depth>
+	<controls>
+		<include>DialogDim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>960</width><height>440</height>
+			<include content="DialogFrame">
+				<param name="w" value="960"/><param name="h" value="440"/>
+				<param name="heading_id" value="1"/><param name="heading" value=""/>
+			</include>
+			<control type="textbox" id="9">
+				<left>44</left><top>96</top><width>872</width><height>180</height>
+				<font>font13</font><textcolor>text</textcolor>
+				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+			<control type="progress" id="20">
+				<left>44</left><top>290</top><width>872</width><height>8</height>
+				<texturebg colordiffuse="33FFFFFF">white.png</texturebg>
+				<midtexture colordiffuse="accent">white.png</midtexture>
+				<info>System.Progressbar</info>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>44</left><top>334</top><width>872</width><height>70</height>
+				<orientation>horizontal</orientation><itemgap>16</itemgap><align>right</align>
+				<include content="DialogButton"><param name="id" value="12"/><param name="width" value="270"/></include>
+				<include content="DialogButton"><param name="id" value="10"/><param name="width" value="270"/></include>
+				<include content="DialogButton"><param name="id" value="11"/><param name="width" value="270"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

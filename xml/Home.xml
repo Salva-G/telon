@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Inicio: todo sale de las rutas de Kofin (xml/Includes_Rows.xml). Solo se cargan las filas de la pestaña visible.
+-->
+<window>
+	<!-- Al abrir Inicio el foco va a los botones del destacado (Reproducir / Más información),
+	     así se ven las sugerencias y no la ficha del primer «Continuar viendo» -->
+	<defaultcontrol always="false">2010</defaultcontrol>
+	<include>FadeWindow</include>
+	<onload condition="!Skin.HasSetting(telon.setup8)">RunScript(special://skin/scripts/setup.py)</onload>
+	<!-- El destacado avanza un título cada 10 s. hero.py también precarga Series y Películas en
+	     segundo plano, cada una cuando acaba la anterior, para no frenar las filas de Inicio -->
+
+	<onload condition="String.IsEmpty(Window(Home).Property(telon_hero_running))">RunScript(special://skin/scripts/hero.py)</onload>
+	<!-- La intro solo se ve la primera vez que se abre Inicio tras arrancar Kodi -->
+	<!-- La abre hero.py (open_intro) cuando responde Kofin; la alarma, por si hero.py fallara -->
+	<onload>AlarmClock(telon_intro,&quot;SetProperty(telon_intro_go,1,home)&quot;,00:40,silent)</onload>
+	<onunload>SetProperty(telon_intro_seen,1,home)</onunload>
+	<controls>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="bg">white.png</texture>
+		</control>
+
+		<!-- ===== Bloque principal ===== -->
+		<include content="HeroBlock">
+			<param name="c" value="" /><param name="plot" value="126" /><param name="top" value="150" />
+			<param name="visible" value="[$EXP[HeroFocused]] + ![$EXP[TabSearch]]" /><!-- en Buscar las filas ocupan su sitio -->
+		</include>
+		<include content="HeroBlock">
+			<param name="c" value="Container(2180)." /><param name="plot" value="84" /><param name="top" value="120" />
+			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabHome]]" />
+		</include>
+		<include content="HeroBlock">
+			<param name="c" value="Container(2280)." /><param name="plot" value="84" /><param name="top" value="120" />
+			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabSeries]]" />
+		</include>
+		<include content="HeroBlock">
+			<param name="c" value="Container(2380)." /><param name="plot" value="84" /><param name="top" value="120" />
+			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabMovies]]" />
+		</include>
+		<include content="HeroBlock">
+			<param name="c" value="Container(2401)." /><param name="plot" value="126" /><param name="top" value="150" />
+			<param name="visible" value="![$EXP[HeroFocused]] + [$EXP[TabMyList]]" />
+		</include>
+
+		<!-- ===== Barra superior ===== -->
+		<control type="image">
+			<width>1920</width><height>220</height>
+			<texture colordiffuse="bg">grad_top.png</texture>
+		</control>
+		<!-- Logo -->
+		<control type="image">
+			<left>80</left><top>37</top><width>171</width><height>56</height>
+			<texture>logo.png</texture>
+		</control>
+		<control type="grouplist" id="9000">
+			<left>330</left><top>33</top><width>1300</width><height>64</height>
+			<orientation>horizontal</orientation><itemgap>6</itemgap>
+			<onright>9100</onright>
+			<include content="NavButton"><param name="id" value="9001" /><param name="label" value="$LOCALIZE[10000]" /><param name="tab" value="home" /><param name="down" value="2010" /><param name="click" value="SetFocus(2100)" /><param name="sel" value="[$EXP[TabHome]]" /></include>
+			<include content="NavButton"><param name="id" value="9002" /><param name="label" value="$LOCALIZE[36903]" /><param name="tab" value="series" /><param name="down" value="2010" /><param name="click" value="ClearProperty(telon_cat_kind,home)" /><param name="click2" value="SetProperty(telon_catalog,tvshows,home)" /><param name="click3" value="SetFocus(1152,0)" /><param name="click4" value="RunScript(special://skin/scripts/catalog.py,open,tvshows)" /><param name="sel" value="[$EXP[TabSeries]]" /></include>
+			<include content="NavButton"><param name="id" value="9003" /><param name="label" value="$LOCALIZE[20342]" /><param name="tab" value="movies" /><param name="down" value="2010" /><param name="click" value="ClearProperty(telon_cat_kind,home)" /><param name="click2" value="SetProperty(telon_catalog,movies,home)" /><param name="click3" value="SetFocus(1151,0)" /><param name="click4" value="RunScript(special://skin/scripts/catalog.py,open,movies)" /><param name="sel" value="[$EXP[TabMovies]]" /></include>
+			<include content="NavButton"><param name="id" value="9004" /><param name="label" value="$LOCALIZE[31000]" /><param name="tab" value="mylist" /><param name="down" value="2401" /><param name="click" value="SetFocus(2401)" /><param name="visible" value="!Skin.HasSetting(telon.nomylist)" /><param name="sel" value="[$EXP[TabMyList]]" /></include>
+			<include content="NavButton"><param name="id" value="9005" /><param name="label" value="$LOCALIZE[137]" /><param name="tab" value="search" /><param name="down" value="2500" /><param name="click" value="SetFocus(2500)" /><param name="sel" value="[$EXP[TabSearch]]" /></include>
+		</control>
+		<control type="grouplist" id="9100">
+			<right>80</right><top>37</top><width>130</width><height>56</height>
+			<orientation>horizontal</orientation><itemgap>14</itemgap><align>right</align>
+			<onleft>9000</onleft>
+			<ondown condition="[$EXP[TabHome]]">2010</ondown>
+			<ondown condition="[$EXP[TabSeries]]">2010</ondown>
+			<ondown condition="[$EXP[TabMovies]]">2010</ondown>
+			<ondown condition="[$EXP[TabMyList]]">2401</ondown>
+			<ondown condition="[$EXP[TabSearch]]">2500</ondown>
+			<include content="IconButton">
+				<param name="id" value="9101" /><param name="size" value="56" /><param name="inner" value="30" /><param name="pad" value="13" />
+				<param name="bg" value="00FFFFFF" /><param name="icon" value="icon_gear.png" /><param name="visible" value="true" />
+				<param name="onclick" value="ActivateWindow(Settings)" />
+			</include>
+			<include content="IconButton">
+				<param name="id" value="9102" /><param name="size" value="56" /><param name="inner" value="30" /><param name="pad" value="13" />
+				<param name="bg" value="00FFFFFF" /><param name="icon" value="icon_power.png" /><param name="visible" value="true" />
+				<param name="onclick" value="Quit" />
+			</include>
+		</control>
+
+		<!-- ===== Destacado: listas ocultas que van rotando (mismo origen que antes) y sus botones ===== -->
+		<include content="HeroSource"><param name="id" value="2180" /><param name="row" value="2180" /><param name="second" value="$VAR[RowPath2180b]" /><param name="visible" value="[$EXP[TabHome]] | !String.IsEmpty(Window(Home).Property(seen_home))" /></include>
+		<include content="HeroSource"><param name="id" value="2280" /><param name="row" value="2280" /><param name="visible" value="[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))" /></include>
+		<include content="HeroSource"><param name="id" value="2380" /><param name="row" value="2380" /><param name="visible" value="[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))" /></include>
+		<control type="grouplist" id="2010">
+			<left>80</left><top>502</top><width>1200</width><height>52</height>
+			<orientation>horizontal</orientation><itemgap>12</itemgap>
+			<onup>9000</onup>
+			<ondown condition="[$EXP[TabHome]]">2100</ondown>
+			<ondown condition="[$EXP[TabSeries]]">2200</ondown>
+			<ondown condition="[$EXP[TabMovies]]">2300</ondown>
+			<!-- izquierda en el primer botón y derecha en el último: destacado anterior / siguiente.
+			     Lo hace scripts/hero.py (en Inicio alterna película y serie, y cuida el foco si «Reproducir» desaparece). -->
+			<onleft>SetProperty(telon_hero_step,-1,home)</onleft>
+			<onright>SetProperty(telon_hero_step,1,home)</onright>
+			<visible allowhiddenfocus="true">![$EXP[HeroFocused]] + [[$EXP[TabHome]] | [$EXP[TabSeries]] | [$EXP[TabMovies]]]</visible>
+			<include content="HeroButton">
+				<param name="id" value="2011" /><param name="label" value="$VAR[HeroPlayLabel]" />
+				<param name="visible" value="[[$EXP[TabHome]] + !String.IsEmpty(Container(2180).ListItem.Label) + !String.IsEqual(Container(2180).ListItem.DBType,tvshow)] | [[$EXP[TabMovies]] + !String.IsEmpty(Container(2380).ListItem.Label) + !String.IsEqual(Container(2380).ListItem.DBType,tvshow)]" />
+				<param name="home" value="SetProperty(telon_play,$INFO[Container(2180).ListItem.FileNameAndPath],home)" />
+				<param name="series" value="SetProperty(telon_play,$INFO[Container(2280).ListItem.FileNameAndPath],home)" />
+				<param name="movies" value="SetProperty(telon_play,$INFO[Container(2380).ListItem.FileNameAndPath],home)" />
+			</include>
+			<!-- Serie empezada: «Continuar viendo» reproduce su próximo episodio (lo busca scripts/hero.py) -->
+			<include content="HeroButton">
+				<param name="id" value="2013" /><param name="label" value="$LOCALIZE[31044]" />
+				<param name="visible" value="!String.IsEmpty(Window(Home).Property(telon_hero_resume)) + [[$EXP[TabHome]] | [$EXP[TabSeries]]]" />
+				<param name="home" value="SetProperty(telon_play,$INFO[Window(Home).Property(telon_hero_resume)],home)" />
+				<param name="series" value="SetProperty(telon_play,$INFO[Window(Home).Property(telon_hero_resume)],home)" />
+				<param name="movies" value="noop" />
+			</include>
+			<include content="HeroButton">
+				<param name="id" value="2012" /><param name="label" value="$LOCALIZE[31042]" />
+				<!-- la ficha es modal: la acción siguiente (devolver el foco) llega al cerrarla -->
+				<param name="home" value="SetFocus(2180)" /><param name="series" value="SetFocus(2280)" /><param name="movies" value="SetFocus(2380)" />
+				<param name="then" value="Action(Info)" /><param name="after" value="SetFocus(2012)" />
+			</include>
+		</control>
+		<!-- Pista: flechas ‹ › a los lados de los botones, solo con el foco en ellos. Fuera del grupo,
+		     para que izquierda/derecha sigan llegando a sus bordes; la › va tras una copia invisible
+		     de los botones (mismos anchos) para quedar justo detrás del último. -->
+		<control type="group">
+			<top>502</top>
+			<visible>ControlGroup(2010).HasFocus()</visible>
+			<control type="label">
+				<left>48</left><width>24</width><height>52</height><font>font13_b</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny>
+				<label>‹</label>
+			</control>
+			<control type="grouplist">
+				<left>80</left><width>1200</width><height>52</height>
+				<orientation>horizontal</orientation><itemgap>12</itemgap><usecontrolcoords>true</usecontrolcoords>
+				<control type="button">
+					<width>auto</width><height>52</height><font>font12_b</font><textoffsetx>26</textoffsetx>
+					<textcolor>00000000</textcolor><disabledcolor>00000000</disabledcolor><texturefocus /><texturenofocus />
+					<label>$VAR[HeroPlayLabel]</label><enable>false</enable>
+					<visible>[[$EXP[TabHome]] + !String.IsEmpty(Container(2180).ListItem.Label) + !String.IsEqual(Container(2180).ListItem.DBType,tvshow)] | [[$EXP[TabMovies]] + !String.IsEmpty(Container(2380).ListItem.Label) + !String.IsEqual(Container(2380).ListItem.DBType,tvshow)]</visible>
+				</control>
+				<control type="button">
+					<width>auto</width><height>52</height><font>font12_b</font><textoffsetx>26</textoffsetx>
+					<textcolor>00000000</textcolor><disabledcolor>00000000</disabledcolor><texturefocus /><texturenofocus />
+					<label>$LOCALIZE[31044]</label><enable>false</enable>
+					<visible>!String.IsEmpty(Window(Home).Property(telon_hero_resume)) + [[$EXP[TabHome]] | [$EXP[TabSeries]]]</visible>
+				</control>
+				<control type="button">
+					<width>auto</width><height>52</height><font>font12_b</font><textoffsetx>26</textoffsetx>
+					<textcolor>00000000</textcolor><disabledcolor>00000000</disabledcolor><texturefocus /><texturenofocus />
+					<label>$LOCALIZE[31042]</label><enable>false</enable>
+				</control>
+				<control type="label">
+					<left>-4</left><width>24</width><height>52</height><font>font13_b</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny>
+					<label>›</label>
+				</control>
+			</control>
+		</control>
+
+		<!-- ===== Inicio ===== -->
+		<control type="grouplist" id="2100">
+			<usecontrolcoords>true</usecontrolcoords>
+			<top>596</top><width>1920</width><height>3000</height>
+			<onup>2010</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
+			<!-- Como Series y Películas: «visible» (para que Kodi pida sus filas) pero transparente si no es la pestaña activa -->
+			<visible>[$EXP[TabHome]] | !String.IsEmpty(Window(Home).Property(seen_home))</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[TabHome]]">Conditional</animation>
+			<include content="Row"><param name="id" value="2101" /><param name="index" value="1" /><param name="tab" value="21" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[13362]" /></include>
+			<include content="Row"><param name="id" value="2102" /><param name="index" value="2" /><param name="tab" value="21" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31003]" /></include>
+			<include content="Row"><param name="id" value="2103" /><param name="second" value="$VAR[RowPath2103b]" /><param name="index" value="3" /><param name="tab" value="21" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20382]" /></include>
+			<include content="Row"><param name="id" value="2105" /><param name="second" value="$VAR[RowPath2105b]" /><param name="index" value="5" /><param name="tab" value="21" /><param name="need" value="2" /><param name="label" value="$LOCALIZE[31000]" /><param name="cond" value="!Skin.HasSetting(telon.nomylist)" /></include>
+			<include content="Row"><param name="id" value="2106" /><param name="index" value="6" /><param name="tab" value="21" /><param name="need" value="3" /><param name="label" value="$LOCALIZE[31007]" /></include>
+			<include content="Row"><param name="id" value="2107" /><param name="index" value="7" /><param name="tab" value="21" /><param name="need" value="4" /><param name="label" value="$LOCALIZE[31008]" /></include>
+		</control>
+
+		<!-- ===== Series ===== -->
+		<control type="grouplist" id="2200">
+			<usecontrolcoords>true</usecontrolcoords>
+			<top>596</top><width>1920</width><height>3000</height>
+			<onup>2010</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
+			<!-- Precargada: «visible» (para que Kodi pida sus filas) pero transparente si no es la pestaña activa -->
+			<visible>[$EXP[TabSeries]] | !String.IsEmpty(Window(Home).Property(seen_series))</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[TabSeries]]">Conditional</animation>
+			<include content="Row"><param name="id" value="2201" /><param name="index" value="1" /><param name="tab" value="22" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[13362]" /></include>
+			<include content="Row"><param name="id" value="2202" /><param name="index" value="2" /><param name="tab" value="22" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31010]" /></include>
+			<include content="Row"><param name="id" value="2204" /><param name="index" value="4" /><param name="tab" value="22" /><param name="need" value="1" /><param name="label" value="$LOCALIZE[31009]" /></include>
+			<include content="CatalogButton"><param name="id" value="2290" /><param name="label" value="$LOCALIZE[31016]" /><param name="kind" value="tvshows" /><param name="grid" value="1152" /></include>
+		</control>
+
+		<!-- ===== Películas ===== -->
+		<control type="grouplist" id="2300">
+			<usecontrolcoords>true</usecontrolcoords>
+			<top>596</top><width>1920</width><height>3000</height>
+			<onup>2010</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
+			<!-- Precargada: «visible» (para que Kodi pida sus filas) pero transparente si no es la pestaña activa -->
+			<visible>[$EXP[TabMovies]] | !String.IsEmpty(Window(Home).Property(seen_movies))</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[TabMovies]]">Conditional</animation>
+			<include content="Row"><param name="id" value="2301" /><param name="index" value="1" /><param name="tab" value="23" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20386]" /></include>
+			<include content="Row"><param name="id" value="2302" /><param name="index" value="2" /><param name="tab" value="23" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[31003]" /></include>
+			<include content="Row"><param name="id" value="2309" /><param name="index" value="9" /><param name="tab" value="23" /><param name="need" value="1" /><param name="label" value="$LOCALIZE[590]" /></include>
+			<include content="CatalogButton"><param name="id" value="2390" /><param name="label" value="$LOCALIZE[31015]" /><param name="kind" value="movies" /><param name="grid" value="1151" /></include>
+		</control>
+
+		<!-- ===== Mi lista (cuadrícula) ===== -->
+		<control type="panel" id="2401">
+			<left>56</left><top>610</top><width>1864</width><height>470</height>
+			<orientation>vertical</orientation>
+			<onup>9000</onup><onback>SetFocus(9000)</onback>
+			<scrolltime tween="cubic" easing="out">260</scrolltime>
+			<include>TitleClick</include>
+			<visible>[$EXP[TabMyList]]</visible>
+			<itemlayout width="440" height="254"><include>Card</include></itemlayout>
+			<focusedlayout width="440" height="254">
+				<include content="Card"><param name="focused">true</param><param name="list">2401</param></include>
+			</focusedlayout>
+			<content target="videos" sortby="programcount" sortorder="ascending">$VAR[RowPath2401]</content>
+			<content target="videos" sortby="programcount" sortorder="ascending">$VAR[RowPath2401b]</content><!-- sortby: ver Row -->
+		</control>
+		<control type="label">
+			<left>80</left><top>640</top><width>1400</width><height>60</height><font>font13</font><textcolor>grey</textcolor>
+			<label>$LOCALIZE[31017]</label>
+			<visible>[$EXP[TabMyList]] + !Container(2401).IsUpdating + Integer.IsEqual(Container(2401).NumItems,0)</visible>
+		</control>
+
+		<!-- ===== Buscar ===== -->
+		<!-- sin cabecera: la barra va arriba, bajo el menú, y lo que manda son los resultados -->
+		<control type="grouplist" id="2500">
+			<usecontrolcoords>true</usecontrolcoords>
+			<top>150</top><width>1920</width><height>3000</height>
+			<onup>9000</onup><scrolltime tween="cubic" easing="out">260</scrolltime>
+			<visible>[$EXP[TabSearch]]</visible>
+			<control type="button" id="2550">
+				<left>80</left><width>1000</width><height>86</height>
+				<font>font13</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
+				<textoffsetx>40</textoffsetx><aligny>center</aligny>
+				<texturefocus border="31">pill.png</texturefocus>
+				<texturenofocus border="31" colordiffuse="33FFFFFF">pill.png</texturenofocus>
+				<label>$VAR[SearchLabel]</label>
+				<onfocus>SetProperty(row,0,home)</onfocus>
+				<onback>SetFocus(9000)</onback>
+				<!-- el teclado es modal: ClearProperty llega al cerrarlo. La propiedad le pone el título «Buscar».
+				     Empieza vacío: con la búsqueda anterior, lo tecleado se añadía detrás («monomono») -->
+				<onclick>SetProperty(telon_search_kb,1,home)</onclick>
+				<onclick>Skin.Reset(telon.search)</onclick>
+				<onclick>Skin.SetString(telon.search)</onclick>
+				<onclick>ClearProperty(telon_search_kb,home)</onclick>
+			</control>
+			<include content="Row"><param name="id" value="2501" /><param name="index" value="1" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20342]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
+			<include content="Row"><param name="id" value="2502" /><param name="index" value="2" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[36903]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
+			<include content="Row"><param name="id" value="2503" /><param name="index" value="3" /><param name="tab" value="25" /><param name="need" value="0" /><param name="label" value="$LOCALIZE[20360]" /><param name="cond" value="!String.IsEmpty(Skin.String(telon.search))" /></include>
+		</control>
+
+		<!-- ===== Catálogo de Series y Películas (xml/Includes_Catalog.xml): encima de todo, menos la intro ===== -->
+		<include>CatalogView</include>
+
+		<!-- ===== Intro (≈2,8 s): el logo sobre un telón que se abre. Va encima de Inicio, así que
+		     las filas se cargan detrás mientras dura. Solo animaciones: no retrasa nada.
+		     El movimiento arranca con telon_intro_go (al responder Kofin; mínimo 1 s tras abrir Inicio) y no con la ventana:
+		     al arrancar Kodi el reloj de la ventana corre antes del primer fotograma y la intro
+		     se daba por terminada sin llegar a verse. ===== -->
+		<control type="group">
+			<visible>String.IsEmpty(Window(Home).Property(telon_intro_seen)) + !Skin.HasSetting(telon.nointro)</visible>
+			<animation effect="fade" start="100" end="0" delay="1300" time="450" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
+			<control type="image">
+				<width>1920</width><height>1080</height>
+				<texture colordiffuse="FF000000">white.png</texture>
+			</control>
+			<control type="image">
+				<width>962</width><height>1080</height>
+				<texture colordiffuse="FF5E0A10">white.png</texture>
+				<animation effect="slide" end="-962,0" delay="300" time="900" tween="cubic" easing="inout" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
+			</control>
+			<control type="image">
+				<width>962</width><height>1080</height>
+				<texture flipx="true" colordiffuse="CC000000">grad_left.png</texture>
+				<animation effect="slide" end="-962,0" delay="300" time="900" tween="cubic" easing="inout" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
+			</control>
+			<control type="image">
+				<left>958</left><width>962</width><height>1080</height>
+				<texture colordiffuse="FF5E0A10">white.png</texture>
+				<animation effect="slide" end="962,0" delay="300" time="900" tween="cubic" easing="inout" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
+			</control>
+			<control type="image">
+				<left>958</left><width>962</width><height>1080</height>
+				<texture colordiffuse="CC000000">grad_left.png</texture>
+				<animation effect="slide" end="962,0" delay="300" time="900" tween="cubic" easing="inout" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
+			</control>
+			<control type="group">
+				<animation effect="zoom" start="100" end="135" center="960,540" delay="1100" time="650" tween="cubic" easing="in" condition="!String.IsEmpty(Window(Home).Property(telon_intro_go))">Conditional</animation>
+				<control type="image">
+					<left>570</left><top>412</top><width>780</width><height>256</height>
+					<texture>logo.png</texture>
+				</control>
+				<control type="label">
+					<top>690</top><width>1920</width><height>50</height>
+					<font>font12</font><textcolor>grey</textcolor><align>center</align><aligny>center</aligny>
+					<label>$INFO[System.AddonVersion(skin.telon),Telon ]</label>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<include>PopDialog</include>
+	<controls>
+		<include>DialogDim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1500</width><height>900</height>
+			<include content="DialogFrame"><param name="w" value="1500"/><param name="h" value="900"/><param name="heading_id" value="1"/><param name="heading" value=""/></include>
+			<control type="textbox" id="5">
+				<left>44</left><top>100</top><width>1412</width><height>760</height>
+				<font>font13</font><textcolor>text</textcolor><pagecontrol>60</pagecontrol>
+			</control>
+			<control type="scrollbar" id="60">
+				<left>1474</left><top>100</top><width>8</width><height>760</height>
+				<texturesliderbackground colordiffuse="14FFFFFF">white.png</texturesliderbackground>
+				<texturesliderbar colordiffuse="66FFFFFF">white.png</texturesliderbar>
+				<texturesliderbarfocus colordiffuse="accent">white.png</texturesliderbarfocus>
+				<orientation>vertical</orientation>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+	<coordinates><left>1500</left><top>60</top></coordinates>
+	<controls>
+		<control type="image">
+			<width>360</width><height>70</height>
+			<texture border="31" colordiffuse="E61F1F1F">pill.png</texture>
+		</control>
+		<control type="image">
+			<left>22</left><top>17</top><width>36</width><height>36</height>
+			<texture>icon_audio.png</texture>
+		</control>
+		<control type="progress" id="29999">
+			<left>76</left><top>31</top><width>250</width><height>8</height>
+			<texturebg colordiffuse="33FFFFFF">white.png</texturebg>
+			<midtexture colordiffuse="white">white.png</midtexture>
+			<info>Player.Volume</info>
+		</control>
+	</controls>
+</window>

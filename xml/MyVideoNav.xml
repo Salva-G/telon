@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cualquier listado de Kofin (temporadas, episodios, menús): cuadrícula de carátulas o lista.
+     El catálogo de Series y Películas es una capa de Inicio (Includes_Catalog.xml). -->
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<views>50,51</views>
+	<include>FadeWindow</include>
+	<controls>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="bg">white.png</texture>
+		</control>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<aspectratio>scale</aspectratio><fadetime>400</fadetime>
+			<texture background="true" colordiffuse="30FFFFFF">$INFO[ListItem.Art(fanart),,&amp;MaxWidth=960]</texture>
+		</control>
+		<control type="image">
+			<width>1920</width><height>260</height>
+			<texture colordiffuse="bg">grad_top.png</texture>
+		</control>
+		<control type="grouplist">
+			<left>80</left><top>40</top><width>1100</width><height>80</height>
+			<orientation>horizontal</orientation><itemgap>28</itemgap>
+			<control type="label">
+				<width>auto</width><height>80</height>
+				<font>font_title</font>
+				<label>$VAR[CatalogTitle]</label>
+			<textcolor>white</textcolor></control>
+			<control type="label">
+				<width>auto</width><height>80</height>
+				<aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[Container.CurrentItem]$INFO[Container.NumItems, / ]</label>
+			</control>
+		</control>
+
+		<!-- 50: cuadrícula de carátulas -->
+		<control type="panel" id="50">
+			<left>80</left><top>150</top><width>1800</width><height>930</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">260</scrolltime>
+			<viewtype label="Carátulas">icon</viewtype>
+			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(videos)</visible>
+			<itemlayout width="292" height="460">
+				<include>PosterCard</include>
+			</itemlayout>
+			<focusedlayout width="292" height="460">
+				<include content="PosterCard"><param name="focused">true</param><param name="list">50</param></include>
+			</focusedlayout>
+		</control>
+
+		<!-- 51: lista (menús de Kofin, temporadas, episodios, géneros) -->
+		<control type="list" id="51">
+			<left>80</left><top>150</top><width>1760</width><height>930</height>
+			<scrolltime tween="cubic" easing="out">220</scrolltime>
+			<viewtype label="Lista">list</viewtype>
+			<visible>!Container.Content(movies) + !Container.Content(tvshows) + !Container.Content(sets) + !Container.Content(videos)</visible>
+			<itemlayout width="1760" height="132">
+				<include>WideRow</include>
+			</itemlayout>
+			<focusedlayout width="1760" height="132">
+				<control type="image">
+					<width>1760</width><height>124</height>
+					<texture border="16" colordiffuse="26FFFFFF">rounded.png</texture>
+				</control>
+				<include>WideRow</include>
+			</focusedlayout>
+		</control>
+	</controls>
+</window>

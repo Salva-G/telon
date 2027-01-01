@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Catálogo de Series y Películas: una capa de Inicio (Home.xml), no una ventana aparte, para que esté
+     cargado antes de abrirlo (Kodi solo carga las listas de la ventana abierta, e Inicio lo está casi siempre).
+     scripts/hero.py precarga en cada cuadrícula los primeros títulos (telon_cat_pre_*); al entrar,
+     scripts/catalog.py pide todo o lo filtrado (telon_cat_url_*). Mientras llega, Kodi sigue enseñando lo que
+     ya tenía, y al llegar mantiene el foco en la misma carátula.
+     Cuadrículas: 1151 Películas, 1152 Series. La capa se ve si Window(Home).Property(telon_catalog) es
+     movies o tvshows. OK en una carátula abre la ficha: la ventana de Vídeos reproduciría.
+     Sagas: salen en la cuadrícula de Películas (catalog.py, show_sets); OK en una enseña sus películas. -->
+<includes>
+	<expression name="CatalogOpen">!String.IsEmpty(Window(Home).Property(telon_catalog))</expression>
+	<expression name="CatalogMovies">String.IsEqual(Window(Home).Property(telon_catalog),movies)</expression>
+	<expression name="CatalogSeries">String.IsEqual(Window(Home).Property(telon_catalog),tvshows)</expression>
+	<!-- Al abrir se borra telon_cat_kind: los textos de los filtros esperan a que catalog.py ponga los de ahora -->
+	<expression name="CatalogLabels">!String.IsEmpty(Window(Home).Property(telon_cat_kind))</expression>
+
+	<!-- Viendo las sagas, una de ellas o lo de una persona del reparto -->
+	<expression name="CatalogSets">[$EXP[CatalogMovies]] + !String.IsEmpty(Window(Home).Property(telon_cat_sets))</expression>
+
+	<!-- Página de una persona: telon_cat_wait mientras llega lo suyo. La cuadrícula aún tiene lo anterior: no se
+	     ve, y el foco espera en el botón 1169 (catalog.py, show_person) -->
+	<expression name="CatalogPerson">[$EXP[CatalogMovies]] + String.IsEqual(Window(Home).Property(telon_cat_sets),person)</expression>
+	<expression name="CatalogWait">[$EXP[CatalogMovies]] + !String.IsEmpty(Window(Home).Property(telon_cat_wait))</expression>
+
+	<!-- Ruta de cada cuadrícula: lo que pidió catalog.py al entrar o al filtrar; si no, la precarga -->
+	<variable name="CatalogPath1151">
+		<value condition="!String.IsEmpty(Window(Home).Property(telon_cat_url_movies))">$INFO[Window(Home).Property(telon_cat_url_movies)]</value>
+		<value>$INFO[Window(Home).Property(telon_cat_pre_movies)]</value>
+	</variable>
+	<variable name="CatalogPath1152">
+		<value condition="!String.IsEmpty(Window(Home).Property(telon_cat_url_tvshows))">$INFO[Window(Home).Property(telon_cat_url_tvshows)]</value>
+		<value>$INFO[Window(Home).Property(telon_cat_pre_tvshows)]</value>
+	</variable>
+	<variable name="CatalogHeader">
+		<value condition="[$EXP[CatalogLabels]]">$INFO[Window(Home).Property(telon_cat_title)]</value>
+		<value condition="[$EXP[CatalogMovies]]">$LOCALIZE[20342]</value>
+		<value>$LOCALIZE[36903]</value>
+	</variable>
+	<variable name="CatalogSetsLabel">
+		<value condition="[$EXP[CatalogSets]]">$LOCALIZE[20342]</value>
+		<value>$LOCALIZE[31048]</value>
+	</variable>
+	<variable name="CatalogFanart">
+		<value condition="[$EXP[CatalogWait]]"></value>
+		<value condition="[$EXP[CatalogMovies]]">$INFO[Container(1151).ListItem.Art(fanart),,&amp;MaxWidth=960]</value>
+		<value>$INFO[Container(1152).ListItem.Art(fanart),,&amp;MaxWidth=960]</value>
+	</variable>
+	<variable name="CatalogCount">
+		<value condition="[$EXP[CatalogWait]]"></value>
+		<value condition="[$EXP[CatalogMovies]]">$INFO[Container(1151).CurrentItem]$INFO[Container(1151).NumItems, / ]</value>
+		<value>$INFO[Container(1152).CurrentItem]$INFO[Container(1152).NumItems, / ]</value>
+	</variable>
+
+	<!-- Atrás: cierra el catálogo y vuelve a su pestaña. Si quedó filtrado (telon_cat_filtered_*, lo pone
+	     catalog.py), la cuadrícula vuelve a pedir todo (telon_cat_full_*) mientras se está en Inicio, para no
+	     ver lo filtrado al entrar otra vez. En las sagas, Atrás sube un nivel (catalog.py, back). -->
+	<include name="CatalogBack">
+		<onback condition="[$EXP[CatalogMovies]] + ![$EXP[CatalogSets]]">SetFocus(9003)</onback>
+		<onback condition="[$EXP[CatalogSeries]]">SetFocus(9002)</onback>
+		<onback condition="[$EXP[CatalogMovies]] + ![$EXP[CatalogSets]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_movies))">SetProperty(telon_cat_url_movies,$INFO[Window(Home).Property(telon_cat_full_movies)],home)</onback>
+		<onback condition="[$EXP[CatalogSeries]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_tvshows))">SetProperty(telon_cat_url_tvshows,$INFO[Window(Home).Property(telon_cat_full_tvshows)],home)</onback>
+		<onback condition="[$EXP[CatalogMovies]] + ![$EXP[CatalogSets]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_movies))">SetProperty(telon_cat_by_movies,$INFO[Window(Home).Property(telon_cat_defby_movies)],home)</onback>
+		<onback condition="[$EXP[CatalogMovies]] + ![$EXP[CatalogSets]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_movies))">SetProperty(telon_cat_order_movies,$INFO[Window(Home).Property(telon_cat_deforder_movies)],home)</onback>
+		<onback condition="[$EXP[CatalogMovies]] + ![$EXP[CatalogSets]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_movies))">SetProperty(telon_cat_limit_movies,10000,home)</onback>
+		<onback condition="[$EXP[CatalogSeries]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_tvshows))">SetProperty(telon_cat_by_tvshows,dateadded,home)</onback>
+		<onback condition="[$EXP[CatalogSeries]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_tvshows))">SetProperty(telon_cat_order_tvshows,descending,home)</onback>
+		<onback condition="[$EXP[CatalogSeries]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_tvshows))">SetProperty(telon_cat_limit_tvshows,10000,home)</onback>
+		<onback condition="![$EXP[CatalogSets]]">ClearProperty(telon_catalog,home)</onback>
+		<onback condition="[$EXP[CatalogSets]]">RunScript(special://skin/scripts/catalog.py,back)</onback>
+	</include>
+
+	<include name="CatalogGrid">
+		<control type="panel" id="$PARAM[id]">
+			<left>80</left><top>220</top><width>1800</width><height>860</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">260</scrolltime>
+			<onup>1160</onup>
+			<include>TitleClick</include>
+			<onclick condition="String.IsEqual(ListItem.DBType,set)">RunScript(special://skin/scripts/catalog.py,set)</onclick>
+			<include>CatalogBack</include>
+			<!-- Siempre «visible», para que Kodi la cargue; si no es el catálogo abierto, transparente y fuera
+			     de la pantalla (así el ratón no la encuentra encima de Inicio) -->
+			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(telon_catalog),$PARAM[kind])">Conditional</animation>
+			<animation effect="slide" end="0,3000" time="0" condition="!String.IsEqual(Window(Home).Property(telon_catalog),$PARAM[kind])">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="0" condition="[$EXP[CatalogWait]]">Conditional</animation>
+			<itemlayout width="292" height="460">
+				<include>PosterCard</include>
+			</itemlayout>
+			<focusedlayout width="292" height="460">
+				<include content="PosterCard"><param name="focused">true</param><param name="list">$PARAM[id]</param></include>
+			</focusedlayout>
+			<content target="videos" browse="never" limit="$INFO[Window(Home).Property(telon_cat_limit_$PARAM[kind])]" sortby="$INFO[Window(Home).Property(telon_cat_by_$PARAM[kind])]" sortorder="$INFO[Window(Home).Property(telon_cat_order_$PARAM[kind])]">$VAR[CatalogPath$PARAM[id]]</content><!-- Kofin no ordena: lo hace Kodi (catalog.py, order_props) -->
+		</control>
+	</include>
+
+	<include name="CatalogView">
+		<control type="group">
+			<visible>[$EXP[CatalogOpen]]</visible>
+			<control type="image">
+				<width>1920</width><height>1080</height>
+				<texture colordiffuse="bg">white.png</texture>
+			</control>
+			<control type="image">
+				<width>1920</width><height>1080</height>
+				<aspectratio>scale</aspectratio><fadetime>400</fadetime>
+				<texture background="true" colordiffuse="30FFFFFF">$VAR[CatalogFanart]</texture>
+			</control>
+			<control type="image">
+				<width>1920</width><height>260</height>
+				<texture colordiffuse="bg">grad_top.png</texture>
+			</control>
+			<control type="grouplist">
+				<left>80</left><top>40</top><width>1100</width><height>80</height>
+				<orientation>horizontal</orientation><itemgap>28</itemgap>
+				<control type="label">
+					<width>auto</width><height>80</height>
+					<font>font_title</font>
+					<label>$VAR[CatalogHeader]</label>
+				<textcolor>white</textcolor></control>
+				<control type="label">
+					<width>auto</width><height>80</height>
+					<aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+					<label>$VAR[CatalogCount]</label>
+				</control>
+				<!-- Cargando (todo el catálogo tras la precarga, o un filtro): discreto, junto al contador -->
+				<control type="image">
+					<width>40</width><height>80</height><aspectratio>keep</aspectratio>
+					<texture colordiffuse="accent">spinner.png</texture>
+					<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+					<visible>[$EXP[CatalogWait]] | [[$EXP[CatalogMovies]] + Container(1151).IsUpdating] | [[$EXP[CatalogSeries]] + Container(1152).IsUpdating]</visible>
+				</control>
+			</control>
+
+			<!-- Filtros: género, edad (solo Películas), vistas, orden y sentido, como los desplegables de Netflix -->
+			<control type="grouplist" id="1160">
+				<left>80</left><top>136</top><width>1760</width><height>48</height>
+				<orientation>horizontal</orientation><itemgap>12</itemgap>
+				<ondown condition="[$EXP[CatalogMovies]]">1151</ondown>
+				<ondown condition="[$EXP[CatalogSeries]]">1152</ondown>
+				<onup>1167</onup>
+				<visible allowhiddenfocus="true">[$EXP[CatalogLabels]]</visible>
+				<include content="CatalogPill"><param name="id" value="1161" /><param name="label" value="$LOCALIZE[515]: $INFO[Window(Home).Property(telon_cat_genre)]" /><param name="action" value="genre" /><param name="visible" value="![$EXP[CatalogSets]]" /></include>
+				<include content="CatalogPill"><param name="id" value="1163" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_age_label)]" /><param name="action" value="age" /><param name="visible" value="[$EXP[CatalogMovies]] + ![$EXP[CatalogSets]]" /></include>
+				<include content="CatalogPill"><param name="id" value="1166" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_unwatched_label)]" /><param name="action" value="unwatched" /><param name="visible" value="![$EXP[CatalogSets]]" /></include>
+				<include content="CatalogPill"><param name="id" value="1162" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_sort_label)]" /><param name="action" value="sort" /><param name="visible" value="![$EXP[CatalogSets]]" /></include>
+				<include content="CatalogPill"><param name="id" value="1164" /><param name="label" value="$INFO[Window(Home).Property(telon_cat_dir_label)]" /><param name="action" value="dir" /><param name="visible" value="![$EXP[CatalogSets]]" /></include>
+				<include content="CatalogPill"><param name="id" value="1168" /><param name="label" value="$VAR[CatalogSetsLabel]" /><param name="action" value="sets" /><param name="visible" value="[$EXP[CatalogMovies]] + ![$EXP[CatalogPerson]]" /></include>
+			</control>
+
+			<!-- Sin dibujo: guarda el foco en la página de una persona hasta que llega lo suyo (o si no hay nada) -->
+			<control type="button" id="1169">
+				<left>0</left><top>0</top><width>1</width><height>1</height>
+				<texturefocus /><texturenofocus /><label />
+				<include>CatalogBack</include>
+				<visible>[$EXP[CatalogPerson]]</visible>
+			</control>
+
+			<!-- «Sorpréndeme»: arriba a la derecha, siempre visible aunque la fila de filtros no quepa -->
+			<control type="grouplist">
+				<right>80</right><top>56</top><width>600</width><height>48</height>
+				<orientation>horizontal</orientation><align>right</align>
+				<ondown>1160</ondown>
+				<include content="CatalogPill"><param name="id" value="1167" /><param name="label" value="$LOCALIZE[31039]" /><param name="action" value="surprise" /><param name="visible" value="![$EXP[CatalogSets]]" /></include>
+			</control>
+		</control>
+
+		<include content="CatalogGrid"><param name="id" value="1151" /><param name="kind" value="movies" /></include>
+		<include content="CatalogGrid"><param name="id" value="1152" /><param name="kind" value="tvshows" /></include>
+
+		<!-- Sin resultados: con retraso, para que no asome mientras empieza a cargar -->
+		<control type="label">
+			<left>80</left><top>500</top><width>1760</width><height>60</height>
+			<align>center</align><font>font13</font><textcolor>grey</textcolor>
+			<label>$LOCALIZE[31041]</label>
+			<visible>[[$EXP[CatalogMovies]] + ![$EXP[CatalogWait]] + !Container(1151).IsUpdating + Integer.IsEqual(Container(1151).NumItems,0)] | [[$EXP[CatalogSeries]] + !Container(1152).IsUpdating + Integer.IsEqual(Container(1152).NumItems,0)]</visible>
+			<animation effect="fade" start="0" end="100" time="200" delay="2500">Visible</animation>
+		</control>
+	</include>
+</includes>

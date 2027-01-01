@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Ficha de detalle. Reproducir deja la ruta en telon_play y scripts/hero.py la abre, reanudando si estaba empezada. En series muestra temporadas y episodios
+	leyendo la ruta de carpeta que entrega Kofin.
+-->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<onload>ClearProperty(telon_play_wait,home)</onload>
+	<onload condition="!String.IsEqual(ListItem.DBType,tvshow)">SetFocus(100)</onload><!-- Kodi recordaría el último botón usado -->
+	<include>FadeWindow</include>
+	<controls>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="bg">white.png</texture>
+		</control>
+		<control type="image">
+			<left>560</left><width>1360</width><height>1080</height>
+			<aspectratio>scale</aspectratio><fadetime>300</fadetime>
+			<texture background="true">$INFO[ListItem.Art(fanart),,&amp;MaxWidth=1280]</texture>
+			<animation effect="zoom" start="104" end="100" center="auto" time="900" tween="cubic" easing="out">WindowOpen</animation>
+		</control>
+		<control type="image">
+			<left>560</left><width>900</width><height>1080</height>
+			<texture colordiffuse="bg">grad_left.png</texture>
+		</control>
+		<control type="image">
+			<top>400</top><width>1920</width><height>680</height>
+			<texture colordiffuse="bg">grad_bottom.png</texture>
+		</control>
+
+		<!-- Detalle del episodio enfocado (sustituye a la sinopsis de la serie) -->
+		<control type="group">
+			<left>100</left><top>380</top>
+			<visible>Control.HasFocus(5002)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="label">
+				<width>1600</width><height>56</height><font>font16_b</font>
+				<label>$INFO[Container(5002).ListItem.Episode,,. ]$INFO[Container(5002).ListItem.Title]</label>
+			<textcolor>white</textcolor></control>
+			<control type="label">
+				<top>60</top><width>1600</width><height>40</height><font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[Container(5002).ListItem.Duration(mins),, $LOCALIZE[31001]]$INFO[Container(5002).ListItem.Premiered,  ·  ]</label>
+			</control>
+			<control type="textbox">
+				<top>110</top><width>1100</width><height>200</height><font>font13</font><textcolor>text</textcolor>
+				<label>$INFO[Container(5002).ListItem.Plot]</label>
+			</control>
+		</control>
+
+		<control type="group">
+			<left>100</left><top>90</top>
+			<visible>!Control.HasFocus(5002)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<animation effect="slide" start="-40,0" end="0,0" time="350" tween="cubic" easing="out">WindowOpen</animation>
+			<control type="image">
+				<width>700</width><height>200</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[ListItem.Art(clearlogo),,&amp;MaxWidth=700]</texture>
+			</control>
+			<control type="textbox">
+				<width>1100</width><height>200</height><aligny>bottom</aligny>
+				<font>font_hero</font>
+				<label>$VAR[InfoTitle]</label>
+				<visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+			<textcolor>white</textcolor></control>
+			<control type="grouplist">
+				<top>226</top><width>1200</width><height>44</height>
+				<orientation>horizontal</orientation><itemgap>18</itemgap>
+				<control type="label">
+					<width>auto</width><height>44</height><font>font13_b</font><textcolor>green</textcolor>
+					<label>$INFO[ListItem.Season,T]$INFO[ListItem.Episode,:E]$INFO[ListItem.Title, ]</label>
+					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+				</control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Year]</label><textcolor>white</textcolor></control>
+				<control type="label"><width>auto</width><height>44</height><font>font12</font><label>$INFO[ListItem.Mpaa]</label><textcolor>white</textcolor></control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Duration(mins),, $LOCALIZE[31001]]</label><textcolor>white</textcolor></control>
+				<control type="label">
+					<width>auto</width><height>44</height><font>font13</font>
+					<label>$INFO[ListItem.Property(TotalSeasons),, $LOCALIZE[33054]]</label>
+					<visible>Integer.IsGreater(ListItem.Property(TotalSeasons),1)</visible>
+				<textcolor>white</textcolor></control>
+				<control type="image">
+					<width>30</width><height>44</height><aspectratio>keep</aspectratio>
+					<texture colordiffuse="FFF5C518">icon_star.png</texture>
+					<visible>!String.IsEmpty(ListItem.Rating)</visible>
+				</control>
+				<control type="label"><width>auto</width><height>44</height><font>font13</font><label>$INFO[ListItem.Rating]</label><textcolor>white</textcolor></control>
+				<control type="label"><width>auto</width><height>44</height><font>font12</font><textcolor>grey</textcolor><label>$INFO[ListItem.VideoResolution,,p]</label></control>
+			</control>
+			<control type="textbox">
+				<top>284</top><width>900</width><height>170</height>
+				<font>font13</font><textcolor>text</textcolor>
+				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
+				<label>$INFO[ListItem.Plot]</label>
+			</control>
+			<control type="label">
+				<top>460</top><width>900</width><height>36</height>
+				<font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[ListItem.Genre,$LOCALIZE[135]: ]</label>
+			</control>
+			<control type="label">
+				<top>498</top><width>900</width><height>36</height>
+				<font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[ListItem.Director,$LOCALIZE[20339]: ]</label>
+			</control>
+		</control>
+
+		<!-- Botones -->
+		<control type="grouplist" id="9000">
+			<left>100</left><top>644</top><width>1700</width><height>56</height>
+			<orientation>horizontal</orientation><itemgap>14</itemgap>
+			<ondown condition="$EXP[SeasonsReady]">5001</ondown>
+			<ondown condition="$EXP[CastReady] + ![$EXP[SagaReady]]">5003</ondown>
+			<ondown condition="$EXP[CastReady] + $EXP[SagaReady]">5013</ondown>
+			<ondown condition="![$EXP[CastReady]] + $EXP[SagaReady]">5014</ondown>
+			<visible allowhiddenfocus="true">!Control.HasFocus(5002)</visible>
+			<include content="PillButton">
+				<param name="id" value="100" />
+				<param name="label" value="$VAR[PlayLabel]" />
+				<param name="onclick" value="SetProperty(telon_play,$INFO[ListItem.FileNameAndPath],home)" />
+				<param name="onclick2" value="SetProperty(telon_play_wait,1,home)" />
+				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow)" />
+			</include>
+			<!-- Empezada: además de Reanudar, desde el principio (auto_resume=0 lo lee scripts/hero.py) -->
+			<include content="PillButton">
+				<param name="id" value="103" /><param name="label" value="$LOCALIZE[12021]" />
+				<param name="onclick" value="SetProperty(telon_play,$INFO[ListItem.FileNameAndPath]&amp;auto_resume=0,home)" />
+				<param name="onclick2" value="SetProperty(telon_play_wait,1,home)" />
+				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)" />
+			</include>
+			<include content="PillButton">
+				<param name="id" value="101" /><param name="label" value="$LOCALIZE[20410]" />
+				<param name="onclick" value="SetProperty(telon_trailer_play,1,home)" />
+				<param name="visible" value="$EXP[MovieReady] + !String.IsEmpty(Window(Home).Property(telon_trailer))" />
+			</include>
+			<include content="PillButton">
+				<param name="id" value="102" /><param name="label" value="$LOCALIZE[22082]" />
+				<param name="onclick" value="RunScript(special://skin/scripts/mas.py)" />
+				<param name="visible" value="!String.IsEmpty(ListItem.Property(kofin.id))" />
+			</include>
+		</control>
+
+		<!-- Tras pulsar Reproducir: tarda unos segundos en arrancar el vídeo. La ficha se queda
+		     con un indicador y hero.py la cierra cuando empieza (antes se cerraba y se veía Inicio) -->
+		<control type="group">
+			<right>100</right><top>634</top><width>400</width><height>76</height>
+			<visible>!String.IsEmpty(Window(Home).Property(telon_play_wait))</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="image">
+				<right>0</right><top>8</top><width>60</width><height>60</height>
+				<texture colordiffuse="accent">spinner.png</texture>
+				<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+			</control>
+			<control type="label">
+				<right>80</right><width>320</width><height>76</height>
+				<align>right</align><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+				<label>$LOCALIZE[31046]</label>
+			</control>
+		</control>
+
+		<!-- Películas: reparto y equipo, con datos que deja scripts/hero.py (movie_details) en propiedades de Inicio.
+		     En el mismo sitio, las películas de la misma saga. Si la hay, los rótulos son pestañas -->
+		<control type="grouplist">
+			<left>76</left><top>714</top><width>1724</width><height>56</height>
+			<orientation>horizontal</orientation>
+			<onup>9000</onup>
+			<include content="InfoTab">
+				<param name="id" value="5013" /><param name="label" value="$LOCALIZE[206]" /><param name="ready" value="$EXP[CastReady]" />
+				<param name="other" value="$EXP[SagaShown]" /><param name="ondown" value="SetFocus(5003)" />
+			</include>
+			<include content="InfoTab">
+				<param name="id" value="5014" /><param name="label" value="$LOCALIZE[31049]" /><param name="ready" value="$EXP[SagaReady]" />
+				<param name="other" value="![$EXP[SagaShown]]" /><param name="ondown" value="SetFocus(5004,0,absolute)" />
+			</include>
+		</control>
+		<control type="list" id="5003">
+			<left>94</left><top>774</top><width>1720</width><height>290</height>
+			<orientation>horizontal</orientation>
+			<onup condition="$EXP[SagaReady]">5013</onup>
+			<onup condition="![$EXP[SagaReady]]">9000</onup>
+			<scrolltime tween="cubic" easing="out">240</scrolltime>
+			<visible>$EXP[CastReady]</visible>
+			<animation effect="fade" start="100" end="0" time="150" condition="$EXP[SagaShown]">Conditional</animation>
+			<itemlayout width="191" height="290"><include content="SmallCard"><param name="list">5003</param></include></itemlayout>
+			<focusedlayout width="191" height="290">
+				<include content="SmallCard"><param name="list">5003</param><param name="color">white</param><param name="scroll">true</param></include>
+			</focusedlayout>
+			<content>
+				<include content="CastItem"><param name="n">1</param></include>
+				<include content="CastItem"><param name="n">2</param></include>
+				<include content="CastItem"><param name="n">3</param></include>
+				<include content="CastItem"><param name="n">4</param></include>
+				<include content="CastItem"><param name="n">5</param></include>
+				<include content="CastItem"><param name="n">6</param></include>
+				<include content="CastItem"><param name="n">7</param></include>
+				<include content="CastItem"><param name="n">8</param></include>
+				<include content="CastItem"><param name="n">9</param></include>
+				<include content="CastItem"><param name="n">10</param></include>
+				<include content="CastItem"><param name="n">11</param></include>
+				<include content="CastItem"><param name="n">12</param></include>
+				<include content="CastItem"><param name="n">13</param></include>
+				<include content="CastItem"><param name="n">14</param></include>
+				<include content="CastItem"><param name="n">15</param></include>
+				<include content="CastItem"><param name="n">16</param></include>
+				<include content="CastItem"><param name="n">17</param></include>
+				<include content="CastItem"><param name="n">18</param></include>
+				<include content="CastItem"><param name="n">19</param></include>
+				<include content="CastItem"><param name="n">20</param></include>
+			</content>
+		</control>
+		<!-- Transparente, no oculta: Kodi no recoge lo que llega a una lista oculta -->
+		<control type="list" id="5004">
+			<left>94</left><top>774</top><width>1720</width><height>290</height>
+			<orientation>horizontal</orientation>
+			<onup>5014</onup>
+			<scrolltime tween="cubic" easing="out">240</scrolltime>
+			<onclick>RunScript(special://skin/scripts/saga.py)</onclick>
+			<visible>String.IsEqual(ListItem.DBType,movie)</visible>
+			<animation effect="fade" start="100" end="0" time="150" condition="![$EXP[SagaShown]]">Conditional</animation>
+			<itemlayout width="191" height="290">
+				<include content="SmallCard"><param name="list">5004</param><param name="art">poster</param><param name="label2">$INFO[ListItem.Year]</param></include>
+			</itemlayout>
+			<focusedlayout width="191" height="290">
+				<include content="SmallCard"><param name="list">5004</param><param name="art">poster</param><param name="label2">$INFO[ListItem.Year]</param><param name="color">white</param><param name="scroll">true</param></include>
+			</focusedlayout>
+			<content target="videos" sortby="year" sortorder="ascending">$VAR[SagaPath]</content>
+		</control>
+
+		<!-- Series: temporadas + episodios -->
+		<control type="list" id="5001">
+			<left>100</left><top>720</top><width>1720</width><height>60</height>
+			<orientation>horizontal</orientation>
+			<onup>9000</onup><ondown condition="$EXP[EpisodesReady]">5002</ondown>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<visible>String.IsEqual(ListItem.DBType,tvshow)</visible>
+			<!-- Transparente, no oculto: Kodi no recoge lo que llega a una lista oculta -->
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[SeasonsReady]]">Conditional</animation>
+			<itemlayout width="230" height="60">
+				<control type="label">
+					<width>210</width><height>56</height><align>center</align><aligny>center</aligny>
+					<font>font12_b</font><textcolor>grey</textcolor><label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="230" height="60">
+				<control type="image">
+					<width>210</width><height>56</height>
+					<texture border="27">pill.png</texture>
+					<visible>Control.HasFocus(5001)</visible>
+				</control>
+				<control type="image">
+					<left>40</left><top>50</top><width>130</width><height>5</height>
+					<texture colordiffuse="accent">white.png</texture>
+					<visible>!Control.HasFocus(5001)</visible>
+				</control>
+				<control type="label">
+					<width>210</width><height>56</height><align>center</align><aligny>center</aligny>
+					<font>font12_b</font><textcolor>white</textcolor><label>$INFO[ListItem.Label]</label>
+					<visible>!Control.HasFocus(5001)</visible>
+				</control>
+				<control type="label">
+					<width>210</width><height>56</height><align>center</align><aligny>center</aligny>
+					<font>font12_b</font><textcolor>FF000000</textcolor><label>$INFO[ListItem.Label]</label>
+					<visible>Control.HasFocus(5001)</visible>
+				</control>
+			</focusedlayout>
+			<!-- Solo en series: Kodi pide el contenido aunque la lista esté oculta, y en una película
+			     la ruta es la de reproducir y la lanzaría -->
+			<content target="videos">$VAR[InfoSeasonsPath]</content>
+		</control>
+		<control type="fixedlist" id="5002">
+			<left>100</left><top>780</top><width>1820</width><height>300</height>
+			<orientation>horizontal</orientation>
+			<focusposition>0</focusposition><movement>0</movement>
+			<onup>5001</onup>
+			<scrolltime tween="cubic" easing="out">240</scrolltime>
+			<onclick>SetProperty(telon_play,$INFO[ListItem.FileNameAndPath],home)</onclick>
+			<onclick>SetProperty(telon_play_wait,1,home)</onclick>
+			<visible>String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Container(5001).ListItem.DBType,season)</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="![$EXP[EpisodesReady]]">Conditional</animation>
+			<itemlayout width="400" height="256"><include>EpisodeCard</include></itemlayout>
+			<focusedlayout width="400" height="256">
+				<include content="EpisodeCard"><param name="focused">true</param><param name="list">5002</param></include>
+			</focusedlayout>
+			<content target="videos">$INFO[Container(5001).ListItem.FolderPath]</content>
+		</control>
+		<control type="image">
+			<left>100</left><top>850</top><width>60</width><height>60</height>
+			<texture colordiffuse="accent">spinner.png</texture>
+			<visible>String.IsEqual(ListItem.DBType,tvshow) + ![$EXP[EpisodesReady]] + [Container(5001).IsUpdating | Container(5002).IsUpdating]</visible>
+			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+		</control>
+	</controls>
+</window>

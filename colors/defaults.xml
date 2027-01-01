@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<color name="bg">FF141414</color>
+	<color name="panel">FF1F1F1F</color>
+	<color name="card">FF2A2A2A</color>
+	<color name="accent">FFE50914</color>
+	<color name="white">FFFFFFFF</color>
+	<color name="text">FFE5E5E5</color>
+	<color name="grey">FFA3A3A3</color>
+	<color name="dim">66FFFFFF</color>
+	<color name="shade">B3000000</color>
+	<color name="green">FF46D369</color>
+	<color name="invisible">00FFFFFF</color>
+</colors>

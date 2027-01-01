@@ -1,0 +1,241 @@
+# Telon - Español
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_es\n"
+
+msgctxt "#31000"
+msgid "My list"
+msgstr "Mi lista"
+
+msgctxt "#31001"
+msgid "min"
+msgstr "min"
+
+msgctxt "#31002"
+msgid "Skin settings"
+msgstr "Ajustes del skin"
+
+msgctxt "#31003"
+msgid "Movies in progress"
+msgstr "Películas a medias"
+
+msgctxt "#31004"
+msgid "Recommended for you"
+msgstr "Recomendado para ti"
+
+msgctxt "#31005"
+msgid "Recommended"
+msgstr "Recomendadas"
+
+msgctxt "#31006"
+msgid "Top rated"
+msgstr "Las más valoradas"
+
+msgctxt "#31007"
+msgid "Shows to discover"
+msgstr "Series para descubrir"
+
+msgctxt "#31008"
+msgid "Movies for tonight"
+msgstr "Películas para esta noche"
+
+msgctxt "#31009"
+msgid "To discover"
+msgstr "Para descubrir"
+
+msgctxt "#31010"
+msgid "Shows with new episodes"
+msgstr "Series con episodios nuevos"
+
+msgctxt "#31011"
+msgid "Action"
+msgstr "Acción"
+
+msgctxt "#31012"
+msgid "Comedy"
+msgstr "Comedia"
+
+msgctxt "#31013"
+msgid "Science fiction"
+msgstr "Ciencia ficción"
+
+msgctxt "#31014"
+msgid "Animation"
+msgstr "Animación"
+
+msgctxt "#31015"
+msgid "See all movies"
+msgstr "Ver todas las películas"
+
+msgctxt "#31016"
+msgid "See all TV shows"
+msgstr "Ver todas las series"
+
+msgctxt "#31017"
+msgid "Your list is empty. Add favourites from an item's page (More...)."
+msgstr "Aún no tienes nada en Mi lista. Márcalo como favorito desde la ficha (Más...)."
+
+msgctxt "#31018"
+msgid "Movies, TV shows and episodes from your Jellyfin server"
+msgstr "Películas, series y episodios de tu servidor Jellyfin"
+
+msgctxt "#31019"
+msgid "Type a title, actor or genre…"
+msgstr "Escribe un título, actor o género…"
+
+msgctxt "#31020"
+msgid "Results for"
+msgstr "Resultados para"
+
+msgctxt "#31021"
+msgid "Change"
+msgstr "Cambiar"
+
+msgctxt "#31022"
+msgid "Back 10 s"
+msgstr "Retroceder 10 s"
+
+msgctxt "#31023"
+msgid "Forward 10 s"
+msgstr "Avanzar 10 s"
+
+msgctxt "#31024"
+msgid "Play / pause"
+msgstr "Reproducir / pausa"
+
+msgctxt "#31025"
+msgid "Exit video"
+msgstr "Salir del vídeo"
+
+msgctxt "#31026"
+msgid "You're watching"
+msgstr "Estás viendo"
+
+msgctxt "#31027"
+msgid "Server, user, cache"
+msgstr "Servidor, usuario, caché"
+
+msgctxt "#31028"
+msgid "Hide genre rows in Movies (fewer requests, faster start)"
+msgstr "Ocultar las filas por género en Películas (menos peticiones, inicio más rápido)"
+
+msgctxt "#31029"
+msgid "Clear last search"
+msgstr "Borrar la última búsqueda"
+
+msgctxt "#31030"
+msgid "Age"
+msgstr "Edad"
+
+msgctxt "#31031"
+msgid "All ages"
+msgstr "Todas las edades"
+
+msgctxt "#31032"
+msgid "All audiences"
+msgstr "Todos los públicos"
+
+msgctxt "#31033"
+msgid "Up to {0} years"
+msgstr "Hasta {0} años"
+
+msgctxt "#31034"
+msgid "Decade"
+msgstr "Década"
+
+msgctxt "#31035"
+msgid "{0}s"
+msgstr "Años {0}"
+
+msgctxt "#31036"
+msgid "Before {0}"
+msgstr "Antes de {0}"
+
+msgctxt "#31037"
+msgid "Watched: all"
+msgstr "Vistas: todas"
+
+msgctxt "#31038"
+msgid "Unwatched only"
+msgstr "Solo no vistas"
+
+msgctxt "#31039"
+msgid "Surprise me"
+msgstr "Sorpréndeme"
+
+msgctxt "#31040"
+msgid "All"
+msgstr "Todas"
+
+msgctxt "#31041"
+msgid "Nothing matches the chosen filters"
+msgstr "Nada cumple los filtros elegidos"
+
+msgctxt "#31042"
+msgid "More info"
+msgstr "Más información"
+
+msgctxt "#31043"
+msgid "Show the intro on startup"
+msgstr "Mostrar la intro al arrancar"
+
+msgctxt "#31044"
+msgid "Continue watching"
+msgstr "Continuar viendo"
+
+msgctxt "#31045"
+msgid "Ends at"
+msgstr "Termina a las"
+
+msgctxt "#31046"
+msgid "Loading video…"
+msgstr "Cargando el vídeo…"
+
+msgctxt "#31047"
+msgid "Producer"
+msgstr "Producción"
+
+msgctxt "#31048"
+msgid "Collections"
+msgstr "Sagas"
+
+msgctxt "#31049"
+msgid "From the same collection"
+msgstr "De la misma saga"
+
+msgctxt "#31050"
+msgid "Add to My list"
+msgstr "Añadir a Mi lista"
+
+msgctxt "#31051"
+msgid "Remove from My list"
+msgstr "Quitar de Mi lista"
+
+msgctxt "#31052"
+msgid "Could not reach the server"
+msgstr "No se ha podido conectar con el servidor"
+
+msgctxt "#31053"
+msgid "Keep the intro until Kofin connects"
+msgstr "Mantener la intro hasta que conecte Kofin"
+
+msgctxt "#31054"
+msgid "Selecting a movie plays it (off: opens its page)"
+msgstr "Al pulsar una película, reproducirla (si no, abre su ficha)"
+
+msgctxt "#31055"
+msgid "Show the cast"
+msgstr "Mostrar el reparto"
+
+msgctxt "#31056"
+msgid "Show My list"
+msgstr "Mostrar Mi lista"
+
+msgctxt "#31057"
+msgid "Default movie order"
+msgstr "Orden predeterminado de las películas"
+
+msgctxt "#31058"
+msgid "Keep the last search"
+msgstr "Conservar la última búsqueda"

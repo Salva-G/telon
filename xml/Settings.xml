@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<include>FadeWindow</include>
+	<controls>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="bg">white.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left><top>40</top><width>1400</width><height>80</height>
+			<font>font_title</font><label>$LOCALIZE[5]</label>
+		<textcolor>white</textcolor></control>
+		<control type="list" id="9000">
+			<left>80</left><top>160</top><width>900</width><height>880</height>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<include content="SimpleItem"><param name="w" value="900" /><param name="list" value="9000" /></include>
+			<content>
+				<item><label>Kofin</label><label2>$LOCALIZE[31027]</label2><onclick>Addon.OpenSettings(plugin.video.kofin)</onclick></item>
+				<item><label>Telon</label><label2>$LOCALIZE[31002]</label2><onclick>ActivateWindow(SkinSettings)</onclick></item>
+				<item><label>$LOCALIZE[14200]</label><onclick>ActivateWindow(PlayerSettings)</onclick></item>
+				<item><label>$LOCALIZE[14211]</label><onclick>ActivateWindow(MediaSettings)</onclick></item>
+				<item><label>$LOCALIZE[14206]</label><onclick>ActivateWindow(InterfaceSettings)</onclick></item>
+				<item><label>$LOCALIZE[14036]</label><onclick>ActivateWindow(ServiceSettings)</onclick></item>
+				<item><label>$LOCALIZE[13000]</label><onclick>ActivateWindow(SystemSettings)</onclick></item>
+				<item><label>$LOCALIZE[24001]</label><onclick>ActivateWindow(AddonBrowser)</onclick></item>
+			</content>
+		</control>
+	</controls>
+</window>
