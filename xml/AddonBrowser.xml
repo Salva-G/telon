@@ -14,7 +14,7 @@
 		<textcolor>white</textcolor></control>
 		<control type="list" id="50">
 			<left>80</left><top>150</top><width>1760</width><height>900</height>
-			<viewtype label="Lista">list</viewtype>
+			<viewtype label="535">list</viewtype>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
 			<itemlayout width="1760" height="110">
 				<control type="image"><left>14</left><top>10</top><width>90</width><height>90</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control>

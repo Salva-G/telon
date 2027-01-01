@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Diálogos de los juegos: Kodi los abre todos con DialogGameControllers.xml -->
+<includes>
+	<include name="GameRow">
+		<width>400</width><height>64</height><font>font12</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor><textoffsetx>20</textoffsetx>
+		<aligny>center</aligny><texturefocus border="16">rounded.png</texturefocus><texturenofocus/>
+	</include>
+	<include name="GameControllerDialog">
+		<include content="Dialog">
+			<param name="w" value="1800"/><param name="h" value="960"/><param name="heading_id" value="2"/><param name="heading" value="$LOCALIZE[35058]"/>
+			<control type="grouplist" id="3">
+				<left>30</left><top>110</top><width>400</width><height>660</height><orientation>vertical</orientation><itemgap>4</itemgap><onleft>9001</onleft>
+				<onright>5</onright>
+			</control>
+			<control type="button" id="10">
+				<include>GameRow</include>
+			</control>
+			<control type="gamecontroller" id="31"><left>470</left><top>130</top><width>560</width><height>560</height></control>
+			<control type="grouplist" id="5">
+				<left>1070</left><top>110</top><width>400</width><height>660</height><orientation>vertical</orientation><itemgap>4</itemgap><onleft>3</onleft>
+				<onright>9001</onright>
+			</control>
+			<control type="button" id="7">
+				<include>GameRow</include>
+			</control>
+			<control type="label" id="8"><width>400</width><height>50</height><aligny>center</aligny><font>font12_b</font><textcolor>accent</textcolor></control>
+			<control type="image" id="9"><width>400</width><height>2</height><texture colordiffuse="1AFFFFFF">white.png</texture></control>
+			<control type="grouplist" id="9001">
+				<left>1490</left><top>110</top><width>290</width><height>660</height><orientation>vertical</orientation><itemgap>14</itemgap><onleft>5</onleft>
+				<onright>3</onright>
+				<include content="DialogButton"><param name="id" value="18"/><param name="label" value="$LOCALIZE[186]"/><param name="width" value="280"/></include>
+				<include content="DialogButton"><param name="id" value="19"/><param name="label" value="$LOCALIZE[13007]"/><param name="width" value="280"/></include>
+				<include content="DialogButton"><param name="id" value="20"/><param name="label" value="$LOCALIZE[21452]"/><param name="width" value="280"/></include>
+				<include content="DialogButton"><param name="id" value="22"/><param name="label" value="$LOCALIZE[35021]"/><param name="width" value="280"/></include>
+				<include content="DialogButton"><param name="id" value="17"/><param name="label" value="$LOCALIZE[10043]"/><param name="width" value="280"/></include>
+				<include content="DialogButton"><param name="id" value="21"/><param name="label" value="$LOCALIZE[35019]"/><param name="width" value="280"/></include>
+			</control>
+			<control type="textbox" id="32"><left>30</left><top>800</top><width>1740</width><height>130</height><font>font12</font><textcolor>grey</textcolor><label/></control>
+		</include>
+	</include>
+	<include name="GamePortDialog">
+		<include content="Dialog">
+			<param name="w" value="1500"/><param name="h" value="760"/><param name="heading_id" value="2"/><param name="heading" value="$LOCALIZE[35110]"/>
+			<include content="SimpleList">
+				<param name="id" value="3"/><param name="x" value="30"/><param name="y" value="110"/><param name="w" value="1100"/><param name="h" value="600"/>
+				<param name="visible" value="true"/><onright>9001</onright><ondown>9001</ondown>
+			</include>
+			<control type="grouplist" id="9001">
+				<left>1160</left><top>110</top><width>300</width><height>600</height><orientation>vertical</orientation><itemgap>14</itemgap><onleft>3</onleft>
+				<include content="DialogButton"><param name="id" value="18"/><param name="label" value="$LOCALIZE[186]"/><param name="width" value="300"/></include>
+				<include content="DialogButton"><param name="id" value="19"/><param name="label" value="$LOCALIZE[13007]"/><param name="width" value="300"/></include>
+			</control>
+		</include>
+	</include>
+	<include name="GameAgentDialog">
+		<include content="Dialog">
+			<param name="w" value="1500"/><param name="h" value="860"/><param name="heading_id" value="2"/><param name="heading" value="$LOCALIZE[35172]"/>
+			<control type="button" id="3">
+				<left>30</left><top>110</top>
+				<include content="SettingRow"><param name="w" value="1440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[35110]</label><ondown>7</ondown><onclick>ActivateWindow(GamePorts)</onclick>
+			</control>
+			<include content="SimpleList">
+				<param name="id" value="7"/><param name="x" value="30"/><param name="y" value="200"/><param name="w" value="1440"/><param name="h" value="520"/>
+				<param name="visible" value="true"/><onup>3</onup><ondown>10</ondown>
+			</include>
+			<control type="gamecontrollerlist" id="4">
+				<left>700</left><top>20</top><width>750</width><height>72</height><orientation>horizontal</orientation><align>right</align><enable>false</enable>
+				<itemlayout width="72" height="72">
+					<control type="gamecontroller">
+						<left>0</left><top>0</top><width>72</width><height>72</height><texture>$INFO[ListItem.Icon]</texture>
+						<controllerid>$INFO[ListItem.Property(game.controllerid)]</controllerid><controlleraddress>$INFO[ListItem.FilenameAndPath]</controlleraddress>
+						<controllerdiffuse>accent</controllerdiffuse>
+					</control>
+				</itemlayout>
+				<focusedlayout width="72" height="72">
+					<control type="gamecontroller">
+						<left>0</left><top>0</top><width>72</width><height>72</height><texture>$INFO[ListItem.Icon]</texture>
+						<controllerid>$INFO[ListItem.Property(game.controllerid)]</controllerid><controlleraddress>$INFO[ListItem.FilenameAndPath]</controlleraddress>
+						<controllerdiffuse>accent</controllerdiffuse>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="grouplist" id="10">
+				<left>30</left><top>760</top><width>1440</width><height>70</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>right</align><onup>7</onup>
+				<include content="DialogButton"><param name="id" value="18"/><param name="label" value="$LOCALIZE[186]"/><param name="width" value="300"/></include>
+			</control>
+		</include>
+	</include>
+	<include name="GameDiscDialog">
+		<include content="Dialog">
+			<param name="w" value="1300"/><param name="h" value="760"/><param name="heading_id" value="2"/><param name="heading" value="$LOCALIZE[35272]"/>
+			<control type="group">
+				<visible>String.IsEqual(Window.Property(GameDiscManager.ShowMenu),true)</visible>
+				<include content="SimpleList">
+					<param name="id" value="3"/><param name="x" value="30"/><param name="y" value="110"/><param name="w" value="1240"/><param name="h" value="600"/>
+					<content>
+						<item id="108323"><label>$LOCALIZE[35273]</label><label2>$LOCALIZE[35274]</label2><property name="EnableOnEject">true</property></item>
+						<item id="108324"><label>$LOCALIZE[35275]</label></item>
+						<item id="108325"><label>$LOCALIZE[15019]</label><property name="EnableOnEject">true</property></item>
+						<item id="108326"><label>$LOCALIZE[117]</label><property name="EnableOnEject">true</property></item>
+						<item id="108327"><label>$LOCALIZE[35277]</label></item>
+					</content>
+				</include>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Window.Property(GameDiscManager.ShowDiscList),true)</visible>
+				<include content="SimpleList">
+					<param name="id" value="108321"/><param name="x" value="30"/><param name="y" value="110"/><param name="w" value="1240"/><param name="h" value="600"/>
+					<param name="visible" value="true"/>
+				</include>
+			</control>
+		</include>
+	</include>
+	<include name="GameAchievementDialog">
+		<include content="Dialog">
+			<param name="w" value="1500"/><param name="h" value="860"/><param name="heading_id" value="2"/><param name="heading" value="$LOCALIZE[35287]"/>
+			<control type="label">
+				<left>44</left><top>86</top><width>1412</width><height>40</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[Window.Property(Achievements.GameTitle)]</label>
+			</control>
+			<include content="MediaList">
+				<param name="id" value="3"/><param name="x" value="30"/><param name="y" value="140"/><param name="w" value="1060"/><param name="h" value="680"/>
+				<param name="gap" value="500"/><onright>108334</onright>
+			</include>
+			<control type="textbox">
+				<left>30</left><top>300</top><width>1060</width><height>200</height><font>font13</font><textcolor>text</textcolor><label>$LOCALIZE[35367]</label>
+				<align>center</align><visible>!RetroPlayer.AchievementsLoggedIn</visible>
+			</control>
+			<control type="grouplist" id="108334">
+				<left>1120</left><top>140</top><width>350</width><height>680</height><orientation>vertical</orientation><itemgap>14</itemgap><onleft>3</onleft>
+				<include content="DialogButton">
+					<param name="id" value="108333"/><param name="label" value="$LOCALIZE[35331]"/><param name="width" value="350"/>
+					<onclick>ActivateWindow(gameleaderboards)</onclick>
+				</include>
+				<control type="radiobutton" id="108340">
+					<include content="SettingRow"><param name="w" value="350"/><param name="radiox" value="286"/></include>
+					<label>$LOCALIZE[35700]</label><selected>System.GetBool(gamesachievements.hardcore)</selected>
+				</control>
+				<control type="radiobutton" id="108331">
+					<include content="SettingRow"><param name="w" value="350"/><param name="radiox" value="286"/></include>
+					<label>$LOCALIZE[35303]</label><selected>System.GetBool(gamesachievements.encore)</selected>
+				</control>
+				<control type="radiobutton" id="108332">
+					<include content="SettingRow"><param name="w" value="350"/><param name="radiox" value="286"/></include>
+					<label>$LOCALIZE[35365]</label><selected>System.GetBool(gamesachievements.challengeindicator)</selected>
+				</control>
+			</control>
+		</include>
+	</include>
+	<include name="GameLeaderboardDialog">
+		<include content="Dialog">
+			<param name="w" value="1300"/><param name="h" value="800"/><param name="heading_id" value="2"/><param name="heading" value="$LOCALIZE[35331]"/>
+			<include content="SimpleList">
+				<param name="id" value="3"/><param name="x" value="30"/><param name="y" value="110"/><param name="w" value="1240"/><param name="h" value="600"/>
+				<param name="visible" value="true"/><onright>3</onright><ondown>3</ondown>
+			</include>
+			<control type="label">
+				<left>30</left><top>720</top><width>1240</width><height>50</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[Window.Property(Leaderboards.Status)]</label>
+			</control>
+		</include>
+	</include>
+	<include name="GameEntriesDialog">
+		<include content="Dialog">
+			<param name="w" value="1300"/><param name="h" value="800"/><param name="heading_id" value="2"/>
+			<param name="heading" value="$INFO[Window.Property(Leaderboards.Title)]"/>
+			<include content="SimpleList">
+				<param name="id" value="3"/><param name="x" value="30"/><param name="y" value="110"/><param name="w" value="1240"/><param name="h" value="600"/>
+				<param name="visible" value="true"/><onright>3</onright><ondown>3</ondown>
+			</include>
+			<control type="label">
+				<left>30</left><top>720</top><width>1240</width><height>50</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[Window.Property(Leaderboards.Status)]</label>
+			</control>
+		</include>
+	</include>
+</includes>

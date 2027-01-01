@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">2</defaultcontrol><include>FadeWindow</include><depth>DepthOSD</depth>
+	<controls>
+		<control type="group">
+			<top>600</top>
+			<control type="image"><width>1920</width><height>480</height><texture colordiffuse="F0141414">white.png</texture></control>
+			<control type="grouplist" id="9001">
+				<left>80</left><top>24</top><width>1760</width><height>70</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>left</align>
+				<ondown>11</ondown>
+				<include content="DialogButton"><param name="id" value="2"/><param name="label" value="$LOCALIZE[294]"/><param name="width" value="380"/></include>
+				<include content="DialogButton"><param name="id" value="3"/><param name="label" value="$LOCALIZE[296]"/><param name="width" value="380"/></include>
+				<include content="DialogButton"><param name="id" value="4"/><param name="label" value="$LOCALIZE[20406]"/><param name="width" value="420"/></include>
+			</control>
+			<control type="panel" id="11">
+				<left>70</left><top>120</top><width>1780</width><height>350</height><onup>9001</onup><orientation>horizontal</orientation><preloaditems>2</preloaditems>
+				<itemlayout width="400" height="330">
+					<control type="image">
+						<left>10</left><top>10</top><width>370</width><height>212</height><aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+					<control type="label">
+						<left>10</left><top>236</top><width>370</width><height>36</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>10</left><top>272</top><width>370</width><height>36</height><aligny>center</aligny><font>font10</font><textcolor>grey</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="400" height="330">
+					<control type="image"><width>390</width><height>232</height><texture border="18">ring.png</texture><visible>Control.HasFocus(11)</visible></control>
+					<control type="image">
+						<left>10</left><top>10</top><width>370</width><height>212</height><aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+					<control type="label">
+						<left>10</left><top>236</top><width>370</width><height>36</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>10</left><top>272</top><width>370</width><height>36</height><aligny>center</aligny><font>font10</font><textcolor>grey</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</focusedlayout>
+			</control>
+		</control>
+	</controls>
+</window>

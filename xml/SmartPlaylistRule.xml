@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9001</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include content="Dialog">
+			<param name="w" value="1100"/><param name="h" value="620"/><param name="heading_id" value="2"/><param name="heading" value="$LOCALIZE[21421]"/>
+			<control type="grouplist" id="9001">
+				<left>30</left><top>110</top><width>1040</width><height>380</height><orientation>vertical</orientation><itemgap>6</itemgap><ondown>9000</ondown>
+				<control type="button" id="15">
+					<include content="SettingRow"><param name="w" value="1040"/><param name="radiox" value="976"/></include>
+					<label/>
+				</control>
+				<control type="button" id="16">
+					<include content="SettingRow"><param name="w" value="1040"/><param name="radiox" value="976"/></include>
+					<label/>
+				</control>
+				<control type="edit" id="17">
+					<include content="SettingRow"><param name="w" value="1040"/><param name="radiox" value="976"/></include>
+					<label>$LOCALIZE[21420]</label>
+				</control>
+				<control type="button" id="20">
+					<include content="SettingRow"><param name="w" value="1040"/><param name="radiox" value="976"/></include>
+					<label>$LOCALIZE[1024]</label>
+				</control>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>30</left><top>520</top><width>1040</width><height>70</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>right</align>
+				<onup>9001</onup>
+				<include content="DialogButton"><param name="id" value="18"/><param name="label" value="$LOCALIZE[186]"/><param name="width" value="300"/></include>
+				<include content="DialogButton"><param name="id" value="19"/><param name="label" value="$LOCALIZE[222]"/><param name="width" value="300"/></include>
+			</control>
+		</include>
+	</controls>
+</window>

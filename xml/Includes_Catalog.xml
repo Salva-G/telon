@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Catálogo de Series y Películas: una capa de Inicio (Home.xml), no una ventana aparte, para que esté
      cargado antes de abrirlo (Kodi solo carga las listas de la ventana abierta, e Inicio lo está casi siempre).
-     scripts/hero.py precarga en cada cuadrícula los primeros títulos (telon_cat_pre_*); al entrar,
-     scripts/catalog.py pide todo o lo filtrado (telon_cat_url_*). Mientras llega, Kodi sigue enseñando lo que
+     hero.py de script.telon precarga en cada cuadrícula los primeros títulos (telon_cat_pre_*); al entrar,
+     catalog.py de script.telon pide todo o lo filtrado (telon_cat_url_*). Mientras llega, Kodi sigue enseñando lo que
      ya tenía, y al llegar mantiene el foco en la misma carátula.
      Cuadrículas: 1151 Películas, 1152 Series. La capa se ve si Window(Home).Property(telon_catalog) es
      movies o tvshows. OK en una carátula abre la ficha: la ventana de Vídeos reproduciría.
@@ -66,7 +66,7 @@
 		<onback condition="[$EXP[CatalogSeries]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_tvshows))">SetProperty(telon_cat_order_tvshows,descending,home)</onback>
 		<onback condition="[$EXP[CatalogSeries]] + !String.IsEmpty(Window(Home).Property(telon_cat_filtered_tvshows))">SetProperty(telon_cat_limit_tvshows,10000,home)</onback>
 		<onback condition="![$EXP[CatalogSets]]">ClearProperty(telon_catalog,home)</onback>
-		<onback condition="[$EXP[CatalogSets]]">RunScript(special://skin/scripts/catalog.py,back)</onback>
+		<onback condition="[$EXP[CatalogSets]]">RunScript(script.telon,catalog,back)</onback>
 	</include>
 
 	<include name="CatalogGrid">
@@ -76,7 +76,7 @@
 			<scrolltime tween="cubic" easing="out">260</scrolltime>
 			<onup>1160</onup>
 			<include>TitleClick</include>
-			<onclick condition="String.IsEqual(ListItem.DBType,set)">RunScript(special://skin/scripts/catalog.py,set)</onclick>
+			<onclick condition="String.IsEqual(ListItem.DBType,set)">RunScript(script.telon,catalog,set)</onclick>
 			<include>CatalogBack</include>
 			<!-- Siempre «visible», para que Kodi la cargue; si no es el catálogo abierto, transparente y fuera
 			     de la pantalla (así el ratón no la encuentra encima de Inicio) -->

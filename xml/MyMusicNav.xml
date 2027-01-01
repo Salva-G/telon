@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Música de Jellyfin (Kofin); «Biblioteca» abre la del propio Kodi -->
+<window>
+	<defaultcontrol always="true">50</defaultcontrol><views>50,51</views><include>FadeWindow</include>
+	<controls>
+		<include content="WindowFrame"><param name="title" value="$LOCALIZE[2]"/></include>
+		<include content="TopPills">
+			<include content="PillButton">
+				<param name="id" value="9020"/><param name="label" value="$LOCALIZE[132]"/>
+				<param name="onclick" value="Container.Update(plugin://plugin.video.kofin/?mode=browse&amp;type=music&amp;folder=albums,replace)"/>
+				<param name="visible" value="true"/>
+			</include>
+			<include content="PillButton">
+				<param name="id" value="9021"/><param name="label" value="$LOCALIZE[133]"/>
+				<param name="onclick" value="Container.Update(plugin://plugin.video.kofin/?mode=browse&amp;type=music&amp;folder=artists,replace)"/>
+				<param name="visible" value="true"/>
+			</include>
+			<include content="PillButton">
+				<param name="id" value="9022"/><param name="label" value="$LOCALIZE[135]"/>
+				<param name="onclick" value="Container.Update(plugin://plugin.video.kofin/?mode=browse&amp;type=music&amp;folder=genres,replace)"/>
+				<param name="visible" value="true"/>
+			</include>
+			<include content="PillButton">
+				<param name="id" value="9023"/><param name="label" value="$LOCALIZE[14022]"/><param name="onclick" value="Container.Update(library://music/,replace)"/>
+				<param name="visible" value="true"/>
+			</include>
+			<include content="SortPills"/>
+		</include>
+		<include content="MediaGrid"><param name="visible" value="Container.Content(albums) | Container.Content(artists)"/></include>
+		<include content="MediaList">
+			<param name="id" value="51"/><param name="x" value="80"/><param name="y" value="140"/><param name="w" value="1760"/><param name="h" value="920"/>
+			<param name="visible" value="![Container.Content(albums) | Container.Content(artists)]"/>
+			<param name="label2" value="$INFO[ListItem.Artist]$INFO[ListItem.Duration,  ·  ]"/><param name="icon" value="$VAR[TileArt]"/>
+		</include>
+	</controls>
+</window>

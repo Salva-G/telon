@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">602</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include content="Dialog">
+			<param name="w" value="1600"/><param name="h" value="620"/><param name="heading_id" value="1"/><param name="heading" value="$LOCALIZE[16003]"/>
+			<include content="MusicPanel"><param name="x" value="44"/><param name="y" value="110"/></include>
+			<control type="grouplist" id="201">
+				<left>44</left><top>460</top><width>1512</width><height>84</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>left</align>
+				<include content="MusicButtons"/>
+				<include content="DialogButton"><param name="id" value="611"/><param name="label" value="$LOCALIZE[244]"/><param name="width" value="320"/><onclick>FullScreen</onclick></include>
+				<include content="DialogButton">
+					<param name="id" value="612"/><param name="label" value="$LOCALIZE[13350]"/><param name="width" value="400"/>
+					<visible>Integer.IsGreater(Playlist.Length(music),0)</visible><onclick>ActivateWindow(musicplaylist)</onclick>
+				</include>
+			</control>
+		</include>
+	</controls>
+</window>

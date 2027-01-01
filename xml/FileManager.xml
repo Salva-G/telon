@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">20</defaultcontrol><include>FadeWindow</include>
+	<controls>
+		<include content="WindowFrame"><param name="title" value="$LOCALIZE[7]"/><param name="subtitle" value=""/></include>
+		<control type="label" id="101"><left>80</left><top>130</top><width>860</width><height>40</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor><label/></control>
+		<include content="SimpleList">
+			<param name="id" value="20"/><param name="x" value="80"/><param name="y" value="180"/><param name="w" value="860"/><param name="h" value="800"/>
+			<param name="visible" value="true"/><onleft>21</onleft><onright>21</onright>
+		</include>
+		<control type="label" id="12"><left>80</left><top>1000</top><width>860</width><height>40</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor><label/></control>
+		<control type="label" id="102"><left>980</left><top>130</top><width>860</width><height>40</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor><label/></control>
+		<include content="SimpleList">
+			<param name="id" value="21"/><param name="x" value="980"/><param name="y" value="180"/><param name="w" value="860"/><param name="h" value="800"/>
+			<param name="visible" value="true"/><onleft>20</onleft><onright>20</onright>
+		</include>
+		<control type="label" id="13"><left>980</left><top>1000</top><width>860</width><height>40</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor><label/></control>
+	</controls>
+</window>

@@ -3,7 +3,9 @@
 import xbmc
 import xbmcgui
 
-from jellyfin import ask
+from .jellyfin import ask
+
+MONITOR = xbmc.Monitor()
 
 L = xbmc.getLocalizedString
 HOME = xbmcgui.Window(10000)
@@ -14,7 +16,7 @@ def state(mid):
     return bool(user.get('IsFavorite')), bool(user.get('Played')), bool(user.get('PlaybackPositionTicks'))
 
 
-def main():
+def menu():
     mid = xbmc.getInfoLabel('ListItem.Property(kofin.id)')
     before = state(mid)
     favorite, played, started = before
@@ -30,15 +32,17 @@ def main():
     text, mode, counter = options[i]
     xbmc.executebuiltin('RunPlugin(plugin://plugin.video.kofin/?mode=%s&id=%s)' % (mode, mid))
     for _ in range(20):
-        xbmc.sleep(300)
+        if MONITOR.waitForAbort(0.3):
+            return
         if state(mid) != before:
             HOME.setProperty(counter, str(int(HOME.getProperty(counter) or 0) + 1))
             xbmcgui.Dialog().notification('Telon', text, xbmcgui.NOTIFICATION_INFO, 2000, False)
             return
 
 
-try:
-    main()
-except Exception as error:
-    xbmc.log('Telon: «Más» no disponible: %s' % type(error).__name__, xbmc.LOGWARNING)
-    xbmcgui.Dialog().notification('Telon', L(31052), xbmcgui.NOTIFICATION_WARNING, 3000)
+def main():
+    try:
+        menu()
+    except Exception as error:
+        xbmc.log('Telon: «Más» no disponible: %s' % type(error).__name__, xbmc.LOGWARNING)
+        xbmcgui.Dialog().notification('Telon', L(31052), xbmcgui.NOTIFICATION_WARNING, 3000)

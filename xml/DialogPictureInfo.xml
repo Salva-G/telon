@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">5</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include content="Dialog">
+			<param name="w" value="1300"/><param name="h" value="860"/><param name="heading_id" value="1"/><param name="heading" value="$INFO[ListItem.Label]"/>
+			<include content="SimpleList">
+				<param name="id" value="5"/><param name="x" value="30"/><param name="y" value="100"/><param name="w" value="1240"/><param name="h" value="720"/>
+				<param name="visible" value="true"/>
+			</include>
+		</include>
+	</controls>
+</window>

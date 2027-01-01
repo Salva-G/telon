@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">150</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include content="Dialog">
+			<param name="w" value="1600"/><param name="h" value="860"/><param name="heading_id" value="100"/><param name="heading" value="$LOCALIZE[24012]"/>
+			<control type="group" id="250">
+				<include content="SimpleList">
+					<param name="id" value="150"/><param name="x" value="30"/><param name="y" value="110"/><param name="w" value="420"/><param name="h" value="560"/>
+					<param name="visible" value="true"/><onright>120</onright><ondown>160</ondown>
+				</include>
+				<include content="SimpleList">
+					<param name="id" value="120"/><param name="x" value="480"/><param name="y" value="110"/><param name="w" value="1090"/><param name="h" value="600"/>
+					<param name="visible" value="true"/><onleft>150</onleft><ondown>160</ondown>
+				</include>
+				<control type="label" id="140"><left>480</left><top>720</top><width>1090</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor><label/></control>
+				<control type="grouplist" id="9000">
+					<left>30</left><top>770</top><width>1540</width><height>70</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>left</align>
+					<onup>120</onup>
+					<include content="DialogButton"><param name="id" value="160"/><param name="label" value="$LOCALIZE[24120]"/><param name="width" value="420"/></include>
+				</control>
+				<control type="image" id="110"><left>1480</left><top>20</top><width>80</width><height>60</height><aspectratio>keep</aspectratio></control>
+				<control type="group" id="130"/>
+			</control>
+		</include>
+	</controls>
+</window>

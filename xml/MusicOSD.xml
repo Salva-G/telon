@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">602</defaultcontrol><include>FadeWindow</include><depth>DepthOSD</depth>
+	<controls>
+		<control type="image"><top>780</top><width>1920</width><height>300</height><texture colordiffuse="FF000000">grad_bottom.png</texture></control>
+		<control type="progress">
+			<left>80</left><top>960</top><width>1760</width><height>6</height><texturebg colordiffuse="55FFFFFF">white.png</texturebg>
+			<midtexture colordiffuse="accent">white.png</midtexture><info>Player.Progress</info>
+		</control>
+		<control type="grouplist" id="200">
+			<left>80</left><top>980</top><width>1760</width><height>84</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>center</align>
+			<include content="MusicButtons"/>
+			<include content="DialogButton">
+				<param name="id" value="610"/><param name="label" value="$LOCALIZE[19019]"/><param name="width" value="220"/><visible>MusicPlayer.Content(LiveTV)</visible>
+				<onclick>ActivateWindow(PVROSDChannels)</onclick>
+			</include>
+			<include content="DialogButton">
+				<param name="id" value="611"/><param name="label" value="$LOCALIZE[13350]"/><param name="width" value="400"/>
+				<visible>Integer.IsGreater(Playlist.Length(music),0)</visible><onclick>ActivateWindow(musicplaylist)</onclick>
+			</include>
+			<include content="DialogButton">
+				<param name="id" value="612"/><param name="label" value="$LOCALIZE[486]"/><param name="width" value="220"/><visible>!MusicPlayer.Content(LiveTV)</visible>
+				<onclick>PlayerControl(Repeat)</onclick>
+			</include>
+			<include content="DialogButton">
+				<param name="id" value="613"/><param name="label" value="$LOCALIZE[191]"/><param name="width" value="260"/><visible>!MusicPlayer.Content(LiveTV)</visible>
+				<onclick>PlayerControl(Random)</onclick>
+			</include>
+		</control>
+	</controls>
+</window>

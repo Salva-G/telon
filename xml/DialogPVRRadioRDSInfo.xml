@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include content="Dialog">
+			<param name="w" value="1300"/><param name="h" value="560"/><param name="heading_id" value="9"/><param name="heading" value="$INFO[RDS.ProgStation]"/>
+			<control type="label">
+				<left>44</left><top>110</top><width>1212</width><height>46</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+				<label>$INFO[RDS.GetLine(0)]</label>
+			</control>
+			<control type="label">
+				<left>44</left><top>160</top><width>1212</width><height>46</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+				<label>$INFO[RDS.GetLine(1)]</label>
+			</control>
+			<control type="label">
+				<left>44</left><top>210</top><width>1212</width><height>46</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+				<label>$INFO[RDS.GetLine(2)]</label>
+			</control>
+			<control type="label">
+				<left>44</left><top>260</top><width>1212</width><height>46</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+				<label>$INFO[RDS.GetLine(3)]</label>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>44</left><top>470</top><width>1212</width><height>70</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>right</align>
+				<include content="DialogButton"><param name="id" value="10"/><param name="label" value="$LOCALIZE[186]"/><param name="width" value="300"/><onclick>Action(close)</onclick></include>
+			</control>
+		</include>
+	</controls>
+</window>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">3</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include condition="Window.IsDialogTopMost(gamecontrollers)">GameControllerDialog</include>
+		<include condition="Window.IsDialogTopMost(gameports)">GamePortDialog</include><include condition="Window.IsDialogTopMost(gameagents)">GameAgentDialog</include>
+		<include condition="Window.IsDialogTopMost(gamediscmanager)">GameDiscDialog</include>
+		<include condition="Window.IsDialogTopMost(gameachievements)">GameAchievementDialog</include>
+		<include condition="Window.IsDialogTopMost(gameleaderboards)">GameLeaderboardDialog</include>
+		<include condition="Window.IsDialogTopMost(gameleaderboardentries)">GameEntriesDialog</include>
+	</controls>
+</window>

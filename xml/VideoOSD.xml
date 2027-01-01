@@ -21,7 +21,17 @@
 			<label>$INFO[System.Time]$INFO[Player.FinishTime,   ·   $LOCALIZE[31045] ,]</label>
 		</control>
 
+		<!-- Solo con la tele en directo -->
+		<control type="grouplist" id="210">
+			<left>80</left><top>800</top><width>1760</width><height>56</height>
+			<orientation>horizontal</orientation><itemgap>16</itemgap><align>center</align><ondown>200</ondown>
+			<visible>VideoPlayer.Content(livetv)</visible>
+			<include content="PillButton"><param name="id" value="611" /><param name="label" value="$LOCALIZE[19019]" /><param name="onclick" value="ActivateWindow(PVROSDChannels)" /></include>
+			<include content="PillButton"><param name="id" value="612" /><param name="label" value="$LOCALIZE[19069]" /><param name="onclick" value="ActivateWindow(PVRChannelGuide)" /></include>
+			<include content="PillButton"><param name="id" value="613" /><param name="label" value="$LOCALIZE[264]" /><param name="onclick" value="PVR.ToggleRecordPlayingChannel" /><param name="visible" value="PVR.CanRecordPlayingChannel" /></include>
+		</control>
 		<control type="grouplist" id="200">
+			<onup>210</onup>
 			<left>80</left><top>960</top><width>1760</width><height>84</height>
 			<orientation>horizontal</orientation><itemgap>22</itemgap><align>center</align>
 			<!-- Desde el principio: salto atrás de todo lo reproducido (Seek es relativo) -->

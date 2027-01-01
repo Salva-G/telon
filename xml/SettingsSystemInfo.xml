@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">95</defaultcontrol><include>FadeWindow</include>
+	<controls>
+		<include content="WindowFrame"><param name="title" value="$LOCALIZE[130]"/><param name="subtitle" value=""/></include>
+		<control type="grouplist" id="9000">
+			<left>80</left><top>150</top><width>440</width><height>880</height><orientation>vertical</orientation><itemgap>4</itemgap><onright>60</onright>
+			<control type="button" id="95">
+				<include content="SettingRow"><param name="w" value="440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[20037]</label>
+			</control>
+			<control type="button" id="94">
+				<include content="SettingRow"><param name="w" value="440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[13277]</label>
+			</control>
+			<control type="button" id="96">
+				<include content="SettingRow"><param name="w" value="440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[13279]</label>
+			</control>
+			<control type="button" id="97">
+				<include content="SettingRow"><param name="w" value="440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[13280]</label>
+			</control>
+			<control type="button" id="98">
+				<include content="SettingRow"><param name="w" value="440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[13281]</label>
+			</control>
+			<control type="button" id="99">
+				<include content="SettingRow"><param name="w" value="440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[19191]</label><visible>PVR.HasTVChannels | PVR.HasRadioChannels</visible>
+			</control>
+			<control type="button" id="100">
+				<include content="SettingRow"><param name="w" value="440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[12389]</label>
+			</control>
+			<control type="button" id="101">
+				<include content="SettingRow"><param name="w" value="440"/><param name="radiox" value="0"/></include>
+				<label>$LOCALIZE[12396]</label>
+			</control>
+		</control>
+		<control type="grouplist" id="9200">
+			<left>570</left><top>150</top><width>1270</width><height>700</height><orientation>vertical</orientation><itemgap>4</itemgap>
+			<control type="label" id="2"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="3"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="4"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="5"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="6"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="7"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="8"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="9"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="10"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="11"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="12"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+			<control type="label" id="13"><width>1270</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor></control>
+		</control>
+		<control type="textbox" id="30"><left>570</left><top>150</top><width>1240</width><height>800</height><font>font12</font><textcolor>text</textcolor><pagecontrol>60</pagecontrol></control>
+		<control type="scrollbar" id="60">
+			<left>1830</left><top>150</top><width>6</width><height>800</height><onleft>9000</onleft>
+			<texturesliderbackground colordiffuse="14FFFFFF">white.png</texturesliderbackground><texturesliderbar colordiffuse="66FFFFFF">white.png</texturesliderbar>
+			<texturesliderbarfocus colordiffuse="accent">white.png</texturesliderbarfocus><orientation>vertical</orientation><showonepage>false</showonepage>
+		</control>
+		<control type="label">
+			<left>570</left><top>980</top><width>1270</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+			<label>Kodi $INFO[System.BuildVersion]$INFO[System.FPS,  ·  , fps]</label>
+		</control>
+	</controls>
+</window>

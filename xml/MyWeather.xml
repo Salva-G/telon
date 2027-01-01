@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol><include>FadeWindow</include>
+	<controls>
+		<include content="WindowFrame"><param name="title" value="$LOCALIZE[8]"/><param name="subtitle" value="$INFO[Weather.Data(Current.Location)]"/></include>
+		<include content="TopPills">
+			<include content="PillButton">
+				<param name="id" value="9020"/><param name="label" value="$INFO[Weather.Data(Current.Location)]"/><param name="onclick" value="Weather.LocationNext"/>
+				<param name="visible" value="!String.IsEmpty(Weather.Data(Current.Location))"/>
+			</include>
+			<include content="PillButton">
+				<param name="id" value="9021"/><param name="label" value="$LOCALIZE[5]"/><param name="onclick" value="ActivateWindow(servicesettings,weather)"/>
+				<param name="visible" value="true"/>
+			</include>
+			<ondown>9100</ondown>
+		</include>
+		<control type="image">
+			<left>80</left><top>170</top><width>240</width><height>240</height><aspectratio>keep</aspectratio>
+			<texture background="true">$INFO[Weather.Data(Current.FanartCode),resource://resource.images.weathericons.default/,.png]</texture>
+		</control>
+		<control type="label">
+			<left>360</left><top>170</top><width>600</width><height>110</height><aligny>center</aligny><font>font_hero</font><textcolor>white</textcolor>
+			<label>$INFO[Weather.Data(Current.Temperature)]</label>
+		</control>
+		<control type="label">
+			<left>360</left><top>286</top><width>900</width><height>50</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+			<label>$INFO[Weather.Data(Current.Condition)]</label>
+		</control>
+		<control type="label">
+			<left>360</left><top>340</top><width>900</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+			<label>$INFO[Weather.Data(Current.FeelsLike),$LOCALIZE[402] ]</label>
+		</control>
+		<control type="label">
+			<left>1160</left><top>190</top><width>680</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+			<label>$INFO[Weather.Data(Current.Wind),$LOCALIZE[404]: ]</label>
+		</control>
+		<control type="label">
+			<left>1160</left><top>240</top><width>680</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+			<label>$INFO[Weather.Data(Current.Humidity),$LOCALIZE[406]: ]</label>
+		</control>
+		<control type="label">
+			<left>1160</left><top>290</top><width>680</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+			<label>$INFO[Weather.Data(Current.Precipitation),$LOCALIZE[33021]: ]</label>
+		</control>
+		<control type="label">
+			<left>1160</left><top>340</top><width>680</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+			<label>$INFO[Weather.LastUpdated,$LOCALIZE[12014]: ]</label>
+		</control>
+		<control type="list" id="9100">
+			<left>80</left><top>480</top><width>1760</width><height>214</height><orientation>horizontal</orientation><onup>9000</onup><ondown>9200</ondown>
+			<scrolltime>200</scrolltime>
+			<itemlayout width="200" height="214">
+				<control type="label"><width>200</width><height>44</height><align>center</align><font>font12_b</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="image"><left>50</left><top>50</top><width>100</width><height>100</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control>
+				<control type="label"><top>156</top><width>200</width><height>40</height><align>center</align><font>font12</font><textcolor>grey</textcolor><label>$INFO[ListItem.Label2]</label></control>
+			</itemlayout>
+			<focusedlayout width="200" height="214">
+				<control type="image"><top>-6</top><width>196</width><height>214</height><texture border="16" colordiffuse="33FFFFFF">rounded.png</texture><visible>Control.HasFocus(9100)</visible></control>
+				<control type="label"><width>200</width><height>44</height><align>center</align><font>font12_b</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="image"><left>50</left><top>50</top><width>100</width><height>100</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control>
+				<control type="label"><top>156</top><width>200</width><height>40</height><align>center</align><font>font12</font><textcolor>grey</textcolor><label>$INFO[ListItem.Label2]</label></control>
+			</focusedlayout>
+			<content>
+				<include content="WeatherDay"><param name="n" value="0"/></include>
+				<include content="WeatherDay"><param name="n" value="1"/></include>
+				<include content="WeatherDay"><param name="n" value="2"/></include>
+				<include content="WeatherDay"><param name="n" value="3"/></include>
+				<include content="WeatherDay"><param name="n" value="4"/></include>
+				<include content="WeatherDay"><param name="n" value="5"/></include>
+				<include content="WeatherDay"><param name="n" value="6"/></include>
+				<include content="WeatherDaily"><param name="n" value="1"/></include>
+				<include content="WeatherDaily"><param name="n" value="2"/></include>
+				<include content="WeatherDaily"><param name="n" value="3"/></include>
+				<include content="WeatherDaily"><param name="n" value="4"/></include>
+				<include content="WeatherDaily"><param name="n" value="5"/></include>
+				<include content="WeatherDaily"><param name="n" value="6"/></include>
+				<include content="WeatherDaily"><param name="n" value="7"/></include>
+				<include content="WeatherDaily"><param name="n" value="8"/></include>
+				<include content="WeatherDaily"><param name="n" value="9"/></include>
+				<include content="WeatherDaily"><param name="n" value="10"/></include>
+			</content>
+		</control>
+		<control type="list" id="9200">
+			<left>80</left><top>760</top><width>1760</width><height>214</height><orientation>horizontal</orientation><onup>9100</onup><ondown>9200</ondown>
+			<scrolltime>200</scrolltime>
+			<itemlayout width="200" height="214">
+				<control type="label"><width>200</width><height>44</height><align>center</align><font>font12_b</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="image"><left>50</left><top>50</top><width>100</width><height>100</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control>
+				<control type="label"><top>156</top><width>200</width><height>40</height><align>center</align><font>font12</font><textcolor>grey</textcolor><label>$INFO[ListItem.Label2]</label></control>
+			</itemlayout>
+			<focusedlayout width="200" height="214">
+				<control type="image"><top>-6</top><width>196</width><height>214</height><texture border="16" colordiffuse="33FFFFFF">rounded.png</texture><visible>Control.HasFocus(9200)</visible></control>
+				<control type="label"><width>200</width><height>44</height><align>center</align><font>font12_b</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="image"><left>50</left><top>50</top><width>100</width><height>100</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control>
+				<control type="label"><top>156</top><width>200</width><height>40</height><align>center</align><font>font12</font><textcolor>grey</textcolor><label>$INFO[ListItem.Label2]</label></control>
+			</focusedlayout>
+			<content>
+				<include content="WeatherHour"><param name="n" value="1"/></include>
+				<include content="WeatherHour"><param name="n" value="2"/></include>
+				<include content="WeatherHour"><param name="n" value="3"/></include>
+				<include content="WeatherHour"><param name="n" value="4"/></include>
+				<include content="WeatherHour"><param name="n" value="5"/></include>
+				<include content="WeatherHour"><param name="n" value="6"/></include>
+				<include content="WeatherHour"><param name="n" value="7"/></include>
+				<include content="WeatherHour"><param name="n" value="8"/></include>
+				<include content="WeatherHour"><param name="n" value="9"/></include>
+				<include content="WeatherHour"><param name="n" value="10"/></include>
+				<include content="WeatherHour"><param name="n" value="11"/></include>
+				<include content="WeatherHour"><param name="n" value="12"/></include>
+				<include content="WeatherHour"><param name="n" value="13"/></include>
+				<include content="WeatherHour"><param name="n" value="14"/></include>
+				<include content="WeatherHour"><param name="n" value="15"/></include>
+				<include content="WeatherHour"><param name="n" value="16"/></include>
+				<include content="WeatherHour"><param name="n" value="17"/></include>
+				<include content="WeatherHour"><param name="n" value="18"/></include>
+				<include content="WeatherHour"><param name="n" value="19"/></include>
+				<include content="WeatherHour"><param name="n" value="20"/></include>
+				<include content="WeatherHour"><param name="n" value="21"/></include>
+				<include content="WeatherHour"><param name="n" value="22"/></include>
+				<include content="WeatherHour"><param name="n" value="23"/></include>
+				<include content="WeatherHour"><param name="n" value="24"/></include>
+			</content>
+		</control>
+	</controls>
+</window>

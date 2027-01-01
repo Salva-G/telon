@@ -32,6 +32,7 @@
 				<texturefocus border="31">pill.png</texturefocus>
 				<texturenofocus border="31" colordiffuse="26FFFFFF">pill.png</texturenofocus>
 				<label>$PARAM[label]</label>
+				<nested />
 			</control>
 		</definition>
 	</include>
@@ -155,7 +156,7 @@
 			<textoffsetx>28</textoffsetx><aligny>center</aligny>
 			<texturefocus border="16">rounded.png</texturefocus>
 			<texturenofocus />
-			<spinwidth>30</spinwidth><spinheight>30</spinheight><spinposy>21</spinposy>
+			<spinwidth>30</spinwidth><spinheight>30</spinheight>
 			<textureup colordiffuse="88FFFFFF" flipx="true">icon_back.png</textureup>
 			<textureupfocus colordiffuse="FF000000" flipx="true">icon_back.png</textureupfocus>
 			<texturedown colordiffuse="88FFFFFF">icon_back.png</texturedown>
@@ -206,7 +207,10 @@
 
 	<!-- Fila de ajuste suelta (ventana de ajustes del skin) -->
 	<include name="SettingRow">
-		<width>1100</width><height>72</height>
+		<param name="w">1100</param>
+		<param name="radiox">1036</param>
+		<definition>
+		<width>$PARAM[w]</width><height>72</height>
 		<font>font13</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
 		<textoffsetx>28</textoffsetx><aligny>center</aligny>
 		<texturefocus border="16">rounded.png</texturefocus>
@@ -215,7 +219,8 @@
 		<textureradioonnofocus colordiffuse="accent">circle.png</textureradioonnofocus>
 		<textureradioofffocus colordiffuse="FF555555">circle_ring.png</textureradioofffocus>
 		<textureradiooffnofocus colordiffuse="88FFFFFF">circle_ring.png</textureradiooffnofocus>
-		<radioposx>1036</radioposx><radiowidth>32</radiowidth><radioheight>32</radioheight>
+		<radioposx>$PARAM[radiox]</radioposx><radiowidth>32</radiowidth><radioheight>32</radioheight>
+		</definition>
 	</include>
 
 	<!-- Botón de categoría (columna izquierda de los ajustes) -->

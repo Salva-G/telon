@@ -228,14 +228,18 @@ msgctxt "#31055"
 msgid "Show the cast"
 msgstr ""
 
-msgctxt "#31056"
-msgid "Show My list"
-msgstr ""
-
 msgctxt "#31057"
 msgid "Default movie order"
 msgstr ""
 
 msgctxt "#31058"
 msgid "Keep the last search"
+msgstr ""
+
+msgctxt "#31059"
+msgid "Sections in the menu"
+msgstr ""
+
+msgctxt "#31060"
+msgid "Telon"
 msgstr ""

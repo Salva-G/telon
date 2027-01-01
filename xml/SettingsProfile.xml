@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">2</defaultcontrol><include>FadeWindow</include>
+	<controls>
+		<include content="WindowFrame"><param name="title" value="$LOCALIZE[13200]"/><param name="subtitle" value=""/></include>
+		<include content="MediaList">
+			<param name="id" value="2"/><param name="x" value="80"/><param name="y" value="150"/><param name="w" value="900"/><param name="h" value="880"/>
+			<onright>9001</onright>
+		</include>
+		<control type="grouplist" id="9001">
+			<left>1040</left><top>150</top><width>800</width><height>300</height><orientation>vertical</orientation><itemgap>14</itemgap><onleft>2</onleft>
+			<control type="radiobutton" id="4">
+				<include content="SettingRow"><param name="w" value="800"/><param name="radiox" value="736"/></include>
+				<label>$LOCALIZE[10029]</label>
+			</control>
+			<control type="button" id="5">
+				<include content="SettingRow"><param name="w" value="800"/><param name="radiox" value="736"/></include>
+				<label>$LOCALIZE[33084]</label><label2>$INFO[System.ProfileAutoLogin]</label2>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include content="Dialog">
+			<param name="w" value="1500"/><param name="h" value="860"/><param name="heading_id" value="1"/><param name="heading" value="$INFO[ListItem.Title]"/>
+			<control type="label">
+				<left>44</left><top>86</top><width>1412</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+				<label>$INFO[ListItem.ChannelName]$INFO[ListItem.StartDate,  ·  ]$INFO[ListItem.StartTime,  ·  ]$INFO[ListItem.EndTime, – ]$INFO[ListItem.Genre,  ·  ]</label>
+			</control>
+			<control type="textbox"><left>44</left><top>146</top><width>1412</width><height>590</height><font>font13</font><textcolor>text</textcolor><label>$INFO[ListItem.Plot]</label></control>
+			<control type="grouplist" id="9000">
+				<left>44</left><top>764</top><width>1412</width><height>70</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>left</align>
+				<include content="DialogButton"><param name="id" value="5"/><param name="label" value="$LOCALIZE[19165]"/><param name="width" value="250"/></include>
+				<include content="DialogButton"><param name="id" value="10"/><param name="label" value="$LOCALIZE[19190]"/><param name="width" value="250"/></include>
+				<include content="DialogButton"><param name="id" value="8"/><param name="label" value="$LOCALIZE[19687]"/><param name="width" value="250"/></include>
+				<include content="DialogButton"><param name="id" value="6"/><param name="label" value="$LOCALIZE[264]"/><param name="width" value="250"/></include>
+				<include content="DialogButton"><param name="id" value="9"/><param name="label" value="$LOCALIZE[19061]"/><param name="width" value="250"/></include>
+				<include content="DialogButton"><param name="id" value="11"/><param name="label" value="$LOCALIZE[826]"/><param name="width" value="250"/></include>
+				<include content="DialogButton"><param name="id" value="4"/><param name="label" value="$LOCALIZE[19003]"/><param name="width" value="250"/></include>
+				<include content="DialogButton"><param name="id" value="7"/><param name="label" value="$LOCALIZE[222]"/><param name="width" value="200"/></include>
+			</control>
+		</include>
+	</controls>
+</window>

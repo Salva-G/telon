@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">11</defaultcontrol><include>FadeWindow</include><depth>DepthOSD</depth>
+	<controls>
+		<control type="image"><width>1100</width><height>1080</height><texture colordiffuse="F0141414">white.png</texture></control>
+		<control type="label"><left>60</left><top>40</top><width>980</width><height>70</height><aligny>center</aligny><font>font16_b</font><textcolor>white</textcolor><label>$LOCALIZE[19019]</label></control>
+		<include content="MediaList">
+			<param name="id" value="11"/><param name="x" value="40"/><param name="y" value="130"/><param name="w" value="1020"/><param name="h" value="920"/>
+			<param name="label2" value="$INFO[ListItem.Title]"/><param name="label" value="$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.Label]"/>
+			<param name="gap" value="460"/><onleft>PreviousChannelGroup</onleft><onright>NextChannelGroup</onright>
+		</include>
+	</controls>
+</window>

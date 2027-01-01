@@ -7,13 +7,14 @@
 # foco en sus botones, una ventana encima o fuera de Inicio.
 import json
 import re
+from urllib.parse import quote
 
 import xbmc
 import xbmcaddon
 import xbmcgui
 
-import catalog
-from jellyfin import ask, server
+from . import catalog
+from .jellyfin import ask, server
 
 LISTS = {'home': 2180, '': 2180, 'series': 2280, 'movies': 2380}
 ALTERNATE = 2180
@@ -35,6 +36,9 @@ CATALOG = {'1151': 'movies', '1152': 'tvshows'}  # primeros títulos de los cat�
 # filas que se piden al bajar: (propiedad con la fila más baja visitada, desde cuál); como «need» en Home.xml
 DEPTH = {'2105': ('depth21', 2), '2105b': ('depth21', 2), '2106': ('depth21', 3), '2107': ('depth21', 4),
          '2204': ('depth22', 1), '2309': ('depth23', 1)}
+# secciones que se pueden quitar del menú (SkinSettings.xml): pestaña o lista -> ajuste
+HIDDEN = {'series': 'noseries', '2106': 'noseries', '1152': 'noseries', 'movies': 'nomovies', '2107': 'nomovies',
+          '1151': 'nomovies', 'mylist': 'nomylist', '2105': 'nomylist', '2105b': 'nomylist'}
 ONCE = ('2180', '2180b', '2280', '2380', '2106', '2107', '2204', '2309')  # no cambian tras un vídeo
 LOAD_MAX = 30  # una lista que no acaba en este tiempo deja pasar a la siguiente
 
@@ -336,14 +340,15 @@ def queue_prop(key):
 
 def wanted(tab, key):
     """Valor que debe tener la propiedad de esa lista ahora; vacío si aún no toca pedirla."""
+    hidden = HIDDEN.get(key) or HIDDEN.get(tab)  # sección quitada del menú: no se pide
+    if hidden and xbmc.getCondVisibility('Skin.HasSetting(telon.%s)' % hidden):
+        return ''
     if key in CATALOG:
         return catalog.preview_url(CATALOG[key])
     if tab in ('mylist', 'search') and home.getProperty('tab') != tab:
         return ''  # ocultas en las demás pestañas: Kodi no las cargaría
-    if key[:4] in ('2105', '2401') and xbmc.getCondVisibility('Skin.HasSetting(telon.nomylist)'):
-        return ''
     if tab == 'search':
-        return xbmc.getInfoLabel('Skin.String(telon.search)')
+        return quote(xbmc.getInfoLabel('Skin.String(telon.search)'))
     if key in DEPTH and int(home.getProperty(DEPTH[key][0]) or 0) < DEPTH[key][1]:
         return ''
     if key in ONCE:
@@ -410,59 +415,61 @@ class Seeks(xbmc.Player):
         home.setProperty('telon_seek', ('-' if offset < 0 else '+') + text)
         self.left = 3.0
 
-if not home.getProperty('telon_hero_running'):
-    home.setProperty('telon_hero_running', '1')
-    monitor = xbmc.Monitor()
-    seeks = Seeks()  # hay que guardarlo para que Kodi le avise
-    waited = 0.0
-    elapsed = 0.0
-    was_hidden = False
-    try:
-        while not monitor.waitForAbort(TICK):
-            elapsed += TICK
-            close_info_on_play(elapsed)  # antes: play_requested no vuelve hasta que Kofin responde
-            trailer_requested(elapsed)
-            play_requested()
-            movie_details(elapsed)
-            return_to_show()
-            reload_rows()
-            load_next(elapsed)
-            open_intro(elapsed)
-            seeks.left -= TICK
-            if seeks.left < 0:
-                home.clearProperty('telon_seek')  # que el próximo salto no empiece con el texto de este
-            if xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
-                continue  # el destacado no se ve, y calcularlo retrasa el aviso de los saltos
-            lid = LISTS.get(home.getProperty('tab'))
-            # tras un vídeo abierto desde el destacado, Kodi deja el foco en su lista oculta: al botón
-            # (dos pasos seguidos, para no estorbar a «Más información», que pasa por ella)
-            hidden = bool(lid) and xbmc.getCondVisibility(
-                'Window.IsActive(home) + !System.HasActiveModalDialog + Control.HasFocus(%d)' % lid)
-            if hidden and was_hidden:
-                xbmc.executebuiltin('SetFocus(2012)')
-            was_hidden = hidden
-            if lid:
-                # que se vea desde el primer momento uno de los elegidos (y que Inicio
-                # apunte los suyos aunque aún no haya rotado)
-                seq = order(lid)
-                if seq and int(label(lid, 'CurrentItem') or 1) - 1 not in seq:
-                    move(lid, 0)
-            path = resume_path(lid) if lid else ''
-            if home.getProperty('telon_hero_resume') != path:
-                home.setProperty('telon_hero_resume', path)
-            step = home.getProperty('telon_hero_step')
-            if step:
-                home.clearProperty('telon_hero_step')
+
+def main():
+    if not home.getProperty('telon_hero_running'):
+        home.setProperty('telon_hero_running', '1')
+        monitor = xbmc.Monitor()
+        seeks = Seeks()  # hay que guardarlo para que Kodi le avise
+        waited = 0.0
+        elapsed = 0.0
+        was_hidden = False
+        try:
+            while not monitor.waitForAbort(TICK):
+                elapsed += TICK
+                close_info_on_play(elapsed)  # antes: play_requested no vuelve hasta que Kofin responde
+                trailer_requested(elapsed)
+                play_requested()
+                movie_details(elapsed)
+                return_to_show()
+                reload_rows()
+                load_next(elapsed)
+                open_intro(elapsed)
+                seeks.left -= TICK
+                if seeks.left < 0:
+                    home.clearProperty('telon_seek')  # que el próximo salto no empiece con el texto de este
+                if xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
+                    continue  # el destacado no se ve, y calcularlo retrasa el aviso de los saltos
+                lid = LISTS.get(home.getProperty('tab'))
+                # tras un vídeo abierto desde el destacado, Kodi deja el foco en su lista oculta: al botón
+                # (dos pasos seguidos, para no estorbar a «Más información», que pasa por ella)
+                hidden = bool(lid) and xbmc.getCondVisibility(
+                    'Window.IsActive(home) + !System.HasActiveModalDialog + Control.HasFocus(%d)' % lid)
+                if hidden and was_hidden:
+                    xbmc.executebuiltin('SetFocus(2012)')
+                was_hidden = hidden
                 if lid:
-                    move(lid, int(step))
+                    # que se vea desde el primer momento uno de los elegidos (y que Inicio
+                    # apunte los suyos aunque aún no haya rotado)
+                    seq = order(lid)
+                    if seq and int(label(lid, 'CurrentItem') or 1) - 1 not in seq:
+                        move(lid, 0)
+                path = resume_path(lid) if lid else ''
+                if home.getProperty('telon_hero_resume') != path:
+                    home.setProperty('telon_hero_resume', path)
+                step = home.getProperty('telon_hero_step')
+                if step:
+                    home.clearProperty('telon_hero_step')
+                    if lid:
+                        move(lid, int(step))
+                    waited = 0.0
+                    continue
+                waited += TICK
+                if waited < SECONDS:
+                    continue
                 waited = 0.0
-                continue
-            waited += TICK
-            if waited < SECONDS:
-                continue
-            waited = 0.0
-            if lid and xbmc.getCondVisibility('Window.IsActive(home) + !System.HasActiveModalDialog'
-                                               ' + !ControlGroup(2010).HasFocus() + !Control.HasFocus(%d)' % lid):
-                move(lid, 1)
-    finally:
-        home.clearProperty('telon_hero_running')
+                if lid and xbmc.getCondVisibility('Window.IsActive(home) + !System.HasActiveModalDialog'
+                                                   ' + !ControlGroup(2010).HasFocus() + !Control.HasFocus(%d)' % lid):
+                    move(lid, 1)
+        finally:
+            home.clearProperty('telon_hero_running')

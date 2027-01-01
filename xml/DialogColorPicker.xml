@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">6</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include content="Dialog">
+			<param name="w" value="1180"/><param name="h" value="760"/><param name="heading_id" value="1"/><param name="heading" value=""/>
+			<control type="panel" id="6">
+				<left>40</left><top>110</top><width>760</width><height>600</height><onright>7</onright><orientation>vertical</orientation><viewtype label="536">icon</viewtype>
+				<itemlayout width="126" height="86">
+					<control type="image"><left>8</left><top>8</top><width>110</width><height>70</height><colordiffuse>$INFO[ListItem.Label2]</colordiffuse><texture border="16">rounded.png</texture></control>
+				</itemlayout>
+				<focusedlayout width="126" height="86">
+					<control type="image"><width>126</width><height>86</height><texture border="18">ring.png</texture><visible>Control.HasFocus(6)</visible></control>
+					<control type="image"><left>8</left><top>8</top><width>110</width><height>70</height><colordiffuse>$INFO[ListItem.Label2]</colordiffuse><texture border="16">rounded.png</texture></control>
+				</focusedlayout>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>840</left><top>110</top><width>300</width><height>600</height><orientation>vertical</orientation><itemgap>14</itemgap><onleft>6</onleft>
+				<include content="DialogButton"><param name="id" value="7"/><param name="label" value="$LOCALIZE[222]"/><param name="width" value="300"/></include>
+			</control>
+		</include>
+	</controls>
+</window>

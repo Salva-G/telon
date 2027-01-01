@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">602</defaultcontrol><include>FadeWindow</include><depth>DepthOSD</depth>
+	<controls>
+		<control type="group">
+			<top>900</top>
+			<control type="image"><width>1920</width><height>180</height><texture colordiffuse="F0141414">white.png</texture></control>
+			<control type="label">
+				<left>80</left><top>14</top><width>1760</width><height>40</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+				<label>$LOCALIZE[19325]</label>
+			</control>
+			<control type="grouplist" id="201">
+				<left>80</left><top>66</top><width>1760</width><height>70</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>center</align>
+				<include content="DialogButton"><param name="id" value="600"/><param name="label" value="|‹‹"/><param name="width" value="130"/><onclick>PVR.EpgGridControl(FirstProgramme)</onclick></include>
+				<include content="DialogButton"><param name="id" value="601"/><param name="label" value="-12 h"/><param name="width" value="160"/><onclick>PVR.EpgGridControl(-12)</onclick></include>
+				<include content="DialogButton">
+					<param name="id" value="602"/><param name="label" value="$LOCALIZE[19069]"/><param name="width" value="260"/>
+					<onclick>PVR.EpgGridControl(CurrentProgramme)</onclick>
+				</include>
+				<include content="DialogButton"><param name="id" value="603"/><param name="label" value="+12 h"/><param name="width" value="160"/><onclick>PVR.EpgGridControl(+12)</onclick></include>
+				<include content="DialogButton"><param name="id" value="604"/><param name="label" value="››|"/><param name="width" value="130"/><onclick>PVR.EpgGridControl(LastProgramme)</onclick></include>
+				<include content="DialogButton">
+					<param name="id" value="605"/><param name="label" value="$LOCALIZE[552]"/><param name="width" value="220"/><onclick>PVR.EpgGridControl(SelectDate)</onclick>
+				</include>
+			</control>
+		</control>
+	</controls>
+</window>

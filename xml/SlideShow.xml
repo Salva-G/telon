@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<controls>
+		<control type="label" id="10">
+			<left>80</left><top>980</top><width>1400</width><height>40</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor><label/>
+			<shadowcolor>FF000000</shadowcolor><visible>Slideshow.IsPaused | Player.ShowInfo</visible>
+		</control>
+		<control type="label" id="11">
+			<left>80</left><top>1020</top><width>1400</width><height>40</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor><label/>
+			<shadowcolor>FF000000</shadowcolor><visible>Slideshow.IsPaused | Player.ShowInfo</visible>
+		</control>
+		<control type="image"><left>1800</left><top>980</top><width>40</width><height>40</height><texture>icon_pause.png</texture><visible>Slideshow.IsPaused</visible></control>
+	</controls>
+</window>

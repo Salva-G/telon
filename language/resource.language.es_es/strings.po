@@ -228,10 +228,6 @@ msgctxt "#31055"
 msgid "Show the cast"
 msgstr "Mostrar el reparto"
 
-msgctxt "#31056"
-msgid "Show My list"
-msgstr "Mostrar Mi lista"
-
 msgctxt "#31057"
 msgid "Default movie order"
 msgstr "Orden predeterminado de las películas"
@@ -239,3 +235,11 @@ msgstr "Orden predeterminado de las películas"
 msgctxt "#31058"
 msgid "Keep the last search"
 msgstr "Conservar la última búsqueda"
+
+msgctxt "#31059"
+msgid "Sections in the menu"
+msgstr "Secciones del menú"
+
+msgctxt "#31060"
+msgid "Telon"
+msgstr "Telon"

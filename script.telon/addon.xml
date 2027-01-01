@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.telon" version="0.3.0" name="Telon helper" provider-name="Telon">
+	<requires>
+		<import addon="xbmc.python" version="3.1.1"/>
+		<!-- Kofin está en el repositorio oficial de Kodi 22 -->
+		<import addon="plugin.video.kofin" version="1.0.3"/>
+	</requires>
+	<extension point="xbmc.python.script" library="default.py"/>
+	<!-- Listados que Kofin no ofrece: por edad y por persona -->
+	<extension point="xbmc.python.pluginsource" library="plugin.py"/>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<summary lang="en_GB">Helper for the Telon skin</summary>
+		<summary lang="es_ES">Complemento auxiliar del skin Telon</summary>
+		<description lang="en_GB">Does what the Telon skin cannot do on its own: rotates the featured titles, loads the home rows one by one and opens the filtered catalogue, all through the Kofin add-on and its Jellyfin session. It does nothing without the skin.</description>
+		<description lang="es_ES">Hace lo que el skin Telon no puede hacer solo: rota los títulos destacados, carga las filas de Inicio de una en una y abre el catálogo con filtros, siempre a través del complemento Kofin y su sesión de Jellyfin. Sin el skin no hace nada.</description>
+		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/Salva-G/telon</source>
+		<news>0.3.0: first version, split from the skin.</news>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+	</extension>
+</addon>

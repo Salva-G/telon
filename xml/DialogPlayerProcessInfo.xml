@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<depth>DepthOSD</depth><include>FadeWindow</include>
+	<controls>
+		<control type="group">
+			<left>60</left><top>60</top>
+			<control type="image"><width>900</width><height>330</height><texture border="16" colordiffuse="E61F1F1F">rounded.png</texture></control>
+			<control type="label">
+				<left>36</left><top>20</top><width>830</width><height>46</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+				<label>$INFO[VideoPlayer.VideoCodec]$INFO[VideoPlayer.VideoResolution,  ·  ]$INFO[VideoPlayer.HdrType,  ·  ]$INFO[Player.Process(videofps),  ·  , fps]</label>
+			</control>
+			<control type="label">
+				<left>36</left><top>68</top><width>830</width><height>46</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+				<label>$INFO[Player.Process(videodecoder)]$INFO[Player.Process(pixformat),  ·  ]</label>
+			</control>
+			<control type="label">
+				<left>36</left><top>116</top><width>830</width><height>46</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+				<label>$INFO[Player.Process(videowidth)]$INFO[Player.Process(videoheight), × ]$INFO[Player.Process(videodar),  ·  ,:1]</label>
+			</control>
+			<control type="label">
+				<left>36</left><top>164</top><width>830</width><height>46</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+				<label>$INFO[VideoPlayer.AudioCodec]$INFO[VideoPlayer.AudioChannels,  ·  ]$INFO[VideoPlayer.AudioLanguage,  ·  ]</label>
+			</control>
+			<control type="label">
+				<left>36</left><top>212</top><width>830</width><height>46</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+				<label>$INFO[Player.Process(audiodecoder)]$INFO[Player.Process(audiosamplerate),  ·  , Hz]</label>
+			</control>
+			<control type="label">
+				<left>36</left><top>260</top><width>830</width><height>46</height><aligny>center</aligny><font>font12</font><textcolor>text</textcolor>
+				<label>CPU $INFO[System.CPUUsage]$INFO[System.Memory(used.percent),  ·  RAM ]</label>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Piezas comunes de las pantallas de Kodi que no son de Jellyfin: música, TV, fotos, archivos, tiempo, diálogos… -->
+<includes>
+	<variable name="TileArt">
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value><value>$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="MusicText">
+		<value condition="!String.IsEmpty(ListItem.Property(Album_Description))">$INFO[ListItem.Property(Album_Description)]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(Artist_Description))">$INFO[ListItem.Property(Artist_Description)]</value>
+		<value condition="!String.IsEmpty(ListItem.Comment)">$INFO[ListItem.Comment]</value><value>$LOCALIZE[19055]</value>
+	</variable>
+	<variable name="PvrTitle">
+		<value condition="Window.IsActive(TVChannels) | Window.IsActive(RadioChannels)">$LOCALIZE[19019]</value>
+		<value condition="Window.IsActive(TVRecordings) | Window.IsActive(RadioRecordings)">$LOCALIZE[19017]</value>
+		<value condition="Window.IsActive(TVTimers) | Window.IsActive(RadioTimers) | Window.IsActive(TVTimerRules) | Window.IsActive(RadioTimerRules)">$LOCALIZE[19040]</value>
+		<value condition="Window.IsActive(TVSearch) | Window.IsActive(RadioSearch)">$LOCALIZE[137]</value>
+		<value condition="Window.IsActive(TVProviders) | Window.IsActive(RadioProviders)">$LOCALIZE[19334]</value><value>$LOCALIZE[19069]</value>
+	</variable>
+	<include name="Dialog">
+		<param name="heading_id">1</param><param name="heading"/>
+		<definition>
+			<include>DialogDim</include>
+			<control type="group">
+				<centerleft>50%</centerleft><centertop>50%</centertop><width>$PARAM[w]</width><height>$PARAM[h]</height>
+				<include content="DialogFrame">
+					<param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/><param name="heading_id" value="$PARAM[heading_id]"/>
+					<param name="heading" value="$PARAM[heading]"/>
+				</include>
+				<nested/>
+			</control>
+		</definition>
+	</include>
+	<include name="WindowFrame">
+		<param name="title"/><param name="font">font_title</param><param name="subtitle">$INFO[Container.CurrentItem]$INFO[Container.NumItems, / ]</param>
+		<definition>
+			<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="bg">white.png</texture></control>
+			<control type="grouplist">
+				<left>80</left><top>40</top><width>760</width><height>80</height><orientation>horizontal</orientation><itemgap>28</itemgap>
+				<control type="label"><width max="560">auto</width><height>80</height><font>$PARAM[font]</font><aligny>center</aligny><textcolor>white</textcolor><label>$PARAM[title]</label></control>
+				<control type="label" id="30"><width>auto</width><height>80</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor><label>$PARAM[subtitle]</label></control>
+			</control>
+		</definition>
+	</include>
+	<include name="TopPills">
+		<definition>
+			<control type="grouplist" id="9000">
+				<left>860</left><top>52</top><width>980</width><height>56</height><orientation>horizontal</orientation><itemgap>12</itemgap><align>right</align>
+				<ondown condition="Control.IsVisible(50)">50</ondown><ondown condition="Control.IsVisible(51)">51</ondown><nested/>
+			</control>
+		</definition>
+	</include>
+	<include name="SortPills">
+		<definition>
+			<control type="button" id="3">
+				<include>PillLook</include><visible>Control.IsEnabled(3)</visible>
+			</control>
+			<control type="togglebutton" id="4">
+				<include>PillLook</include><visible>Control.IsEnabled(4)</visible><label>$LOCALIZE[584]</label><altlabel>$LOCALIZE[585]</altlabel>
+				<alttexturefocus border="27">pill.png</alttexturefocus><alttexturenofocus border="27" colordiffuse="40FFFFFF">pill.png</alttexturenofocus>
+			</control>
+		</definition>
+	</include>
+	<include name="PillLook">
+		<width>auto</width><height>56</height><font>font12_b</font><textcolor>white</textcolor><focusedcolor>FF000000</focusedcolor><disabledcolor>dim</disabledcolor>
+		<textoffsetx>28</textoffsetx><aligny>center</aligny><align>center</align><texturefocus border="27">pill.png</texturefocus>
+		<texturenofocus border="27" colordiffuse="40FFFFFF">pill.png</texturenofocus>
+	</include>
+	<include name="PvrPill">
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<include>PillLook</include><label>$PARAM[label]</label><onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TV$PARAM[window])</onclick>
+				<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(Radio$PARAM[window])</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="PvrBar">
+		<definition>
+			<include content="TopPills">
+				<control type="button" id="28">
+					<include>PillLook</include><label>$LOCALIZE[19141]</label>
+					<visible>Window.IsActive(TVChannels) | Window.IsActive(RadioChannels) | Window.IsActive(TVGuide) | Window.IsActive(RadioGuide)</visible>
+				</control>
+				<include content="PvrPill"><param name="id" value="9010"/><param name="label" value="$LOCALIZE[19019]"/><param name="window" value="Channels"/></include>
+				<include content="PvrPill"><param name="id" value="9011"/><param name="label" value="$LOCALIZE[19069]"/><param name="window" value="Guide"/></include>
+				<include content="PvrPill"><param name="id" value="9012"/><param name="label" value="$LOCALIZE[19017]"/><param name="window" value="Recordings"/></include>
+				<include content="PvrPill"><param name="id" value="9013"/><param name="label" value="$LOCALIZE[19040]"/><param name="window" value="Timers"/></include>
+				<include content="PvrPill"><param name="id" value="9014"/><param name="label" value="$LOCALIZE[137]"/><param name="window" value="Search"/></include>
+			</include>
+		</definition>
+	</include>
+	<include name="SimpleList">
+		<param name="visible">true</param>
+		<definition>
+			<control type="list" id="$PARAM[id]">
+				<left>$PARAM[x]</left><top>$PARAM[y]</top><width>$PARAM[w]</width><height>$PARAM[h]</height><scrolltime tween="cubic" easing="out">200</scrolltime>
+				<visible>$PARAM[visible]</visible><nested/>
+				<include content="SimpleItem"><param name="w" value="$PARAM[w]"/><param name="list" value="$PARAM[id]"/></include>
+			</control>
+		</definition>
+	</include>
+	<include name="MediaList">
+		<param name="visible">true</param><param name="label">$INFO[ListItem.Label]</param><param name="label2">$INFO[ListItem.Label2]</param>
+		<param name="icon">$INFO[ListItem.Icon]</param><param name="gap">420</param>
+		<definition>
+			<control type="list" id="$PARAM[id]">
+				<left>$PARAM[x]</left><top>$PARAM[y]</top><width>$PARAM[w]</width><height>$PARAM[h]</height><scrolltime tween="cubic" easing="out">200</scrolltime>
+				<viewtype label="535">list</viewtype><visible>$PARAM[visible]</visible><onup>9000</onup><nested/>
+				<itemlayout width="$PARAM[w]" height="88">
+					<control type="image">
+						<left>14</left><top>8</top><width>68</width><height>68</height><aspectratio>keep</aspectratio>
+						<texture background="true" fallback="icon_folder.png">$PARAM[icon]</texture>
+					</control>
+					<control type="label">
+						<left>100</left><right>$PARAM[gap]</right><height>84</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+						<selectedcolor>text</selectedcolor><label>$PARAM[label]</label>
+					</control>
+					<control type="label">
+						<right>28</right><width>$PARAM[gap]</width><height>84</height><align>right</align><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+						<selectedcolor>grey</selectedcolor><label>$PARAM[label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="$PARAM[w]" height="88">
+					<control type="image"><width>$PARAM[w]</width><height>84</height><texture border="16">rounded.png</texture><visible>Control.HasFocus($PARAM[id])</visible></control>
+					<control type="image"><width>$PARAM[w]</width><height>84</height><texture border="16" colordiffuse="1AFFFFFF">rounded.png</texture><visible>!Control.HasFocus($PARAM[id])</visible></control>
+					<control type="image">
+						<left>14</left><top>8</top><width>68</width><height>68</height><texture colordiffuse="card">white.png</texture>
+						<visible>Control.HasFocus($PARAM[id])</visible>
+					</control>
+					<control type="image">
+						<left>14</left><top>8</top><width>68</width><height>68</height><aspectratio>keep</aspectratio>
+						<texture background="true" fallback="icon_folder.png">$PARAM[icon]</texture>
+					</control>
+					<control type="label">
+						<left>100</left><right>$PARAM[gap]</right><height>84</height><aligny>center</aligny><font>font13</font><textcolor>FF000000</textcolor>
+						<selectedcolor>FF000000</selectedcolor><label>$PARAM[label]</label><visible>Control.HasFocus($PARAM[id])</visible>
+					</control>
+					<control type="label">
+						<right>28</right><width>$PARAM[gap]</width><height>84</height><align>right</align><aligny>center</aligny><font>font12</font><textcolor>FF333333</textcolor>
+						<selectedcolor>FF333333</selectedcolor><label>$PARAM[label2]</label><visible>Control.HasFocus($PARAM[id])</visible>
+					</control>
+					<control type="label">
+						<left>100</left><right>$PARAM[gap]</right><height>84</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+						<selectedcolor>text</selectedcolor><label>$PARAM[label]</label><visible>!Control.HasFocus($PARAM[id])</visible>
+					</control>
+					<control type="label">
+						<right>28</right><width>$PARAM[gap]</width><height>84</height><align>right</align><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+						<selectedcolor>grey</selectedcolor><label>$PARAM[label2]</label><visible>!Control.HasFocus($PARAM[id])</visible>
+					</control>
+				</focusedlayout>
+			</control>
+		</definition>
+	</include>
+	<include name="MediaGrid">
+		<param name="visible">true</param>
+		<definition>
+			<control type="panel" id="50">
+				<left>80</left><top>140</top><width>1800</width><height>940</height><orientation>vertical</orientation><scrolltime tween="cubic" easing="out">260</scrolltime>
+				<viewtype label="536">icon</viewtype><visible>$PARAM[visible]</visible><onup>9000</onup>
+				<itemlayout width="292" height="356">
+					<control type="group">
+						<left>10</left><top>14</top>
+						<control type="image"><width>260</width><height>260</height><texture border="16" colordiffuse="card">rounded.png</texture></control>
+						<control type="image">
+							<left>0</left><top>0</top><width>260</width><height>260</height><aspectratio>keep</aspectratio>
+							<texture background="true" fallback="icon_folder.png">$VAR[TileArt]</texture>
+						</control>
+						<control type="label">
+							<top>268</top><width>260</width><height>34</height><align>center</align><font>font10</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<top>298</top><width>260</width><height>34</height><align>center</align><font>font10</font><textcolor>grey</textcolor><label>$INFO[ListItem.Label2]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="292" height="356">
+					<control type="group">
+						<left>10</left><top>14</top>
+						<animation type="Focus">
+							<effect type="zoom" start="100" end="106" center="auto" time="200" tween="cubic" easing="out"/>
+						</animation>
+						<control type="image"><width>260</width><height>260</height><texture border="16" colordiffuse="card">rounded.png</texture></control>
+						<control type="image">
+							<left>0</left><top>0</top><width>260</width><height>260</height><aspectratio>keep</aspectratio>
+							<texture background="true" fallback="icon_folder.png">$VAR[TileArt]</texture>
+						</control>
+						<control type="image"><left>-5</left><top>-5</top><width>270</width><height>270</height><texture border="18">ring.png</texture><visible>Control.HasFocus(50)</visible></control>
+						<control type="label">
+							<top>268</top><width>260</width><height>34</height><align>center</align><font>font10</font><textcolor>white</textcolor><label>$INFO[ListItem.Label]</label>
+							<scroll>true</scroll>
+						</control>
+						<control type="label">
+							<top>298</top><width>260</width><height>34</height><align>center</align><font>font10</font><textcolor>grey</textcolor><label>$INFO[ListItem.Label2]</label>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+		</definition>
+	</include>
+	<include name="SpinRow">
+		<param name="w">1100</param><param name="radiox">0</param>
+		<definition>
+			<width>$PARAM[w]</width><height>72</height><font>font13</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor><textoffsetx>28</textoffsetx>
+			<aligny>center</aligny><texturefocus border="16">rounded.png</texturefocus><texturenofocus border="16" colordiffuse="0FFFFFFF">rounded.png</texturenofocus>
+			<spinwidth>30</spinwidth><spinheight>30</spinheight><textureup colordiffuse="88FFFFFF" flipx="true">icon_back.png</textureup>
+			<textureupfocus colordiffuse="FF000000" flipx="true">icon_back.png</textureupfocus><texturedown colordiffuse="88FFFFFF">icon_back.png</texturedown>
+			<texturedownfocus colordiffuse="FF000000">icon_back.png</texturedownfocus><textureupdisabled colordiffuse="22FFFFFF" flipx="true">icon_back.png</textureupdisabled>
+			<texturedowndisabled colordiffuse="22FFFFFF">icon_back.png</texturedowndisabled>
+		</definition>
+	</include>
+	<include name="PvrInfo">
+		<param name="c"/>
+		<definition>
+			<control type="group">
+				<left>1180</left><top>150</top>
+				<control type="image">
+					<left>0</left><top>0</top><width>200</width><height>120</height><aspectratio>keep</aspectratio>
+					<texture background="true">$INFO[$PARAM[c]ListItem.ChannelLogo]</texture>
+				</control>
+				<control type="textbox"><left>0</left><top>140</top><width>660</width><height>90</height><font>font16_b</font><textcolor>white</textcolor><label>$INFO[$PARAM[c]ListItem.Title]</label></control>
+				<control type="label">
+					<left>0</left><top>236</top><width>660</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+					<label>$INFO[$PARAM[c]ListItem.StartTime]$INFO[$PARAM[c]ListItem.EndTime, – ]$INFO[$PARAM[c]ListItem.Genre,  ·  ]</label>
+				</control>
+				<control type="textbox"><left>0</left><top>290</top><width>660</width><height>420</height><font>font12</font><textcolor>text</textcolor><label>$INFO[$PARAM[c]ListItem.Plot]</label></control>
+				<control type="textbox">
+					<left>0</left><top>730</top><width>660</width><height>80</height><font>font12</font><textcolor>grey</textcolor>
+					<label>$INFO[$PARAM[c]ListItem.NextTitle,$LOCALIZE[19031]: ]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="MusicPanel">
+		<definition>
+			<control type="image">
+				<left>$PARAM[x]</left><top>$PARAM[y]</top><width>300</width><height>300</height><aspectratio>keep</aspectratio>
+				<texture background="true">$INFO[Player.Art(thumb)]</texture>
+			</control>
+			<control type="group">
+				<left>$PARAM[x]</left><top>$PARAM[y]</top>
+				<control type="label">
+					<left>340</left><top>60</top><width>1200</width><height>60</height><aligny>center</aligny><font>font16_b</font><textcolor>white</textcolor>
+					<label>$INFO[MusicPlayer.Title]</label>
+				</control>
+				<control type="label">
+					<left>340</left><top>124</top><width>1200</width><height>44</height><aligny>center</aligny><font>font13</font><textcolor>text</textcolor>
+					<label>$INFO[MusicPlayer.Artist]</label>
+				</control>
+				<control type="label">
+					<left>340</left><top>172</top><width>1200</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+					<label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.Year,  ·  ]</label>
+				</control>
+				<control type="label">
+					<left>340</left><top>226</top><width>1200</width><height>44</height><aligny>center</aligny><font>font12</font><textcolor>grey</textcolor>
+					<label>$INFO[Player.Time]$INFO[Player.Duration, / ]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="MusicButtons">
+		<definition>
+			<include content="IconButton">
+				<param name="id" value="600"/><param name="size" value="80"/><param name="inner" value="40"/><param name="pad" value="20"/><param name="bg" value="33FFFFFF"/>
+				<param name="icon" value="icon_restart.png"/><param name="visible" value="true"/><param name="onclick" value="PlayerControl(Previous)"/>
+			</include>
+			<include content="IconButton">
+				<param name="id" value="601"/><param name="size" value="80"/><param name="inner" value="40"/><param name="pad" value="20"/><param name="bg" value="33FFFFFF"/>
+				<param name="icon" value="icon_rew.png"/><param name="visible" value="Player.SeekEnabled"/><param name="onclick" value="Seek(-10)"/>
+			</include>
+			<control type="radiobutton" id="602">
+				<width>80</width><height>80</height><texturefocus>circle.png</texturefocus><texturenofocus colordiffuse="33FFFFFF">circle.png</texturenofocus>
+				<textureradioonfocus colordiffuse="FF000000">icon_play.png</textureradioonfocus><textureradioonnofocus>icon_play.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="FF000000">icon_pause.png</textureradioofffocus><textureradiooffnofocus>icon_pause.png</textureradiooffnofocus>
+				<radioposx>20</radioposx><radioposy>20</radioposy><radiowidth>40</radiowidth><radioheight>40</radioheight><selected>Player.Paused</selected>
+				<onclick>PlayerControl(Play)</onclick><visible>Player.PauseEnabled</visible>
+			</control>
+			<include content="IconButton">
+				<param name="id" value="606"/><param name="size" value="80"/><param name="inner" value="40"/><param name="pad" value="20"/><param name="bg" value="33FFFFFF"/>
+				<param name="icon" value="icon_ffwd.png"/><param name="visible" value="Player.SeekEnabled"/><param name="onclick" value="Seek(10)"/>
+			</include>
+			<include content="IconButton">
+				<param name="id" value="607"/><param name="size" value="80"/><param name="inner" value="40"/><param name="pad" value="20"/><param name="bg" value="33FFFFFF"/>
+				<param name="icon" value="icon_next.png"/><param name="visible" value="true"/><param name="onclick" value="PlayerControl(Next)"/>
+			</include>
+			<include content="IconButton">
+				<param name="id" value="603"/><param name="size" value="80"/><param name="inner" value="40"/><param name="pad" value="20"/><param name="bg" value="33FFFFFF"/>
+				<param name="icon" value="icon_stop.png"/><param name="visible" value="true"/><param name="onclick" value="PlayerControl(Stop)"/>
+			</include>
+		</definition>
+	</include>
+	<include name="WeatherDay">
+		<definition>
+			<item>
+				<label>$INFO[Weather.Data(Day$PARAM[n].Title)]</label><label2>$INFO[Weather.Data(Day$PARAM[n].LowTemp)]$INFO[Weather.Data(Day$PARAM[n].HighTemp), · ]</label2>
+				<icon>$INFO[Weather.Data(Day$PARAM[n].FanartCode),resource://resource.images.weathericons.default/,.png]</icon><onclick>noop</onclick>
+				<visible>String.IsEmpty(Weather.Data(Daily.IsFetched)) + !String.IsEmpty(Weather.Data(Day$PARAM[n].Outlook))</visible>
+			</item>
+		</definition>
+	</include>
+	<include name="WeatherDaily">
+		<definition>
+			<item>
+				<label>$INFO[Weather.Data(Daily.$PARAM[n].ShortDay)]</label>
+				<label2>$INFO[Weather.Data(Daily.$PARAM[n].LowTemperature)]$INFO[Weather.Data(Daily.$PARAM[n].HighTemperature), · ]</label2>
+				<icon>$INFO[Weather.Data(Daily.$PARAM[n].FanartCode),resource://resource.images.weathericons.default/,.png]</icon><onclick>noop</onclick>
+				<visible>!String.IsEmpty(Weather.Data(Daily.IsFetched)) + !String.IsEmpty(Weather.Data(Daily.$PARAM[n].Outlook))</visible>
+			</item>
+		</definition>
+	</include>
+	<include name="WeatherHour">
+		<definition>
+			<item>
+				<label>$INFO[Weather.Data(Hourly.$PARAM[n].Time)]</label><label2>$INFO[Weather.Data(Hourly.$PARAM[n].Temperature)]</label2>
+				<icon>$INFO[Weather.Data(Hourly.$PARAM[n].FanartCode),resource://resource.images.weathericons.default/,.png]</icon><onclick>noop</onclick>
+				<visible>true + !String.IsEmpty(Weather.Data(Hourly.$PARAM[n].Outlook))</visible>
+			</item>
+		</definition>
+	</include>
+</includes>

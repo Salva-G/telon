@@ -1,29 +1,30 @@
 # Catálogo completo al estilo Netflix: se abre todo, lo último añadido primero, y se filtra con los botones.
 # Es una capa de Inicio (xml/Includes_Catalog.xml): la cuadrícula de cada tipo (GRIDS) carga la ruta de
 # telon_cat_url_<tipo>, o si está vacía la precarga de hero.py (preview_url, los primeros títulos).
-#   catalog.py open,movies|tvshows  -> abre todo, sin filtros (desde las pestañas)
-#   catalog.py genre                -> cambia el género de la cuadrícula abierta
-#   catalog.py sort                 -> cambia el campo de orden (se recuerda)
-#   catalog.py dir                  -> alterna ascendente / descendente (se recuerda)
-#   catalog.py unwatched            -> alterna «solo no vistas» (se recuerda; quita el género)
-#   catalog.py surprise             -> un título al azar con los filtros elegidos y su ficha
-#   catalog.py sets                 -> las sagas (colecciones de Jellyfin); otra vez, vuelve a las películas
-#   catalog.py set                  -> las películas de la saga enfocada, por año
-#   catalog.py person,<n>           -> desde la ficha, películas y series de la persona n del reparto
-#   catalog.py back                 -> Atrás: de una saga a la lista de sagas, y de ahí a las películas; de una
+#   catalog,open,movies|tvshows  -> abre todo, sin filtros (desde las pestañas)
+#   catalog,genre                -> cambia el género de la cuadrícula abierta
+#   catalog,sort                 -> cambia el campo de orden (se recuerda)
+#   catalog,dir                  -> alterna ascendente / descendente (se recuerda)
+#   catalog,unwatched            -> alterna «solo no vistas» (se recuerda; quita el género)
+#   catalog,surprise             -> un título al azar con los filtros elegidos y su ficha
+#   catalog,sets                 -> las sagas (colecciones de Jellyfin); otra vez, vuelve a las películas
+#   catalog,set                  -> las películas de la saga enfocada, por año
+#   catalog,person,<n>           -> desde la ficha, películas y series de la persona n del reparto
+#   catalog,back                 -> Atrás: de una saga a la lista de sagas, y de ahí a las películas; de una
 #                                      persona, a donde se estaba antes de abrir la ficha
-#   catalog.py age                  -> filtro por edad, en Películas (se recuerda)
-#   catalog.py default              -> ajuste del skin: orden con el que se abre Películas
-# Rutas de Kofin: admiten un solo filtro (género o no vistas; con edad, el listado es del skin: plugin.py) y siempre vienen por título, así que
+#   catalog,age                  -> filtro por edad, en Películas (se recuerda)
+#   catalog,default              -> ajuste del skin: orden con el que se abre Películas
+# Rutas de Kofin: admiten un solo filtro (género o no vistas; con edad, el listado es de este complemento: listing.py) y siempre vienen por título, así que
 # el orden y el límite los pone Kodi con los atributos de <content> (order_props).
 import json
 import re
-import sys
 import time
 import unicodedata
 
 import xbmc
 import xbmcgui
+
+MONITOR = xbmc.Monitor()
 
 HOME = xbmcgui.Window(10000)
 L = xbmc.getLocalizedString
@@ -183,7 +184,7 @@ def show(kind, genre, surprise=False):
     order = direction(s)
     age = setting('age', len(AGES)) if kind == 'movies' else 0
     if age:
-        url = 'plugin://skin.telon/?age=%s&genre=%s%s' % (
+        url = 'plugin://script.telon/?age=%s&genre=%s%s' % (
             AGES[age][0], genre[1], '&unwatched=1' if unwatched or (surprise and not genre[1]) else '')
     elif genre[1]:
         url = plugin_url(kind, 'genre-' + genre[1])
@@ -214,15 +215,18 @@ def show(kind, genre, surprise=False):
     if surprise:
         # cuando llegue el título (la lista pasa a tener uno solo), foco en la cuadrícula y abrir su ficha
         for _ in range(75):
-            xbmc.sleep(200)
+            if MONITOR.waitForAbort(0.2):
+                return
             if xbmc.getCondVisibility('!Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,1)' % (grid, grid)):
                 # la cuadrícula tarda un instante en aceptar el foco: se reintenta hasta ver la ficha
                 for _ in range(15):
                     xbmc.executebuiltin('SetFocus(%d,0)' % grid)
-                    xbmc.sleep(150)
+                    if MONITOR.waitForAbort(0.15):
+                        return
                     if xbmc.getCondVisibility('Control.HasFocus(%d)' % grid):
                         xbmc.executebuiltin('Action(Info)')
-                        xbmc.sleep(500)
+                        if MONITOR.waitForAbort(0.5):
+                            return
                         if xbmc.getCondVisibility('Window.IsActive(movieinformation)'):
                             back_to_grid(kind, genre)
                             break
@@ -247,7 +251,8 @@ def show_sets(url='', title='', pos=0):
         '!' if url else '', grid, grid)
     wanted = prop('url_movies')
     for _ in range(100):
-        xbmc.sleep(100)
+        if MONITOR.waitForAbort(0.1):
+            return
         if prop('url_movies') != wanted or HOME.getProperty('telon_catalog') != 'movies':
             return
         if xbmc.getCondVisibility(loaded):
@@ -272,7 +277,8 @@ def show_person(n):
     for _ in range(20):
         if not xbmc.getCondVisibility('Window.IsActive(movieinformation)'):
             break
-        xbmc.sleep(50)
+        if MONITOR.waitForAbort(0.05):
+            return
     if prop('sets') != 'person':  # de una persona a otra, Atrás sigue yendo al principio
         prop('person_from', HOME.getProperty('telon_catalog'))
         prop('person_focus', xbmc.getInfoLabel('System.CurrentControlID'))
@@ -282,7 +288,7 @@ def show_person(n):
     prop('kind', 'movies')
     prop('filtered_movies', '1')
     order_props('movies', 'year', 'descending')
-    url = 'plugin://skin.telon/?person=' + pid
+    url = 'plugin://script.telon/?person=' + pid
     prop('url_movies', url)
     HOME.setProperty('telon_catalog', 'movies')
     for i in range(300):
@@ -291,7 +297,8 @@ def show_person(n):
         # el foco, fuera de lo de debajo y de la cuadrícula, que aún tiene lo anterior
         if not xbmc.getCondVisibility('Control.HasFocus(1169)'):
             xbmc.executebuiltin('SetFocus(1169)')
-        xbmc.sleep(100)
+        if MONITOR.waitForAbort(0.1):
+            return
         if i > 4 and not xbmc.getCondVisibility('Container(%d).IsUpdating' % grid):
             break
     if prop('url_movies') != url or not prop('wait'):
@@ -322,7 +329,8 @@ def focus_grid(kind):
             return
         if xbmc.getCondVisibility('Integer.IsGreater(Container(%d).NumItems,0)' % grid):
             xbmc.executebuiltin('SetFocus(%d,0)' % grid)
-        xbmc.sleep(200)
+        if MONITOR.waitForAbort(0.2):
+            return
 
 
 def back_to_grid(kind, genre):
@@ -346,57 +354,56 @@ def back_to_grid(kind, genre):
         show(kind, genre)
 
 
-# hero.py importa este módulo (default_url): sin argumentos no hace nada
-args = (sys.argv[1] if len(sys.argv) > 1 else '').split(',') + sys.argv[2:]
-action = args[0] if __name__ == '__main__' else ''
-if action == 'open' and len(args) > 1 and args[1] in KINDS:
-    # Al entrar, todo el catálogo, lo último añadido primero; los filtros se eligen después con los botones
-    reset(args[1])
-    show(args[1], (L(593), ''))
-elif action == 'genre' and prop('kind') in KINDS:
-    g = pick_genre(prop('kind'))
-    if g:
-        if g[1]:
-            save('unwatched', 0)  # Kofin no combina los dos
-        show(prop('kind'), g)
-elif action == 'age' and prop('kind') == 'movies':
-    i = xbmcgui.Dialog().select(L(31030), [age_label(n) for n in range(len(AGES))], preselect=setting('age', len(AGES)))
-    if i >= 0:
-        save('age', i)
-        show('movies', (prop('genre'), prop('genre_id')))
-elif action == 'default':
-    i = xbmcgui.Dialog().select(L(31057), [L(s[0]) for s in SORTS], preselect=default_sort('movies')[0])
-    if i >= 0:
-        xbmc.executebuiltin('Skin.SetString(telon.defsort,%d)' % i)
-elif action == 'person' and len(args) > 1:
-    show_person(args[1])
-elif action == 'sort' and prop('kind') in KINDS:
-    i = xbmcgui.Dialog().select(L(550).replace('{0:s}', '').strip(' :'), [L(s[0]) for s in SORTS],
-                                preselect=setting('sort', len(SORTS)))
-    if i >= 0:
-        save('sort', i)
-        save('dir', 'auto')  # al cambiar de campo, su orden natural (A-Z, lo más nuevo primero…)
+def main(args):
+    action = args[0] if args else ''
+    if action == 'open' and len(args) > 1 and args[1] in KINDS:
+        # Al entrar, todo el catálogo, lo último añadido primero; los filtros se eligen después con los botones
+        reset(args[1])
+        show(args[1], (L(593), ''))
+    elif action == 'genre' and prop('kind') in KINDS:
+        g = pick_genre(prop('kind'))
+        if g:
+            if g[1]:
+                save('unwatched', 0)  # Kofin no combina los dos
+            show(prop('kind'), g)
+    elif action == 'age' and prop('kind') == 'movies':
+        i = xbmcgui.Dialog().select(L(31030), [age_label(n) for n in range(len(AGES))], preselect=setting('age', len(AGES)))
+        if i >= 0:
+            save('age', i)
+            show('movies', (prop('genre'), prop('genre_id')))
+    elif action == 'default':
+        i = xbmcgui.Dialog().select(L(31057), [L(s[0]) for s in SORTS], preselect=default_sort('movies')[0])
+        if i >= 0:
+            xbmc.executebuiltin('Skin.SetString(telon.defsort,%d)' % i)
+    elif action == 'person' and len(args) > 1:
+        show_person(args[1])
+    elif action == 'sort' and prop('kind') in KINDS:
+        i = xbmcgui.Dialog().select(L(550).replace('{0:s}', '').strip(' :'), [L(s[0]) for s in SORTS],
+                                    preselect=setting('sort', len(SORTS)))
+        if i >= 0:
+            save('sort', i)
+            save('dir', 'auto')  # al cambiar de campo, su orden natural (A-Z, lo más nuevo primero…)
+            show(prop('kind'), (prop('genre'), prop('genre_id')))
+    elif action == 'dir' and prop('kind') in KINDS:
+        current = direction(setting('sort', len(SORTS)))
+        save('dir', 'Descending' if current == 'Ascending' else 'Ascending')
         show(prop('kind'), (prop('genre'), prop('genre_id')))
-elif action == 'dir' and prop('kind') in KINDS:
-    current = direction(setting('sort', len(SORTS)))
-    save('dir', 'Descending' if current == 'Ascending' else 'Ascending')
-    show(prop('kind'), (prop('genre'), prop('genre_id')))
-elif action == 'unwatched' and prop('kind') in KINDS:
-    on = not setting('unwatched', 2)
-    save('unwatched', int(on))
-    show(prop('kind'), (L(593), '') if on else (prop('genre'), prop('genre_id')))
-elif action == 'surprise' and prop('kind') in KINDS:
-    show(prop('kind'), (prop('genre'), prop('genre_id')), surprise=True)
-elif action == 'set' and prop('sets') == 'list':
-    item = 'Container(%d).' % GRIDS['movies']
-    prop('sets_pos', xbmc.getInfoLabel(item + 'CurrentItem'))
-    show_sets(xbmc.getInfoLabel(item + 'ListItem.FolderPath'), xbmc.getInfoLabel(item + 'ListItem.Label'))
-elif action == 'back' and prop('sets') == 'person':
-    leave_person()
-elif action == 'back' and prop('sets') == 'one':
-    show_sets(pos=int(prop('sets_pos') or 1) - 1)
-elif action in ('sets', 'back') and prop('kind') == 'movies':
-    if prop('sets'):
-        show('movies', (prop('genre'), prop('genre_id')))
-    else:
-        show_sets()
+    elif action == 'unwatched' and prop('kind') in KINDS:
+        on = not setting('unwatched', 2)
+        save('unwatched', int(on))
+        show(prop('kind'), (L(593), '') if on else (prop('genre'), prop('genre_id')))
+    elif action == 'surprise' and prop('kind') in KINDS:
+        show(prop('kind'), (prop('genre'), prop('genre_id')), surprise=True)
+    elif action == 'set' and prop('sets') == 'list':
+        item = 'Container(%d).' % GRIDS['movies']
+        prop('sets_pos', xbmc.getInfoLabel(item + 'CurrentItem'))
+        show_sets(xbmc.getInfoLabel(item + 'ListItem.FolderPath'), xbmc.getInfoLabel(item + 'ListItem.Label'))
+    elif action == 'back' and prop('sets') == 'person':
+        leave_person()
+    elif action == 'back' and prop('sets') == 'one':
+        show_sets(pos=int(prop('sets_pos') or 1) - 1)
+    elif action in ('sets', 'back') and prop('kind') == 'movies':
+        if prop('sets'):
+            show('movies', (prop('genre'), prop('genre_id')))
+        else:
+            show_sets()

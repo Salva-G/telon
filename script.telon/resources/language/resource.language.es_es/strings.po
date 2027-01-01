@@ -1,0 +1,9 @@
+# Telon helper
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
+
+msgctxt "#32000"
+msgid "Telon works best with some changes to the Kodi settings: 24-hour clock, no menu sounds, no \"..\" entry in lists, and jumps of 10 s, 30 s, 1 min or more in videos. Apply them now? You can change them back in Settings."
+msgstr "Telon va mejor con unos cambios en los ajustes de Kodi: reloj de 24 horas, sin sonidos en los menús, sin la entrada «..» en las listas y saltos de 10 s, 30 s, 1 min o más en los vídeos. ¿Los aplico ahora? Puedes deshacerlos en Ajustes."

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">52</defaultcontrol><include>FadeWindow</include>
+	<controls>
+		<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="bg">white.png</texture></control>
+		<control type="image"><left>570</left><top>160</top><width>780</width><height>200</height><aspectratio>keep</aspectratio><texture background="true">logo.png</texture></control>
+		<include content="MediaList">
+			<param name="id" value="52"/><param name="x" value="560"/><param name="y" value="430"/><param name="w" value="800"/><param name="h" value="440"/>
+			<param name="gap" value="420"/><ondown>20</ondown>
+		</include>
+		<control type="grouplist" id="9000">
+			<left>560</left><top>920</top><width>800</width><height>70</height><orientation>horizontal</orientation><itemgap>16</itemgap><align>center</align><onup>52</onup>
+			<include content="DialogButton"><param name="id" value="20"/><param name="label" value="$LOCALIZE[33060]"/><param name="width" value="360"/><onclick>ActivateWindow(ShutdownMenu)</onclick></include>
+		</control>
+	</controls>
+</window>

@@ -24,6 +24,10 @@
 				<item><label>$LOCALIZE[14036]</label><onclick>ActivateWindow(ServiceSettings)</onclick></item>
 				<item><label>$LOCALIZE[13000]</label><onclick>ActivateWindow(SystemSettings)</onclick></item>
 				<item><label>$LOCALIZE[24001]</label><onclick>ActivateWindow(AddonBrowser)</onclick></item>
+				<item><label>$LOCALIZE[13200]</label><onclick>ActivateWindow(Profiles)</onclick></item>
+				<item><label>$LOCALIZE[7]</label><onclick>ActivateWindow(FileManager)</onclick></item>
+				<item><label>$LOCALIZE[130]</label><onclick>ActivateWindow(SystemInfo)</onclick></item>
+				<item><label>$LOCALIZE[14111]</label><onclick>ActivateWindow(EventLog)</onclick></item>
 			</content>
 		</control>
 	</controls>

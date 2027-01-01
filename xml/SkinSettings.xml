@@ -12,56 +12,121 @@
 			<font>font_title</font><label>Telon</label>
 		<textcolor>white</textcolor></control>
 		<control type="grouplist" id="9000">
-			<left>80</left><top>160</top><width>1100</width><height>800</height>
-			<itemgap>4</itemgap>
+			<left>80</left><top>160</top><width>980</width><height>880</height>
+			<itemgap>4</itemgap><onright>9200</onright>
 			<!-- Lo activado por defecto guarda lo contrario (telon.no…): un skin recién instalado no tiene ningún ajuste puesto -->
 			<control type="radiobutton" id="702">
-				<include content="SettingRow" />
+				<include content="SettingRow"><param name="w">980</param><param name="radiox">916</param></include>
 				<label>$LOCALIZE[31043]</label>
 				<selected>!Skin.HasSetting(telon.nointro)</selected>
 				<onclick>Skin.ToggleSetting(telon.nointro)</onclick>
 			</control>
 			<control type="radiobutton" id="704">
-				<include content="SettingRow" />
+				<include content="SettingRow"><param name="w">980</param><param name="radiox">916</param></include>
 				<label>$LOCALIZE[31053]</label>
 				<selected>!Skin.HasSetting(telon.nowait)</selected>
 				<onclick>Skin.ToggleSetting(telon.nowait)</onclick>
 			</control>
 			<control type="radiobutton" id="705">
-				<include content="SettingRow" />
+				<include content="SettingRow"><param name="w">980</param><param name="radiox">916</param></include>
 				<label>$LOCALIZE[31054]</label>
 				<selected>Skin.HasSetting(telon.clickplay)</selected>
 				<onclick>Skin.ToggleSetting(telon.clickplay)</onclick>
 			</control>
 			<control type="button" id="706">
-				<include content="SettingRow" />
+				<include content="SettingRow"><param name="w">980</param><param name="radiox">916</param></include>
 				<label>$LOCALIZE[31057]: $VAR[DefaultSort]</label>
-				<onclick>RunScript(special://skin/scripts/catalog.py,default)</onclick>
+				<onclick>RunScript(script.telon,catalog,default)</onclick>
 			</control>
 			<control type="radiobutton" id="707">
-				<include content="SettingRow" />
+				<include content="SettingRow"><param name="w">980</param><param name="radiox">916</param></include>
 				<label>$LOCALIZE[31055]</label>
 				<selected>!Skin.HasSetting(telon.nocast)</selected>
 				<onclick>Skin.ToggleSetting(telon.nocast)</onclick>
 			</control>
-			<control type="radiobutton" id="708">
-				<include content="SettingRow" />
-				<label>$LOCALIZE[31056]</label>
-				<selected>!Skin.HasSetting(telon.nomylist)</selected>
-				<onclick>Skin.ToggleSetting(telon.nomylist)</onclick>
-				<onclick>SetProperty(tab,home,home)</onclick>
-			</control>
 			<control type="radiobutton" id="709">
-				<include content="SettingRow" />
+				<include content="SettingRow"><param name="w">980</param><param name="radiox">916</param></include>
 				<label>$LOCALIZE[31058]</label>
 				<selected>Skin.HasSetting(telon.keepsearch)</selected>
 				<onclick>Skin.ToggleSetting(telon.keepsearch)</onclick>
 			</control>
 			<control type="button" id="703">
-				<include content="SettingRow" />
+				<include content="SettingRow"><param name="w">980</param><param name="radiox">916</param></include>
 				<visible>Skin.HasSetting(telon.keepsearch)</visible>
 				<label>$LOCALIZE[31029]</label>
 				<onclick>Skin.Reset(telon.search)</onclick>
+			</control>
+		</control>
+		<!-- Secciones del menú de Inicio. TV, radio y tiempo solo salen si Kodi tiene canales o un complemento del tiempo -->
+		<control type="label">
+			<left>1140</left><top>96</top><width>700</width><height>50</height>
+			<font>font12_b</font><textcolor>accent</textcolor><aligny>center</aligny><label>$LOCALIZE[31059]</label>
+		</control>
+		<control type="grouplist" id="9200">
+			<left>1140</left><top>160</top><width>700</width><height>880</height>
+			<itemgap>4</itemgap><onleft>9000</onleft>
+			<control type="radiobutton" id="721">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[36903]</label>
+				<selected>!Skin.HasSetting(telon.noseries)</selected>
+				<onclick>Skin.ToggleSetting(telon.noseries)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
+			</control>
+			<control type="radiobutton" id="722">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[20342]</label>
+				<selected>!Skin.HasSetting(telon.nomovies)</selected>
+				<onclick>Skin.ToggleSetting(telon.nomovies)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
+			</control>
+			<control type="radiobutton" id="723">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[31000]</label>
+				<selected>!Skin.HasSetting(telon.nomylist)</selected>
+				<onclick>Skin.ToggleSetting(telon.nomylist)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
+			</control>
+			<control type="radiobutton" id="724">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[2]</label>
+				<selected>!Skin.HasSetting(telon.nomusic)</selected>
+				<onclick>Skin.ToggleSetting(telon.nomusic)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
+			</control>
+			<control type="radiobutton" id="725">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[19020]</label>
+				<selected>!Skin.HasSetting(telon.notv)</selected>
+				<onclick>Skin.ToggleSetting(telon.notv)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
+			</control>
+			<control type="radiobutton" id="726">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[19021]</label>
+				<selected>!Skin.HasSetting(telon.noradio)</selected>
+				<onclick>Skin.ToggleSetting(telon.noradio)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
+			</control>
+			<control type="radiobutton" id="727">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[1]</label>
+				<selected>!Skin.HasSetting(telon.nopics)</selected>
+				<onclick>Skin.ToggleSetting(telon.nopics)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
+			</control>
+			<control type="radiobutton" id="728">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[1036]</label>
+				<selected>!Skin.HasSetting(telon.nofavs)</selected>
+				<onclick>Skin.ToggleSetting(telon.nofavs)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
+			</control>
+			<control type="radiobutton" id="729">
+				<include content="SettingRow"><param name="w">700</param><param name="radiox">636</param></include>
+				<label>$LOCALIZE[8]</label>
+				<selected>!Skin.HasSetting(telon.noweather)</selected>
+				<onclick>Skin.ToggleSetting(telon.noweather)</onclick>
+				<onclick>SetProperty(tab,home,home)</onclick>
 			</control>
 		</control>
 	</controls>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	Ficha de detalle. Reproducir deja la ruta en telon_play y scripts/hero.py la abre, reanudando si estaba empezada. En series muestra temporadas y episodios
+	Ficha de detalle. Reproducir deja la ruta en telon_play y hero.py de script.telon la abre, reanudando si estaba empezada. En series muestra temporadas y episodios
 	leyendo la ruta de carpeta que entrega Kofin.
 -->
 <window>
@@ -121,7 +121,7 @@
 				<param name="onclick2" value="SetProperty(telon_play_wait,1,home)" />
 				<param name="visible" value="!ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow)" />
 			</include>
-			<!-- Empezada: además de Reanudar, desde el principio (auto_resume=0 lo lee scripts/hero.py) -->
+			<!-- Empezada: además de Reanudar, desde el principio (auto_resume=0 lo lee hero.py de script.telon) -->
 			<include content="PillButton">
 				<param name="id" value="103" /><param name="label" value="$LOCALIZE[12021]" />
 				<param name="onclick" value="SetProperty(telon_play,$INFO[ListItem.FileNameAndPath]&amp;auto_resume=0,home)" />
@@ -135,7 +135,7 @@
 			</include>
 			<include content="PillButton">
 				<param name="id" value="102" /><param name="label" value="$LOCALIZE[22082]" />
-				<param name="onclick" value="RunScript(special://skin/scripts/mas.py)" />
+				<param name="onclick" value="RunScript(script.telon,mas)" />
 				<param name="visible" value="!String.IsEmpty(ListItem.Property(kofin.id))" />
 			</include>
 		</control>
@@ -158,7 +158,7 @@
 			</control>
 		</control>
 
-		<!-- Películas: reparto y equipo, con datos que deja scripts/hero.py (movie_details) en propiedades de Inicio.
+		<!-- Películas: reparto y equipo, con datos que deja hero.py de script.telon (movie_details) en propiedades de Inicio.
 		     En el mismo sitio, las películas de la misma saga. Si la hay, los rótulos son pestañas -->
 		<control type="grouplist">
 			<left>76</left><top>714</top><width>1724</width><height>56</height>
@@ -214,7 +214,7 @@
 			<orientation>horizontal</orientation>
 			<onup>5014</onup>
 			<scrolltime tween="cubic" easing="out">240</scrolltime>
-			<onclick>RunScript(special://skin/scripts/saga.py)</onclick>
+			<onclick>RunScript(script.telon,saga)</onclick>
 			<visible>String.IsEqual(ListItem.DBType,movie)</visible>
 			<animation effect="fade" start="100" end="0" time="150" condition="![$EXP[SagaShown]]">Conditional</animation>
 			<itemlayout width="191" height="290">

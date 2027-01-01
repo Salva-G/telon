@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">1103</defaultcontrol><include>PopDialog</include><depth>DepthOSD</depth>
+	<controls>
+		<include content="Dialog">
+			<param name="w" value="760"/><param name="h" value="860"/><param name="heading_id" value="2"/><param name="heading" value="$LOCALIZE[35221]"/>
+			<control type="grouplist" id="1103">
+				<left>30</left><top>100</top><width>700</width><height>730</height><orientation>vertical</orientation><itemgap>6</itemgap>
+				<control type="button" id="1110">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[35224]</label><onclick>Play</onclick>
+				</control>
+				<control type="button" id="1111">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[35249]</label><onclick>ActivateWindow(InGameSaves)</onclick>
+				</control>
+				<control type="button" id="1112">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[35272]</label><onclick>ActivateWindow(GameDiscManager)</onclick><visible>RetroPlayer.SupportsEject</visible>
+				</control>
+				<control type="button" id="1113">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[35172]</label><onclick>ActivateWindow(GameAgents)</onclick>
+				</control>
+				<control type="button" id="1114">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[35287]</label><onclick>ActivateWindow(GameAchievements)</onclick>
+				</control>
+				<control type="button" id="1118">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[35320]</label><onclick>ActivateWindow(GameCheats)</onclick><visible>RetroPlayer.SupportsCheats</visible>
+				</control>
+				<control type="button" id="1115">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[13007]</label><onclick>PlayerControl(Reset)</onclick>
+				</control>
+				<control type="button" id="1116">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[35222]</label><onclick>Stop</onclick>
+				</control>
+				<control type="button" id="1117">
+					<include content="SettingRow"><param name="w" value="700"/><param name="radiox" value="636"/></include>
+					<label>$LOCALIZE[5]</label><onclick>ActivateWindow(gamesettings)</onclick>
+				</control>
+			</control>
+		</include>
+	</controls>
+</window>

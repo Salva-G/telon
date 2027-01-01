@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">50</defaultcontrol><views>50</views><include>FadeWindow</include>
+	<controls>
+		<include content="WindowFrame"><param name="title" value="$VAR[PvrTitle]"/><param name="subtitle" value=""/></include>
+		<include content="PvrBar"/>
+		<include content="MediaList">
+			<param name="id" value="50"/><param name="x" value="80"/><param name="y" value="140"/><param name="w" value="1060"/><param name="h" value="920"/>
+			<param name="label2" value="$INFO[ListItem.Title]"/><param name="label" value="$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.Label]"/>
+			<param name="gap" value="460"/>
+		</include>
+		<include content="PvrInfo"/>
+	</controls>
+</window>

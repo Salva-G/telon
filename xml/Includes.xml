@@ -3,6 +3,8 @@
 	<include file="Includes_Dialogs.xml" />
 	<include file="Includes_Rows.xml" />
 	<include file="Includes_Catalog.xml" />
+	<include file="Includes_Windows.xml" />
+	<include file="Includes_Games.xml" />
 
 	<!-- ===== Pestañas del inicio ===== -->
 	<expression name="HeroFocused">!String.IsEmpty(ListItem.Label) + !ControlGroup(9000).HasFocus() + !ControlGroup(9100).HasFocus() + !ControlGroup(2010).HasFocus()</expression>
@@ -165,7 +167,7 @@
 				<label>$INFO[Window(Home).Property(telon_cast_$PARAM[n]_name)]</label>
 				<label2>$INFO[Window(Home).Property(telon_cast_$PARAM[n]_role)]</label2>
 				<thumb>$INFO[Window(Home).Property(telon_cast_$PARAM[n]_img)]</thumb>
-				<onclick>RunScript(special://skin/scripts/catalog.py,person,$PARAM[n])</onclick>
+				<onclick>RunScript(script.telon,catalog,person,$PARAM[n])</onclick>
 				<visible>!String.IsEmpty(Window(Home).Property(telon_cast_$PARAM[n]_name))</visible>
 			</item>
 		</definition>
@@ -330,7 +332,7 @@
 	<!-- Al saltar con izquierda/derecha (videoplayer.seeksteps): cuánto, en palabras. Adónde lo dice el tiempo de la izquierda.
 		 En las condiciones «+» es «y», así que no se puede comparar con «+00:30»: se mira el signo y el final.
 		 Con horas («+01:30:00») se deja tal cual.
-		 Arriba/abajo (10 min o capítulo) y los botones no rellenan SeekStepSize: lo pone scripts/hero.py (Seeks) -->
+		 Arriba/abajo (10 min o capítulo) y los botones no rellenan SeekStepSize: lo pone hero.py de script.telon (Seeks) -->
 	<variable name="SeekStep">
 		<value condition="String.IsEmpty(Player.SeekStepSize)">$INFO[Window(Home).Property(telon_seek)]</value>
 		<value condition="String.Contains(Player.SeekStepSize,:00:) | String.Contains(Player.SeekStepSize,:30:)">$INFO[Player.SeekStepSize]</value>
@@ -420,22 +422,22 @@
 			<onclick>ClearProperty(telon_cat_kind,home)</onclick>
 			<onclick>SetProperty(telon_catalog,$PARAM[kind],home)</onclick>
 			<onclick>SetFocus($PARAM[grid],0)</onclick>
-			<onclick>RunScript(special://skin/scripts/catalog.py,open,$PARAM[kind])</onclick>
+			<onclick>RunScript(script.telon,catalog,open,$PARAM[kind])</onclick>
 		</control>
 	</include>
 
-	<!-- Botón de la cabecera del catálogo (Género / Orden): abre el selector de scripts/catalog.py -->
+	<!-- Botón de la cabecera del catálogo (Género / Orden): abre el selector de catalog.py de script.telon -->
 	<include name="CatalogPill">
 		<param name="visible">true</param>
 		<definition>
 		<control type="button" id="$PARAM[id]">
 			<width>auto</width><height>48</height>
 			<font>font10</font><textcolor>text</textcolor><focusedcolor>FF000000</focusedcolor>
-			<textoffsetx>20</textoffsetx><aligny>center</aligny>
+			<textoffsetx>18</textoffsetx><aligny>center</aligny>
 			<texturefocus border="24">pill.png</texturefocus>
 			<texturenofocus border="24" colordiffuse="33FFFFFF">pill.png</texturenofocus>
 			<label>$PARAM[label]</label>
-			<onclick>RunScript(special://skin/scripts/catalog.py,$PARAM[action])</onclick>
+			<onclick>RunScript(script.telon,catalog,$PARAM[action])</onclick>
 			<include>CatalogBack</include>
 			<visible>$PARAM[visible]</visible>
 		</control>
@@ -604,6 +606,30 @@
 			<visible>$PARAM[visible]</visible>
 		</control>
 		</definition>
+	</include>
+	<!-- Sección que se abre en su propia ventana (Música, TV, Fotos…): al recibir el foco no cambia la pestaña -->
+	<include name="NavLink">
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width><height>64</height>
+				<font>font13_b</font><textcolor>grey</textcolor><focusedcolor>FF000000</focusedcolor>
+				<textoffsetx>18</textoffsetx><aligny>center</aligny>
+				<texturefocus border="31">pill.png</texturefocus>
+				<texturenofocus />
+				<label>$LOCALIZE[$PARAM[label]]</label>
+				<include>NavDown</include>
+				<onclick>ActivateWindow($PARAM[open])</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Abajo desde la cabecera: a lo que se ve de la pestaña activa -->
+	<include name="NavDown">
+		<ondown condition="[$EXP[TabHome]]">2010</ondown>
+		<ondown condition="[$EXP[TabSeries]]">2010</ondown>
+		<ondown condition="[$EXP[TabMovies]]">2010</ondown>
+		<ondown condition="[$EXP[TabMyList]]">2401</ondown>
+		<ondown condition="[$EXP[TabSearch]]">2500</ondown>
 	</include>
 	<!-- «Reproducir» del destacado: «Continuar viendo» si la película está empezada -->
 	<variable name="HeroPlayLabel">
